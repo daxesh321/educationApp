@@ -73,7 +73,8 @@
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
-      "npm run precommit"
+      "eslint --fix",
+      "git add"
     ]
   }
 }
