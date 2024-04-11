@@ -13,7 +13,7 @@ import SnackBar from "@components/SnackBar/SnackBar";
 import Navigation from "@navigation/index";
 import {persistor, store} from "@redux/configureStore";
 import ErrorBoundary from "@shared/components/ErrorBoundary/errorBoundary";
-import {Image, View} from "react-native";
+import {Text} from "react-native";
 LogBox.ignoreAllLogs();
 
 const App = () => {
