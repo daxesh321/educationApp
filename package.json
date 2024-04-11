@@ -65,9 +65,7 @@
     "node": ">=18"
   },
   "lint-staged": {
-    "*.{js,jsx,ts,tsx}": [
-      "prettier --write",
-      "eslint --fix",
+    "src/**/*.{js,jsx,ts,tsx}": [
       "npm run precommit"
     ]
   }
