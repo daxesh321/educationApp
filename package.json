@@ -64,6 +64,11 @@
   "engines": {
     "node": ">=18"
   },
+  "husky": {
+    "hooks": {
+      "pre-commit": "lint-staged"
+    }
+  },
   "lint-staged": {
     "src/**/*.{js,jsx,ts,tsx}": [
       "npm run precommit"
