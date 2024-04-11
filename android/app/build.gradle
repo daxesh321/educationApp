@@ -69,6 +69,15 @@ def enableProguardInReleaseBuilds = false
  */
 def jscFlavor = 'org.webkit:android-jsc:+'
 
+project.ext.envConfigFiles = [
+        dev: ".env.dev",
+        qa :".env.qa",
+        uat:'.env.uat',
+        prod:'.env.prod',
+]
+
+apply from: project(':react-native-config').projectDir.getPath() + '/dotenv.gradle'
+
 android {
     ndkVersion rootProject.ext.ndkVersion
     buildToolsVersion rootProject.ext.buildToolsVersion
@@ -81,6 +90,7 @@ android {
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
+        resValue 'string', 'build_config_package','com.rnboilerplate'
     }
     signingConfigs {
         debug {
@@ -102,6 +112,30 @@ android {
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
+    flavorDimensions "default"
+    productFlavors {
+        dev {
+        applicationId 'com.rnboilerplate.dev'
+        resValue 'string', 'app_name', 'RNboilerplate'
+        resValue "string", "build_config_package", "com.rnboilerplate"
+            }
+        qa {
+        applicationId 'com.rnboilerplate.qa'
+        resValue 'string', 'app_name', 'RNboilerplate'
+        resValue "string", "build_config_package", "com.rnboilerplate"
+             }
+         uat {
+        applicationId 'com.rnboilerplate.uat'
+        resValue 'string', 'app_name', 'RNboilerplate'
+        resValue "string", "build_config_package", "com.rnboilerplate"
+             }
+         prod {
+        applicationId 'com.rnboilerplate.prod'
+        resValue 'string', 'app_name', 'RNboilerplate'
+        resValue "string", "build_config_package", "com.rnboilerplate"
+    }
+}
+
 }
 
 dependencies {
