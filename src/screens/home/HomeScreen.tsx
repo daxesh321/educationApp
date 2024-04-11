@@ -1,5 +1,5 @@
 import React, {useEffect, useMemo} from "react";
-import {View, FlatList, Image, Text, TouchableOpacity} from "react-native";
+import {View, FlatList, Image, Text} from "react-native";
 import {useTheme} from "@react-navigation/native";
 import Icon from "react-native-vector-icons/FontAwesome";
 import {SafeAreaView} from "react-native-safe-area-context";
