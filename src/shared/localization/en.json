@@ -1,0 +1,15 @@
+{
+  "Dashboard": { "welcomeBack": "Welcome Back", "hello": "Hello" },
+  "noLocationService": "Location Service Not Available",
+  "logout": "Logout",
+  "yes": "Yes",
+  "no": "No",
+  "cancel": "Cancel",
+  "areYouSure": "Are you sure?",
+  "logoutDesc": "You are about to log out, confirm?",
+  "noInternet": "No Internet Connection",
+  "somethingWentWrong": "Something went wrong..",
+  "tryAgain": "Try Again",
+  "search": "Search",
+  "enterYourName": "Enter your name"
+}

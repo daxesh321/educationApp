@@ -1,3 +1,56 @@
 {
-  "extends": "@react-native/typescript-config/tsconfig.json"
+  "extends": "@react-native/typescript-config/tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": "./src",
+    "paths": {
+      "@shared/*": [
+        "./shared/*"
+      ],
+      "@components/*": [
+        "./shared/components/*"
+      ],
+      "@constant/*": [
+        "./shared/constant/*"
+      ],
+      "@palette": [
+        "./shared/theme/palette/*"
+      ],
+      "@theme/*": [
+        "./shared/theme/*"
+      ],
+      "@services/*": [
+        "./services/*"
+      ],
+      "@screens/*": [
+        "./screens/*"
+      ],
+      "@utils/*": [
+        "./utils/*"
+      ],
+      "@assets/*": [
+        "./assets/*"
+      ],
+      "@navigation/*": [
+        "./navigation/*"
+      ],
+      "@redux/*": [
+        "./redux/*"
+      ],
+      "@appState/*": [
+        "./redux/appState/*"
+      ],
+    },
+    "typeRoots": [
+      "./@types",
+      "./node_modules/@types"
+    ],
+    "jsx": "react",
+    "types": [
+      "node",
+      "jest"
+    ],
+    /* Visit https://aka.ms/tsconfig.json to read more about this file */
+    /* Completeness */
+    "skipLibCheck": true /* Skip type checking all .d.ts files. */
+  },
 }
