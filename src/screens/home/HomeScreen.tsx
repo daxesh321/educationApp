@@ -1,8 +1,8 @@
-import React, { useEffect, useMemo } from 'react';
-import { View, FlatList, Image, Text } from 'react-native';
-import { useTheme } from '@react-navigation/native';
+import React, {useEffect, useMemo} from 'react';
+import {View, FlatList, Image, Text} from 'react-native';
+import {useTheme} from '@react-navigation/native';
 import Icon from 'react-native-vector-icons/FontAwesome';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import {SafeAreaView} from 'react-native-safe-area-context';
 /**
  * ? Local Imports
  */
@@ -12,12 +12,11 @@ import CardItem from '@screens/home/components/card-item/CardItem';
  * ? Shared Imports
  */
 
-import { useDispatch, useSelector } from 'react-redux';
+import {useDispatch, useSelector} from 'react-redux';
 import localStrings from '@shared/localization';
-import { SCREENS } from '@shared/constant';
-import keyboardAwareFunc from '@utils/KeyboardAwareFun';
-import { getUserDataAction } from '@redux/appState/user/slice';
-import { RootState } from '@redux/configureStore';
+import {getUserDataAction} from '@redux/appState/user/slice';
+import {RootState} from '@redux/configureStore';
+import {FONT_FAMILY} from '@shared/theme/fontFamily';
 
 // import fonts from "@fonts";
 
@@ -40,9 +39,7 @@ const HomeScreen: React.FC<HomeScreenProps> = () => {
     dispatch(getUserDataAction());
   }, []);
 
-  const handleItemPress = () => {
-    
-  };
+  const handleItemPress = () => {};
   /* -------------------------------------------------------------------------- */
   /*                               Render Methods                               */
   /* -------------------------------------------------------------------------- */
@@ -65,7 +62,7 @@ const HomeScreen: React.FC<HomeScreenProps> = () => {
       <MenuButton />
       <Image
         resizeMode="cover"
-        source={{ uri: profileURI }}
+        source={{uri: profileURI}}
         style={styles.profilePicImageStyle}
       />
     </View>
@@ -75,7 +72,7 @@ const HomeScreen: React.FC<HomeScreenProps> = () => {
     <View style={styles.listContainer}>
       <FlatList
         data={userData}
-        renderItem={({ item }) => (
+        renderItem={({item}) => (
           <CardItem data={item} onPress={handleItemPress} />
         )}
       />
@@ -84,7 +81,9 @@ const HomeScreen: React.FC<HomeScreenProps> = () => {
 
   const Welcome = () => (
     <>
-      <Text>{localStrings.Dashboard.hello}</Text>
+      <Text style={{fontSize: 20, fontFamily: FONT_FAMILY.BLACK}}>
+        {localStrings.Dashboard.hello}
+      </Text>
       <Text>{localStrings.Dashboard.welcomeBack}</Text>
     </>
   );
