@@ -17,6 +17,7 @@ import localStrings from "@shared/localization";
 import {getUserDataAction} from "@redux/appState/user/slice";
 import {RootState} from "@redux/configureStore";
 import {FONT_FAMILY} from "@shared/theme/fontFamily";
+import {BASE_URL} from "@shared/constant/appConfig";
 
 // import fonts from "@fonts";
 
@@ -82,7 +83,7 @@ const HomeScreen: React.FC<HomeScreenProps> = () => {
 	const Welcome = () => (
 		<>
 			<Text style={{fontSize: 20, fontFamily: FONT_FAMILY.BLACK}}>
-				{localStrings.Dashboard.hello}
+				{BASE_URL}
 			</Text>
 			<Text>{localStrings.Dashboard.welcomeBack}</Text>
 		</>
