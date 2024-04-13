@@ -3,18 +3,9 @@ import { setUserDataAction, setUserErrorAction } from './slice';
 import { UserActionTypes } from '@redux/actionTypes';
 import { getUsersData } from '@services/user';
 
-interface ResponseGenerator {
-  config?: any;
-  data?: any;
-  headers?: any;
-  request?: any;
-  status?: number;
-  statusText?: string;
-}
-
 function* getUserSaga(): Generator<any, void, any> {
   try {
-    const user: ResponseGenerator = yield call(getUsersData, '/users');
+    const user = yield call(getUsersData);
     if (user) {
       yield put(setUserDataAction(user.data));
     }
