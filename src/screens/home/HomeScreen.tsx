@@ -83,7 +83,7 @@ const HomeScreen: React.FC<HomeScreenProps> = () => {
 
 	const Welcome = () => (
 		<>
-			<Text style={{fontSize: 20, fontFamily: FONT_FAMILY.BLACK}}>
+			<Text style={{fontSize: 20, fontFamily: FONT_FAMILY.HELVETICA_LIGHT}}>
 				{BASE_URL}
 			</Text>
 			<Text>{localStrings.Dashboard.welcomeBack}</Text>
