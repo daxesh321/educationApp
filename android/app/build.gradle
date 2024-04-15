@@ -83,14 +83,14 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.rnboilerplate"
+    namespace "com.accquaint"
     defaultConfig {
-        applicationId "com.rnboilerplate"
+        applicationId "com.accquaint"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
         versionName "1.0"
-        resValue 'string', 'build_config_package','com.rnboilerplate'
+        resValue 'string', 'build_config_package','com.accquaint'
     }
     signingConfigs {
         debug {
@@ -115,24 +115,24 @@ android {
     flavorDimensions "default"
     productFlavors {
         dev {
-        applicationId 'com.rnboilerplate.dev'
-        resValue 'string', 'app_name', 'RNboilerplate'
-        resValue "string", "build_config_package", "com.rnboilerplate"
+        applicationId 'com.accquaint.dev'
+        resValue 'string', 'app_name', 'Accquaint'
+        resValue "string", "build_config_package", "com.accquaint"
             }
         qa {
-        applicationId 'com.rnboilerplate.qa'
-        resValue 'string', 'app_name', 'RNboilerplate'
-        resValue "string", "build_config_package", "com.rnboilerplate"
+        applicationId 'com.accquaint.qa'
+        resValue 'string', 'app_name', 'Accquaint'
+        resValue "string", "build_config_package", "com.accquaint"
              }
          uat {
-        applicationId 'com.rnboilerplate.uat'
-        resValue 'string', 'app_name', 'RNboilerplate'
-        resValue "string", "build_config_package", "com.rnboilerplate"
+        applicationId 'com.accquaint.uat'
+        resValue 'string', 'app_name', 'Accquaint'
+        resValue "string", "build_config_package", "com.accquaint"
              }
          prod {
-        applicationId 'com.rnboilerplate.prod'
-        resValue 'string', 'app_name', 'RNboilerplate'
-        resValue "string", "build_config_package", "com.rnboilerplate"
+        applicationId 'com.accquaint.prod'
+        resValue 'string', 'app_name', 'Accquaint'
+        resValue "string", "build_config_package", "com.accquaint"
     }
 }
 

@@ -15,9 +15,9 @@
                   <BuildableReference
                      BuildableIdentifier = "primary"
                      BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-                     BuildableName = "rnboilerplate.app"
-                     BlueprintName = "rnboilerplate"
-                     ReferencedContainer = "container:rnboilerplate.xcodeproj">
+                     BuildableName = "Accquaint.app"
+                     BlueprintName = "Accquaint"
+                     ReferencedContainer = "container:Accquaint.xcodeproj">
                   </BuildableReference>
                </EnvironmentBuildable>
             </ActionContent>
@@ -33,9 +33,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-               BuildableName = "rnboilerplate.app"
-               BlueprintName = "rnboilerplate"
-               ReferencedContainer = "container:rnboilerplate.xcodeproj">
+               BuildableName = "Accquaint.app"
+               BlueprintName = "Accquaint"
+               ReferencedContainer = "container:Accquaint.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -51,9 +51,9 @@
             <BuildableReference
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "00E356ED1AD99517003FC87E"
-               BuildableName = "rnboilerplateTests.xctest"
-               BlueprintName = "rnboilerplateTests"
-               ReferencedContainer = "container:rnboilerplate.xcodeproj">
+               BuildableName = "AccquaintTests.xctest"
+               BlueprintName = "AccquaintTests"
+               ReferencedContainer = "container:Accquaint.xcodeproj">
             </BuildableReference>
          </TestableReference>
       </Testables>
@@ -73,9 +73,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "rnboilerplate.app"
-            BlueprintName = "rnboilerplate"
-            ReferencedContainer = "container:rnboilerplate.xcodeproj">
+            BuildableName = "Accquaint.app"
+            BlueprintName = "Accquaint"
+            ReferencedContainer = "container:Accquaint.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </LaunchAction>
@@ -90,9 +90,9 @@
          <BuildableReference
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "13B07F861A680F5B00A75B9A"
-            BuildableName = "rnboilerplate.app"
-            BlueprintName = "rnboilerplate"
-            ReferencedContainer = "container:rnboilerplate.xcodeproj">
+            BuildableName = "Accquaint.app"
+            BlueprintName = "Accquaint"
+            ReferencedContainer = "container:Accquaint.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

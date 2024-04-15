@@ -8,7 +8,7 @@ import {
 	FlatList,
 	View
 } from "react-native";
-import styles from "@components/SnackBar/SnackBar.style";
+import styles from "@components/snackBar/SnackBar.style";
 
 let CLOSE = require("./close.png");
 
