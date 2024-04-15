@@ -18,6 +18,7 @@ import {getUserDataAction} from "@redux/appState/user/slice";
 import {RootState} from "@redux/configureStore";
 import {FONT_FAMILY} from "@shared/theme/fontFamily";
 import {BASE_URL} from "@shared/constant/appConfig";
+import CustomButton from "@shared/components/customButton/CustomButton";
 
 // import fonts from "@fonts";
 
@@ -99,6 +100,7 @@ const HomeScreen: React.FC<HomeScreenProps> = () => {
 	return (
 		<SafeAreaView style={styles.container}>
 			<Header />
+			<CustomButton title="hello" btnStyle={{width: "50%"}} shadow />
 			<Content />
 		</SafeAreaView>
 	);
