@@ -12,7 +12,7 @@ import NetworkCheck from "@components/NetInfo/NetInfo";
 import SnackBar from "@components/SnackBar/SnackBar";
 import Navigation from "@navigation/index";
 import {persistor, store} from "@redux/configureStore";
-import ErrorBoundary from "@shared/components/ErrorBoundary/errorBoundary";
+import ErrorBoundary from "@shared/components/errorBoundary/ErrorBoundary";
 
 LogBox.ignoreAllLogs();
 
