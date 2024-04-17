@@ -14,8 +14,9 @@ import SearchScreen from "@screens/search/SearchScreen";
 import ProfileScreen from "@screens/profile/ProfileScreen";
 import LoginScreen from "@screens/auth/login";
 import Login from "@screens/auth/login";
-import LoginOtpScreen from "@screens/auth/loginOtp";
-import NavigationService from "@navigation/navigationService"
+import LoginOtp from "@screens/auth/loginOtp";
+import NavigationService from "@navigation/navigationService";
+import VerifyOtp from "@screens/auth/verifyOtp";
 
 // ? Screens
 
@@ -72,11 +73,13 @@ const Navigation = () => {
 	// };
 
 	return (
-		<NavigationContainer  ref={(navigatorRef: any) => {
-			NavigationService.setTopLevelNavigator(navigatorRef);
-		  }}>
+		<NavigationContainer
+			ref={(navigatorRef: any) => {
+				NavigationService.setTopLevelNavigator(navigatorRef);
+			}}>
 			<Stack.Navigator screenOptions={{headerShown: false}}>
-				<Stack.Screen name={SCREENS.LOGIN_OTP_SCREEN} component={LoginOtpScreen} />
+				<Stack.Screen name={SCREENS.VERIFY_OTP_SCREEN} component={VerifyOtp} />
+				<Stack.Screen name={SCREENS.LOGIN_OTP_SCREEN} component={LoginOtp} />
 				<Stack.Screen name={SCREENS.LOGIN_SCREEN} component={Login} />
 			</Stack.Navigator>
 		</NavigationContainer>

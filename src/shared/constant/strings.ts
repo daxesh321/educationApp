@@ -13,5 +13,7 @@ export const STRINGS = {
 	LOGIN_WITH_EMAIL: "Login with Email",
 	ENTER_MOBILE_NUMBER: "Enter Your Mobile Number",
 	COUNTRY_CODE: "+91",
-	MOBILE_NUMBER_VALIDATION: "Mobile number must be 10 digits*"
+	MOBILE_NUMBER_VALIDATION: "Mobile number must be 10 digits*",
+	VERIFY_OTP: "Verify OTP",
+	RESEND_OTP_STRING: "Don’t get otp? Resend OTP"
 };

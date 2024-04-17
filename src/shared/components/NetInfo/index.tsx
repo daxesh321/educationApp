@@ -2,7 +2,7 @@ import React from "react";
 import NetInfo, {useNetInfo} from "@react-native-community/netinfo";
 import {Image, SafeAreaView, Text, TouchableOpacity, View} from "react-native";
 import constant from "@components/netInfo/constant";
-import styles from "@shared/components/netInfo";
+import styles from "./styles";
 interface NetworkCheckProps {
 	btnVisible?: boolean;
 }

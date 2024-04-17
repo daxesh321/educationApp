@@ -18,9 +18,9 @@ import {SCREENS} from "@shared/constant";
 import CustomTextInput from "@shared/components/customTextInput";
 import WelcomeBack from "@shared/components/welcomeBack";
 
-interface LoginOtpScreenProps {}
+interface LoginOtpProps {}
 
-const LoginOtpScreen: React.FC<LoginOtpScreenProps> = () => {
+const LoginOtp: React.FC<LoginOtpProps> = () => {
 	const formik = useFormik({
 		initialValues: LOGIN_OTP_INITIAL_VALUES,
 		validationSchema: LOGIN_OTP_VALIDATION_SCHEME,
@@ -81,4 +81,4 @@ const LoginOtpScreen: React.FC<LoginOtpScreenProps> = () => {
 	);
 };
 
-export default memo(keyboardAwareFunc(LoginOtpScreen));
+export default memo(keyboardAwareFunc(LoginOtp));
