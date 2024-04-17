@@ -1,3 +1,5 @@
+import { COLORS } from "@shared/theme/colors";
+import {normalize} from "@utils/ResponsiveDimension";
 import {StyleSheet, TextStyle, ViewStyle} from "react-native";
 
 interface Styles {
@@ -9,14 +11,14 @@ interface Styles {
 const styles = StyleSheet.create<Styles>({
 	container: {
 		width: "100%",
-		padding: 15,
+		padding: normalize(10),
 		justifyContent: "center",
 		alignItems: "center",
-		borderRadius: 8,
-		backgroundColor: "white"
+		borderRadius: normalize(5),
+		backgroundColor: COLORS.WHITE,
 	},
 	titleTxt: {
-		fontSize: 20,
+		fontSize: normalize(20),
 		color: "black"
 	},
 	shadowContainer: {

@@ -1,0 +1,17 @@
+export const STRINGS = {
+	ENTER_VALID_EMAIL: "Enter Correct email address*",
+	ENTER_VALID_PASSWORD: "Enter Correct password*",
+	FORGET_PASSWORD: "Forgot Password?",
+	LOGIN: "Login",
+	OR: "OR",
+	LOGIN_WITH_OTP: "Login with OTP",
+	WELCOME_BACK: "Welcome Back",
+	LOGIN_IN_YOUR_ACCOUNT_BELOW: "login in to your account below",
+	ENTER_YOUR_EMAIL_ADDRESS: "Enter your email address",
+	ENTER_YOUR_PASSWORD: "Enter your Password",
+	SEND_OTP: "Send OTP",
+	LOGIN_WITH_EMAIL: "Login with Email",
+	ENTER_MOBILE_NUMBER: "Enter Your Mobile Number",
+	COUNTRY_CODE: "+91",
+	MOBILE_NUMBER_VALIDATION: "Mobile number must be 10 digits*"
+};

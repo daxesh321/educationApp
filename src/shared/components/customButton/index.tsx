@@ -7,7 +7,7 @@ import {
 	ViewStyle,
 	Platform
 } from "react-native";
-import styles from "./CustomButton.styles";
+import styles from "./styles";
 
 interface CustomButtonProps {
 	title: string;

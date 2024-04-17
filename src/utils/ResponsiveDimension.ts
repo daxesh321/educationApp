@@ -4,8 +4,8 @@ import {isTablet} from "./deviceInfo";
 export const {width: SCREEN_WIDTH, height: SCREEN_HEIGHT} =
 	Dimensions.get("window");
 
-const guidelineBaseWidth = 375;
-const guidelineBaseHeight = 780;
+const guidelineBaseWidth = 390;
+const guidelineBaseHeight = 844;
 const scale = (size: number) =>
 	isTablet()
 		? (SCREEN_HEIGHT / guidelineBaseHeight) * size

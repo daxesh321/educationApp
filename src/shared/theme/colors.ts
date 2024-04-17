@@ -1,4 +1,4 @@
-export const Colors = {
+export const COLORS = {
 	YELLOW: "#EEEA1E",
 	SHADOW_COLOR: "#000",
 	DARK_ORANGE: "#F3C534",
@@ -8,5 +8,15 @@ export const Colors = {
 	LIGHT_BLUE: "#87CEEB",
 	PINK: "pink",
 	WHITE: "white",
-	BLACK: "black"
+	BLACK: "black",
+	NEUTRAL60: "#696F88",
+	RED60: "#CF3537",
+	RED50: "#EB4B4B",
+	SEPARATOR_COLOR_DARK_GREY: "#DFE2E7",
+	PRIMARY_COLOR: "#EE4E56",
+	BORDER_COLOR: "#E1E1E1",
+	INPUT_COLOR: "#BDBDBD",
+	BORDER_COLOR10: "#D9D9D9",
+	BLACK10: "#3A3838",
+	BLACK20:"#383838"
 };

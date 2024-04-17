@@ -8,11 +8,11 @@ import SplashScreen from "react-native-splash-screen";
 
 import {Provider} from "react-redux";
 import {PersistGate} from "redux-persist/integration/react";
-import NetworkCheck from "@components/netInfo/NetInfo";
-import SnackBar from "@components/snackBar/SnackBar";
+import SnackBar from "@shared/components/snackBar";
 import Navigation from "@navigation/index";
 import {persistor, store} from "@redux/configureStore";
-import ErrorBoundary from "@shared/components/errorBoundary/ErrorBoundary";
+import ErrorBoundary from "@shared/components/errorBoundary";
+import NetworkCheck from "@shared/components/netInfo";
 
 LogBox.ignoreAllLogs();
 

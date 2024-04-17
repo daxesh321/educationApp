@@ -1,0 +1,84 @@
+import React, {memo} from "react";
+import {Image, Text, View} from "react-native";
+import {SafeAreaView} from "react-native-safe-area-context";
+import {STRINGS} from "@shared/constant/strings";
+import {normalize} from "@utils/ResponsiveDimension";
+import styles from "./styles";
+import CustomButton from "@shared/components/customButton";
+import keyboardAwareFunc from "@shared/components/keyboardAware/styles";
+import {Asset} from "@assets/index";
+import {SvgIcons} from "@assets/svg/svgIcons";
+import {useFormik} from "formik";
+import {
+	LOGIN_OTP_INITIAL_VALUES,
+	LOGIN_OTP_VALIDATION_SCHEME
+} from "@shared/constant/formikConstants";
+import NavigatorService from "@navigation/navigationService";
+import {SCREENS} from "@shared/constant";
+import CustomTextInput from "@shared/components/customTextInput";
+import WelcomeBack from "@shared/components/welcomeBack";
+
+interface LoginOtpScreenProps {}
+
+const LoginOtpScreen: React.FC<LoginOtpScreenProps> = () => {
+	const formik = useFormik({
+		initialValues: LOGIN_OTP_INITIAL_VALUES,
+		validationSchema: LOGIN_OTP_VALIDATION_SCHEME,
+		onSubmit: () => {
+			handleOnSave();
+		}
+	});
+	const {handleChange, values, errors, handleSubmit, isValid} = formik;
+
+	const handleOnSave = () => {};
+
+	const valid = !isValid || values.mobileNo.length == 0;
+	return (
+		<SafeAreaView style={styles.safeAreaContainer}>
+			<View style={styles.appLogoIconContainer}>
+				<Image source={Asset.AUTH_BACKGROUND} style={styles.appLogoImage} />
+				<SvgIcons.APP_LOGO
+					height={normalize(200)}
+					width={normalize(200)}
+					style={styles.logo}
+				/>
+			</View>
+			<View style={{paddingHorizontal: normalize(20)}}>
+				<WelcomeBack />
+				<CustomTextInput
+					onChangeText={handleChange("mobileNo")}
+					value={values.mobileNo}
+					placeholder={STRINGS.ENTER_MOBILE_NUMBER}
+					keyboardType="decimal-pad"
+					maxLength={10}
+					svgIcon={
+						<SvgIcons.MOBILE height={normalize(20)} width={normalize(20)} />
+					}
+					isCountryCode
+					errorMessage={errors.mobileNo ?? ""}
+				/>
+				<View style={styles.btnContainer}>
+					<CustomButton
+						title={STRINGS.SEND_OTP}
+						shadow
+						txtStyle={styles.loginTxt}
+						btnStyle={valid ? styles.loginBtnUnValid : styles.loginBtn}
+						disabled={valid}
+						onPress={() => handleSubmit()}
+					/>
+					<View style={styles.orContainer}>
+						<Text style={styles.orTxt}>{STRINGS.OR}</Text>
+					</View>
+					<CustomButton
+						title={STRINGS.LOGIN_WITH_EMAIL}
+						txtStyle={styles.loginOtpTxt}
+						btnStyle={styles.loginOtpBtn}
+						onPress={() => NavigatorService.navigate(SCREENS.LOGIN_SCREEN)}
+					/>
+				</View>
+			</View>
+		</SafeAreaView>
+	);
+};
+
+export default memo(keyboardAwareFunc(LoginOtpScreen));

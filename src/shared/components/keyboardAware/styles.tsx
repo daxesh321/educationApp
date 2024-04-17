@@ -2,15 +2,17 @@ import {normalize} from "@utils/ResponsiveDimension";
 import React, {PureComponent} from "react";
 import {ScrollView} from "react-native";
 import {KeyboardAwareScrollView} from "react-native-keyboard-aware-scroll-view";
-import styles from "./KeyboardAware.styles";
+import styles from "./index.";
 
 const keyboardAwareFunc = (Component: any) => {
 	return class extends PureComponent {
 		render = () => (
 			<ScrollView
+				showsVerticalScrollIndicator={false}
 				keyboardShouldPersistTaps={"always"}
 				style={styles.container}
-				contentContainerStyle={styles.container}>
+				contentContainerStyle={styles.container}
+				bounces={false}>
 				<KeyboardAwareScrollView
 					extraScrollHeight={normalize(80)}
 					bounces={false}
