@@ -1,8 +1,8 @@
-import { combineReducers } from '@reduxjs/toolkit';
-import usersReducer from './appState/user/slice';
+import {combineReducers} from "@reduxjs/toolkit";
+import authSlice from "./appState/auth/slice";
 
 const combinedReducers = combineReducers({
-  usersReducer,
+	authSlice
 });
 
 export default combinedReducers;

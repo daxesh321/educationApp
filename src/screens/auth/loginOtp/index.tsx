@@ -17,10 +17,13 @@ import NavigatorService from "@navigation/navigationService";
 import {SCREENS} from "@shared/constant";
 import CustomTextInput from "@shared/components/customTextInput";
 import WelcomeBack from "@shared/components/welcomeBack";
+import {useDispatch} from "react-redux";
+import {sendOtpRequest} from "@redux/appState/auth/slice";
 
 interface LoginOtpProps {}
 
 const LoginOtp: React.FC<LoginOtpProps> = () => {
+	const dispatch = useDispatch();
 	const formik = useFormik({
 		initialValues: LOGIN_OTP_INITIAL_VALUES,
 		validationSchema: LOGIN_OTP_VALIDATION_SCHEME,
@@ -30,7 +33,15 @@ const LoginOtp: React.FC<LoginOtpProps> = () => {
 	});
 	const {handleChange, values, errors, handleSubmit, isValid} = formik;
 
-	const handleOnSave = () => {};
+	const handleOnSave = () => {
+		const reqObj: any = {
+			mobileNo: values.mobileNo
+		};
+		dispatch(sendOtpRequest(reqObj));
+		NavigatorService.navigate(SCREENS.VERIFY_OTP_SCREEN, {
+			mobileNo: values.mobileNo
+		});
+	};
 
 	const valid = !isValid || values.mobileNo.length == 0;
 	return (

@@ -1,5 +1,7 @@
 import {BASE_URL} from "./appConfig";
 
 export const API_URL = {
-	GET_USER_DATA: `${BASE_URL}/users`
+	SEND_OTP: `${BASE_URL}auth/signin-otp`,
+	VERIFY_OTP: `${BASE_URL}auth/verify-otp`,
+	VERIFY_EMAIL: `${BASE_URL}auth/signin-password`
 };

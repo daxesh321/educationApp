@@ -17,10 +17,13 @@ import NavigatorService from "@navigation/navigationService";
 import {SCREENS} from "@shared/constant";
 import CustomTextInput from "@shared/components/customTextInput";
 import WelcomeBack from "@shared/components/welcomeBack";
-
+import {useDispatch} from "react-redux";
+import {verifyEmailRequest} from "@redux/appState/auth/slice";
 interface LoginProps {}
 
 const Login: React.FC<LoginProps> = () => {
+	const dispatch = useDispatch();
+
 	const formik = useFormik({
 		initialValues: LOGIN_INITIAL_VALUES,
 		validationSchema: LOGIN_VALIDATION_SCHEME,
@@ -30,7 +33,14 @@ const Login: React.FC<LoginProps> = () => {
 	});
 	const {handleChange, values, errors, handleSubmit} = formik;
 
-	const handleOnSave = () => {};
+	const handleOnSave = () => {
+		const reqObj: any = {
+			userEmail: values.email,
+			userPassword: values.password
+		};
+		dispatch(verifyEmailRequest(reqObj));
+		NavigatorService.navigate(SCREENS.HOME_SCREEN);
+	};
 
 	const valid =
 		!formik.isValid || values.email.length == 0 || values.password.length == 0;
@@ -65,6 +75,7 @@ const Login: React.FC<LoginProps> = () => {
 					keyboardType="default"
 					placeholder={STRINGS.ENTER_YOUR_PASSWORD}
 					errorMessage={errors.password ?? ""}
+					secureTextEntry
 				/>
 				<TouchableOpacity style={styles.forgotContainer}>
 					<Text style={styles.forgotTxt}>{STRINGS.FORGET_PASSWORD}</Text>

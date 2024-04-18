@@ -1,27 +1,25 @@
-import React, {useState} from "react";
+import React, {memo} from "react";
 import {Text} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import styles from "./styles";
-import CustomTextInput from "@shared/components/customTextInput";
+import CustomButton from "@shared/components/customButton";
+import NavigatorService from "@navigation/navigationService";
+import {SCREENS} from "@shared/constant";
 
 interface HomeScreenProps {}
 
 const HomeScreen: React.FC<HomeScreenProps> = () => {
-	const [mobileNumber, setMobileNumber] = useState("");
-
 	return (
-		<SafeAreaView style={{flex: 1}}>
+		<SafeAreaView
+			style={{flex: 1, justifyContent: "center", alignItems: "center"}}>
 			<Text style={styles.titleTextStyle}>Home Screen</Text>
-			<CustomTextInput
-				value={mobileNumber}
-				placeholder="enter mobile number"
-				onChangeText={(txt: string) => {
-					setMobileNumber(txt);
-				}}
-				errorMessage={"enter valid "}
+			<CustomButton
+				title="Sign Out"
+				shadow
+				onPress={() => NavigatorService.reset(SCREENS.LOGIN_SCREEN)}
 			/>
 		</SafeAreaView>
 	);
 };
 
-export default HomeScreen;
+export default memo(HomeScreen);

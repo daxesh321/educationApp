@@ -15,17 +15,28 @@ import {CodeField, Cursor} from "react-native-confirmation-code-field";
 import BackgroundTimer from "react-native-background-timer";
 import {OTP_TIME, REG_X} from "@shared/constant/appConfig";
 import moment from "moment";
+import {useDispatch} from "react-redux";
+import {sendOtpRequest, verifyOtpRequest} from "@redux/appState/auth/slice";
+import {
+	NavigationProp,
+	ParamListBase,
+	RouteProp
+} from "@react-navigation/native";
 
-interface VerifyOtpProps {}
+interface VerifyOtpProps {
+	navigation: NavigationProp<ParamListBase>;
+	route: RouteProp<{params: {mobileNo: string}}, "params">;
+}
 interface RenderCellProps {
 	index: number;
 	symbol?: string;
 	isFocused: boolean;
 }
-const VerifyOtp: React.FC<VerifyOtpProps> = () => {
+const VerifyOtp: React.FC<VerifyOtpProps> = props => {
+	const {mobileNo} = props.route.params;
 	const [otp, setOtp] = useState<string>("");
 	const [otpTimer, setOtpTimer] = useState<number>(OTP_TIME.MAXIMUM_OTP_TIME);
-
+	const dispatch = useDispatch();
 	const timerOn = false;
 
 	/**
@@ -84,9 +95,19 @@ const VerifyOtp: React.FC<VerifyOtpProps> = () => {
 		setOtp("");
 		setOtpTimer(OTP_TIME.MAXIMUM_OTP_TIME);
 		startTimer();
+		const reqObj: any = {
+			mobileNo
+		};
+		dispatch(sendOtpRequest(reqObj));
 	};
 
-	const handleVerifyOtp = () => {};
+	const handleVerifyOtp = () => {
+		const reqObj: any = {
+			otp
+		};
+		dispatch(verifyOtpRequest(reqObj));
+		NavigatorService.navigate(SCREENS.LOGIN_SCREEN);
+	};
 
 	const renderTimerComponent = () => {
 		const duration = moment.duration(otpTimer, "seconds");

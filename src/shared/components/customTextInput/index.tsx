@@ -14,6 +14,7 @@ interface CustomTextInputProps {
 	errorMessage?: string | undefined;
 	svgIcon?: React.ReactNode;
 	isCountryCode?: boolean;
+	secureTextEntry?: boolean;
 }
 
 const CustomTextInput: FC<CustomTextInputProps> = ({
@@ -24,7 +25,8 @@ const CustomTextInput: FC<CustomTextInputProps> = ({
 	maxLength,
 	errorMessage,
 	svgIcon,
-	isCountryCode
+	isCountryCode,
+	secureTextEntry
 }: CustomTextInputProps) => {
 	return (
 		<>
@@ -44,6 +46,7 @@ const CustomTextInput: FC<CustomTextInputProps> = ({
 						style={styles.textInputContainer}
 						keyboardType={keyboardType}
 						maxLength={maxLength}
+						secureTextEntry={secureTextEntry}
 					/>
 				</View>
 			</View>
