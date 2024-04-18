@@ -1,5 +1,6 @@
 import * as yup from "yup";
 import {STRINGS} from "./strings";
+import {REG_X} from "./appConfig";
 
 /* 
 Initial Values for Login Screen for email-password
@@ -20,23 +21,34 @@ export const LOGIN_OTP_INITIAL_VALUES = {
 Validation Schema for Login Screen for email-password
 **/
 export const LOGIN_VALIDATION_SCHEME = yup.object().shape({
-	email: yup
-		.string()
-		.matches(
-			/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
-			STRINGS.ENTER_VALID_EMAIL
-		),
-	password: yup
-		.string()
-		.matches(
-			/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-			STRINGS.ENTER_VALID_PASSWORD
-		)
+	email: yup.string().matches(REG_X.EMAIL, STRINGS.ENTER_VALID_EMAIL),
+	password: yup.string().matches(REG_X.PASSWORD, STRINGS.ENTER_VALID_PASSWORD)
 });
 
 /* 
 Validation Schema for LoginOTP Screen for mobile number login
 **/
 export const LOGIN_OTP_VALIDATION_SCHEME = yup.object().shape({
-	mobileNo: yup.string().matches(/^\d{10}$/, STRINGS.MOBILE_NUMBER_VALIDATION)
+	mobileNo: yup
+		.string()
+		.matches(REG_X.ACCEPT_TEN_DIGIT_NUMBER, STRINGS.MOBILE_NUMBER_VALIDATION)
 });
+
+//
+export const FORGOT_PASSWORD_INITIAL_VALUES = {
+	email: ""
+};
+
+/* 
+Initial Values for LoginOTP Screen for mobile number login
+**/
+
+export const FORGOT_PASSWORD_VALIDATION_SCHEME = yup.object().shape({
+	email: yup.string().matches(REG_X.EMAIL, STRINGS.ENTER_VALID_EMAIL)
+});
+
+export const FORMIK_INITIAL_KEY = {
+	EMAIL: "email",
+	PASSWORD: "password",
+	MOBILE_NO: "mobileNo"
+};

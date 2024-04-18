@@ -1,4 +1,5 @@
-import { COLORS } from "@shared/theme/colors";
+import {COLORS} from "@shared/theme/colors";
+import {FONT_FAMILY} from "@shared/theme/fontFamily";
 import {normalize} from "@utils/ResponsiveDimension";
 import {StyleSheet, TextStyle, ViewStyle} from "react-native";
 
@@ -15,11 +16,12 @@ const styles = StyleSheet.create<Styles>({
 		justifyContent: "center",
 		alignItems: "center",
 		borderRadius: normalize(5),
-		backgroundColor: COLORS.WHITE,
+		backgroundColor: COLORS.WHITE
 	},
 	titleTxt: {
 		fontSize: normalize(20),
-		color: "black"
+		color: "black",
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
 	},
 	shadowContainer: {
 		shadowColor: "#000",

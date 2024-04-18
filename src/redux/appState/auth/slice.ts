@@ -10,6 +10,9 @@ interface AuthInitialState {
 	verifyEmailData: any;
 	verifyEmailLoading: boolean;
 	verifyEmailErrors: any;
+	forgotPasswordData: any;
+	forgotPasswordLoading: boolean;
+	forgotPasswordErrors: any;
 }
 
 const authInitialState: AuthInitialState = {
@@ -21,7 +24,10 @@ const authInitialState: AuthInitialState = {
 	verifyOtpErrors: null,
 	verifyEmailData: null,
 	verifyEmailLoading: false,
-	verifyEmailErrors: null
+	verifyEmailErrors: null,
+	forgotPasswordData: null,
+	forgotPasswordLoading: false,
+	forgotPasswordErrors: null
 };
 
 export const authSlice = createSlice({
@@ -67,6 +73,20 @@ export const authSlice = createSlice({
 		setVerifyEmailError: (state, action) => {
 			state.verifyEmailLoading = false;
 			state.verifyEmailErrors = action.payload;
+		},
+
+		forgotPasswordRequest: state => {
+			state.verifyEmailLoading = true;
+			state.verifyEmailErrors = null;
+		},
+		setForgotPasswordResponse: (state, action) => {
+			state.verifyEmailLoading = false;
+			state.verifyEmailData = action.payload;
+			state.verifyEmailErrors = null;
+		},
+		setForgotPasswordError: (state, action) => {
+			state.verifyEmailLoading = false;
+			state.verifyEmailErrors = action.payload;
 		}
 	}
 });
@@ -74,13 +94,14 @@ export const {
 	sendOtpRequest,
 	setSendOtpResponse,
 	setSendOtpError,
-
 	setVerifyOtpError,
 	setVerifyOtpResponse,
 	verifyOtpRequest,
-
 	setVerifyEmailError,
 	setVerifyEmailResponse,
-	verifyEmailRequest
+	verifyEmailRequest,
+	forgotPasswordRequest,
+	setForgotPasswordError,
+	setForgotPasswordResponse
 } = authSlice.actions;
 export default authSlice.reducer;

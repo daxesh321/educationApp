@@ -10,6 +10,7 @@ import {Asset} from "@assets/index";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import {useFormik} from "formik";
 import {
+	FORMIK_INITIAL_KEY,
 	LOGIN_OTP_INITIAL_VALUES,
 	LOGIN_OTP_VALIDATION_SCHEME
 } from "@shared/constant/formikConstants";
@@ -57,7 +58,7 @@ const LoginOtp: React.FC<LoginOtpProps> = () => {
 			<View style={{paddingHorizontal: normalize(20)}}>
 				<WelcomeBack />
 				<CustomTextInput
-					onChangeText={handleChange("mobileNo")}
+					onChangeText={handleChange(FORMIK_INITIAL_KEY.MOBILE_NO)}
 					value={values.mobileNo}
 					placeholder={STRINGS.ENTER_MOBILE_NUMBER}
 					keyboardType="decimal-pad"

@@ -17,6 +17,7 @@ import Login from "@screens/auth/login";
 import LoginOtp from "@screens/auth/loginOtp";
 import NavigationService from "@navigation/navigationService";
 import VerifyOtp from "@screens/auth/verifyOtp";
+import ForgotPassword from "@screens/auth/forgotPassword";
 
 // ? Screens
 
@@ -78,10 +79,14 @@ const Navigation = () => {
 				NavigationService.setTopLevelNavigator(navigatorRef);
 			}}>
 			<Stack.Navigator screenOptions={{headerShown: false}}>
+				<Stack.Screen name={SCREENS.LOGIN_SCREEN} component={Login} />
 				<Stack.Screen name={SCREENS.LOGIN_OTP_SCREEN} component={LoginOtp} />
 				<Stack.Screen name={SCREENS.VERIFY_OTP_SCREEN} component={VerifyOtp} />
-				<Stack.Screen name={SCREENS.LOGIN_SCREEN} component={Login} />
 				<Stack.Screen name={SCREENS.HOME_SCREEN} component={HomeScreen} />
+				<Stack.Screen
+					name={SCREENS.FORGOT_PASSWORD}
+					component={ForgotPassword}
+				/>
 			</Stack.Navigator>
 		</NavigationContainer>
 	);

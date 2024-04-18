@@ -9,7 +9,11 @@ enum AuthActionTypes {
 
 	VERIFY_EMAIL_REQUEST = "auth/verifyEmailRequest",
 	SET_VERIFY_EMAIL_RESPONSE = "auth/setVerifyEmailResponse",
-	SET_VERIFY_EMAIL_ERROR = "auth/setVerifyEmailError"
+	SET_VERIFY_EMAIL_ERROR = "auth/setVerifyEmailError",
+
+	FORGOT_PASSWORD_REQUEST = "auth/forgotPasswordRequest",
+	SET_FORGOT_PASSWORD_RESPONSE = "auth/setForgotPasswordResponse",
+	SET_FORGOT_PASSWORD_ERROR = "auth/setForgotPasswordError"
 }
 
 export {AuthActionTypes};

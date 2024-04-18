@@ -10,6 +10,7 @@ import {Asset} from "@assets/index";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import {useFormik} from "formik";
 import {
+	FORMIK_INITIAL_KEY,
 	LOGIN_INITIAL_VALUES,
 	LOGIN_VALIDATION_SCHEME
 } from "@shared/constant/formikConstants";
@@ -57,7 +58,7 @@ const Login: React.FC<LoginProps> = () => {
 			<View style={styles.container}>
 				<WelcomeBack />
 				<CustomTextInput
-					onChangeText={handleChange("email")}
+					onChangeText={handleChange(FORMIK_INITIAL_KEY.EMAIL)}
 					value={values.email}
 					svgIcon={
 						<SvgIcons.EMAIL height={normalize(20)} width={normalize(20)} />
@@ -67,7 +68,7 @@ const Login: React.FC<LoginProps> = () => {
 					errorMessage={errors.email ?? ""}
 				/>
 				<CustomTextInput
-					onChangeText={handleChange("password")}
+					onChangeText={handleChange(FORMIK_INITIAL_KEY.PASSWORD)}
 					value={values.password}
 					svgIcon={
 						<SvgIcons.PASSWORD height={normalize(20)} width={normalize(20)} />
@@ -77,7 +78,9 @@ const Login: React.FC<LoginProps> = () => {
 					errorMessage={errors.password ?? ""}
 					secureTextEntry
 				/>
-				<TouchableOpacity style={styles.forgotContainer}>
+				<TouchableOpacity
+					style={styles.forgotContainer}
+					onPress={() => NavigatorService.navigate(SCREENS.FORGOT_PASSWORD)}>
 					<Text style={styles.forgotTxt}>{STRINGS.FORGET_PASSWORD}</Text>
 				</TouchableOpacity>
 				<View style={styles.btnContainer}>

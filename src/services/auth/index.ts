@@ -69,8 +69,30 @@ const getVerifyEmail = async (payload: any) => {
 	});
 };
 
+const getForgotPassword = async (payload: any) => {
+	return new Promise(async (resolve, reject) => {
+		const email = payload.email;
+		const request = {
+			method: REQUEST_METHOD.POST,
+			headers: requestHeader.applicationJsonWithoutToken(),
+			data: {
+				email: email
+			}
+		};
+		return requestService
+			.callServiceApi(API_URL.FORGOT_PASSWORD, request)
+			.then(response => {
+				resolve(response);
+			})
+			.catch(error => {
+				reject(error);
+			});
+	});
+};
+
 export const authService = {
 	getSendOtp,
 	getVerifyOtp,
-	getVerifyEmail
+	getVerifyEmail,
+	getForgotPassword
 };
