@@ -5,6 +5,7 @@ import axios, {
 	InternalAxiosRequestConfig
 } from "axios";
 import {errorUtils} from "./serverErrorCode";
+import {errorHandling} from "@utils/errorHandling";
 
 interface ApiResponse<T> {
 	data: T;
@@ -48,6 +49,7 @@ axios.interceptors.response.use(
 		return response;
 	},
 	error => {
+		errorHandling(error);
 		return Promise.reject(errorUtils.getErrorCode(error));
 	}
 );

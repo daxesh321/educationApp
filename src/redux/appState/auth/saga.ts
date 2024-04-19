@@ -1,24 +1,40 @@
 import {call, put, select, takeLatest} from "redux-saga/effects";
 import {
 	setForgotPasswordError,
+	setForgotPasswordResponse,
 	setSendOtpError,
+	setSendOtpResponse,
 	setVerifyEmailError,
-	setVerifyOtpError
+	setVerifyEmailResponse,
+	setVerifyOtpError,
+	setVerifyOtpResponse
 } from "./slice";
 import {AuthActionTypes} from "@redux/actionTypes";
 import {authService} from "@services/auth";
 import {RootState} from "@redux/configureStore";
+import {
+	RequestOtpResponse,
+	RequestForgotPasswordResponse,
+	VerifyRequestOtpResponse,
+	RequestEmailPasswordResponse
+} from "./responseModal";
+import NavigatorService from "@navigation/navigationService";
+import {SCREENS} from "@shared/constant";
 
 function* sendRequestOtp(payload: any): Generator<any, void, any> {
 	try {
 		const mobileNo = payload.payload.mobileNo;
-		const sendOtpResponse = yield call(authService.getSendOtp, {mobileNo});
-		console.log(
-			"🚀 ~ function*sendRequestOtp ~ sendOtpResponse:",
-			sendOtpResponse
+		const sendOtpResponse: RequestOtpResponse = yield call(
+			authService.getSendOtp,
+			{mobileNo}
 		);
+		if (sendOtpResponse.data.status) {
+			yield call(NavigatorService.navigate, SCREENS.VERIFY_OTP_SCREEN, {
+				mobileNo
+			});
+			yield put(setSendOtpResponse(sendOtpResponse.data));
+		}
 	} catch (error) {
-		console.log("🚀 ~ function*sendRequestOtp ~ error:", error);
 		yield put(setSendOtpError(error));
 	}
 }
@@ -26,56 +42,57 @@ function* sendRequestOtp(payload: any): Generator<any, void, any> {
 function* verifyRequestOtp(payload: any): Generator<any, void, any> {
 	try {
 		const otpNo = payload.payload.otp;
-		// const token = yield select(
-		// 	(state: RootState) => state.authSlice.sendOtpData.token
-		// );
-		const token = "NDUwMjYx";
-		const verifyOtpResponse = yield call(authService.getVerifyOtp, {
-			otpNo,
-			token
-		});
-		console.log(
-			"🚀 ~ function*sendRequestOtp ~ sendOtpResponse:",
-			verifyOtpResponse
+		const token = yield select(
+			(state: RootState) => state.authSlice.sendOtpData.result.token
 		);
+		const verifyOtpResponse: VerifyRequestOtpResponse = yield call(
+			authService.getVerifyOtp,
+			{
+				otpNo,
+				token
+			}
+		);
+		if (verifyOtpResponse.data.code === 200) {
+			yield call(NavigatorService.navigate, SCREENS.HOME_SCREEN);
+			yield put(setVerifyOtpResponse(verifyOtpResponse.data));
+		}
 	} catch (error) {
-		console.log("🚀 ~ function*verifyRequestOtp ~ error:", error);
 		yield put(setVerifyOtpError(error));
 	}
 }
 
 function* verifyRequestEmail(payload: any): Generator<any, void, any> {
-	console.log("payloadeami", payload);
-
 	try {
 		const userEmail = payload.payload.userEmail;
 		const userPassword = payload.payload.userPassword;
-		const verifyOtpResponse = yield call(authService.getVerifyEmail, {
-			userEmail,
-			userPassword
-		});
-		console.log(
-			"🚀 ~ function*sendRequestOtp ~ sendOtpResponse:",
-			verifyOtpResponse
+		const verifyRequestEmailResponse: RequestEmailPasswordResponse = yield call(
+			authService.getVerifyEmail,
+			{
+				userEmail,
+				userPassword
+			}
 		);
+		if (verifyRequestEmailResponse.data.code === 200) {
+			yield call(NavigatorService.navigate, SCREENS.HOME_SCREEN);
+			yield put(setVerifyEmailResponse(verifyRequestEmailResponse.data));
+		}
 	} catch (error) {
-		console.log("🚀 ~ function*verifyRequestOtp ~ error:", error);
 		yield put(setVerifyEmailError(error));
 	}
 }
 
 function* forgotPasswordRequest(payload: any): Generator<any, void, any> {
-	console.log("payloadeami", payload);
-
 	try {
 		const email = payload.payload.email;
-		const verifyOtpResponse = yield call(authService.getForgotPassword, {
-			email
-		});
-		console.log(
-			"🚀 ~ function*sendRequestOtp ~ sendOtpResponse:",
-			verifyOtpResponse
+		const forgotPasswordResponse: RequestForgotPasswordResponse = yield call(
+			authService.getForgotPassword,
+			{
+				email
+			}
 		);
+		if (forgotPasswordResponse.data.code === 200) {
+			yield put(setForgotPasswordResponse(forgotPasswordResponse.data));
+		}
 	} catch (error) {
 		console.log("🚀 ~ function*verifyRequestOtp ~ error:", error);
 		yield put(setForgotPasswordError(error));

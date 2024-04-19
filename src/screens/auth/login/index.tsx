@@ -40,7 +40,6 @@ const Login: React.FC<LoginProps> = () => {
 			userPassword: values.password
 		};
 		dispatch(verifyEmailRequest(reqObj));
-		NavigatorService.navigate(SCREENS.HOME_SCREEN);
 	};
 
 	const valid =

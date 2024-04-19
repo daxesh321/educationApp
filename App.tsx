@@ -8,11 +8,9 @@ import SplashScreen from "react-native-splash-screen";
 
 import {Provider} from "react-redux";
 import {PersistGate} from "redux-persist/integration/react";
-import SnackBar from "@shared/components/snackBar";
-import Navigation from "@navigation/index";
 import {persistor, store} from "@redux/configureStore";
 import ErrorBoundary from "@shared/components/errorBoundary";
-import NetworkCheck from "@shared/components/netInfo";
+import RootNavigation from "@navigation/rootNavigation";
 
 LogBox.ignoreAllLogs();
 
@@ -36,9 +34,7 @@ const App = () => {
 		<ErrorBoundary>
 			<Provider store={store}>
 				<PersistGate persistor={persistor}>
-					<Navigation />
-					<NetworkCheck btnVisible />
-					<SnackBar />
+					<RootNavigation />
 				</PersistGate>
 			</Provider>
 		</ErrorBoundary>

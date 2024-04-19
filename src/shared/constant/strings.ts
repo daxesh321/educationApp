@@ -20,5 +20,7 @@ export const STRINGS = {
 	VERIFY_OTP: "Verify OTP",
 	RESEND_OTP_STRING: "Don’t get otp? Resend OTP",
 	FORGOT_PASSWORD_DESCRIPTION:
-		"Enter the email you used to create your account so we can send you link for reseting your password"
+		"Enter the email you used to create your account so we can send you link for reseting your password",
+	FAILURE_MESSAGE: "Failure Message",
+	OKAY: "Okay"
 };

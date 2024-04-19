@@ -1,3 +1,4 @@
 export enum SLICE_NAME {
-	AUTH = "auth"
+	AUTH = "auth",
+	MODAL_WRAPPER = "modalWrapper"
 }

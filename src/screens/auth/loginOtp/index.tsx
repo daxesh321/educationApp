@@ -39,9 +39,6 @@ const LoginOtp: React.FC<LoginOtpProps> = () => {
 			mobileNo: values.mobileNo
 		};
 		dispatch(sendOtpRequest(reqObj));
-		NavigatorService.navigate(SCREENS.VERIFY_OTP_SCREEN, {
-			mobileNo: values.mobileNo
-		});
 	};
 
 	const valid = !isValid || values.mobileNo.length == 0;

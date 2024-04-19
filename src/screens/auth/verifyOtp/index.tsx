@@ -106,7 +106,6 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 			otp
 		};
 		dispatch(verifyOtpRequest(reqObj));
-		NavigatorService.navigate(SCREENS.LOGIN_SCREEN);
 	};
 
 	const renderTimerComponent = () => {

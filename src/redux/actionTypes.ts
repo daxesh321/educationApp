@@ -16,4 +16,9 @@ enum AuthActionTypes {
 	SET_FORGOT_PASSWORD_ERROR = "auth/setForgotPasswordError"
 }
 
-export {AuthActionTypes};
+enum ModalWrapperActionTypes {
+	GET_REQUEST_SHOW_MODAL = "modalWrapper/getRequestShowModal",
+	GET_REQUEST_HIDE_MODAL = "modalWrapper/getRequestHideModal"
+}
+
+export {AuthActionTypes, ModalWrapperActionTypes};

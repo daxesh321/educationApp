@@ -9,7 +9,7 @@ const getSendOtp = async (payload: any) => {
 			method: REQUEST_METHOD.POST,
 			headers: requestHeader.applicationJsonWithoutToken(),
 			data: {
-				phoneNumber: mobileNo
+				phone: mobileNo
 			}
 		};
 		return requestService

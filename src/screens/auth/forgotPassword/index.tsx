@@ -14,7 +14,6 @@ import {
 	FORMIK_INITIAL_KEY
 } from "@shared/constant/formikConstants";
 import NavigatorService from "@navigation/navigationService";
-import {SCREENS} from "@shared/constant";
 import styles from "./styles";
 import CustomTextInput from "@shared/components/customTextInput";
 import {useDispatch} from "react-redux";
@@ -37,7 +36,6 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = () => {
 			email: values.email
 		};
 		dispatch(forgotPasswordRequest(reqObj));
-		NavigatorService.navigate(SCREENS.HOME_SCREEN);
 	};
 
 	const valid = !formik.isValid || values.email.length == 0;
