@@ -2,7 +2,22 @@ import {requestHeader} from "@services/requestHeader";
 import {REQUEST_METHOD, requestService} from "@services/requestService";
 import {API_URL} from "@shared/constant/apiConstants";
 
-const getSendOtp = async (payload: any) => {
+interface SendOtpPayload {
+	mobileNo: string;
+}
+interface VerifyOtpPayload {
+	otpNo: string;
+	token: string;
+}
+interface VerifyEmailPayload {
+	userEmail: string;
+	userPassword: string;
+}
+interface ForgotPasswordPayload {
+	email: string;
+}
+
+const getSendOtp = async (payload: SendOtpPayload) => {
 	return new Promise(async (resolve, reject) => {
 		const mobileNo = payload.mobileNo;
 		const request = {
@@ -23,7 +38,7 @@ const getSendOtp = async (payload: any) => {
 	});
 };
 
-const getVerifyOtp = async (payload: any) => {
+const getVerifyOtp = async (payload: VerifyOtpPayload) => {
 	return new Promise(async (resolve, reject) => {
 		const otpNo = payload.otpNo;
 		const token = payload.token;
@@ -46,7 +61,7 @@ const getVerifyOtp = async (payload: any) => {
 	});
 };
 
-const getVerifyEmail = async (payload: any) => {
+const getVerifyEmail = async (payload: VerifyEmailPayload) => {
 	return new Promise(async (resolve, reject) => {
 		const userEmail = payload.userEmail;
 		const userPassword = payload.userPassword;
@@ -69,7 +84,7 @@ const getVerifyEmail = async (payload: any) => {
 	});
 };
 
-const getForgotPassword = async (payload: any) => {
+const getForgotPassword = async (payload: ForgotPasswordPayload) => {
 	return new Promise(async (resolve, reject) => {
 		const email = payload.email;
 		const request = {

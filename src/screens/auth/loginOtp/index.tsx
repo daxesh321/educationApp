@@ -22,6 +22,9 @@ import {useDispatch} from "react-redux";
 import {sendOtpRequest} from "@redux/appState/auth/slice";
 
 interface LoginOtpProps {}
+interface SendOtpRequestObject {
+	mobileNo: string;
+}
 
 const LoginOtp: React.FC<LoginOtpProps> = () => {
 	const dispatch = useDispatch();
@@ -35,7 +38,7 @@ const LoginOtp: React.FC<LoginOtpProps> = () => {
 	const {handleChange, values, errors, handleSubmit, isValid} = formik;
 
 	const handleOnSave = () => {
-		const reqObj: any = {
+		const reqObj: SendOtpRequestObject = {
 			mobileNo: values.mobileNo
 		};
 		dispatch(sendOtpRequest(reqObj));

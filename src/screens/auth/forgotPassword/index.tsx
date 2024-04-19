@@ -19,6 +19,9 @@ import CustomTextInput from "@shared/components/customTextInput";
 import {useDispatch} from "react-redux";
 import {forgotPasswordRequest} from "@redux/appState/auth/slice";
 interface ForgotPasswordProps {}
+interface ForgotPasswordRequestObject {
+	email: string;
+}
 
 const ForgotPassword: React.FC<ForgotPasswordProps> = () => {
 	const dispatch = useDispatch();
@@ -32,7 +35,7 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = () => {
 	const {handleChange, values, errors, handleSubmit} = formik;
 
 	const handleOnSend = () => {
-		const reqObj: any = {
+		const reqObj: ForgotPasswordRequestObject = {
 			email: values.email
 		};
 		dispatch(forgotPasswordRequest(reqObj));

@@ -20,7 +20,13 @@ import CustomTextInput from "@shared/components/customTextInput";
 import WelcomeBack from "@shared/components/welcomeBack";
 import {useDispatch} from "react-redux";
 import {verifyEmailRequest} from "@redux/appState/auth/slice";
+
 interface LoginProps {}
+
+interface VerifyEmailPasswordRequestObject {
+	userEmail: string;
+	userPassword: string;
+}
 
 const Login: React.FC<LoginProps> = () => {
 	const dispatch = useDispatch();
@@ -35,7 +41,7 @@ const Login: React.FC<LoginProps> = () => {
 	const {handleChange, values, errors, handleSubmit} = formik;
 
 	const handleOnSave = () => {
-		const reqObj: any = {
+		const reqObj: VerifyEmailPasswordRequestObject = {
 			userEmail: values.email,
 			userPassword: values.password
 		};

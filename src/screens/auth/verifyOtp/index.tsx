@@ -32,6 +32,13 @@ interface RenderCellProps {
 	symbol?: string;
 	isFocused: boolean;
 }
+interface ResendOtpRequestObj {
+	mobileNo: string;
+}
+interface VerifyOtpRequestObject {
+	otp: string;
+}
+
 const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 	const {mobileNo} = props.route.params;
 	const [otp, setOtp] = useState<string>("");
@@ -95,14 +102,14 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 		setOtp("");
 		setOtpTimer(OTP_TIME.MAXIMUM_OTP_TIME);
 		startTimer();
-		const reqObj: any = {
+		const reqObj: ResendOtpRequestObj = {
 			mobileNo
 		};
 		dispatch(sendOtpRequest(reqObj));
 	};
 
 	const handleVerifyOtp = () => {
-		const reqObj: any = {
+		const reqObj: VerifyOtpRequestObject = {
 			otp
 		};
 		dispatch(verifyOtpRequest(reqObj));

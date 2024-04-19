@@ -34,7 +34,7 @@ export const authSlice = createSlice({
 	name: SLICE_NAME.AUTH,
 	initialState: authInitialState,
 	reducers: {
-		sendOtpRequest: state => {
+		sendOtpRequest: (state, action) => {
 			state.sendOtpLoading = true;
 			state.sendOtpErrors = null;
 		},
@@ -47,7 +47,7 @@ export const authSlice = createSlice({
 			state.sendOtpLoading = false;
 			state.sendOtpErrors = action.payload;
 		},
-		verifyOtpRequest: state => {
+		verifyOtpRequest: (state, action) => {
 			state.verifyOtpLoading = true;
 			state.verifyOtpErrors = null;
 		},
@@ -61,7 +61,7 @@ export const authSlice = createSlice({
 			state.verifyOtpErrors = action.payload;
 		},
 
-		verifyEmailRequest: state => {
+		verifyEmailRequest: (state, action) => {
 			state.verifyEmailLoading = true;
 			state.verifyEmailErrors = null;
 		},
@@ -75,7 +75,7 @@ export const authSlice = createSlice({
 			state.verifyEmailErrors = action.payload;
 		},
 
-		forgotPasswordRequest: state => {
+		forgotPasswordRequest: (state, action) => {
 			state.verifyEmailLoading = true;
 			state.verifyEmailErrors = null;
 		},
