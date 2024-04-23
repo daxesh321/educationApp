@@ -1,33 +1,93 @@
 import {createSlice} from "@reduxjs/toolkit";
 import {SLICE_NAME} from "@redux/rootSliceName";
-interface AuthInitialState {
-	sendOtpData: any;
+import {
+	ErrorsState,
+	ForgotPasswordState,
+	SendOtpState,
+	VerifyEmailState,
+	VerifyOtpState
+} from "./sliceModal";
+
+export interface AuthInitialState {
+	sendOtpData: SendOtpState;
 	sendOtpLoading: boolean;
-	sendOtpErrors: any;
-	verifyOtpData: any;
+	sendOtpErrors: ErrorsState;
+
+	verifyOtpData: VerifyOtpState;
 	verifyOtpLoading: boolean;
-	verifyOtpErrors: any;
-	verifyEmailData: any;
+	verifyOtpErrors: ErrorsState;
+
+	verifyEmailData: VerifyEmailState;
 	verifyEmailLoading: boolean;
-	verifyEmailErrors: any;
-	forgotPasswordData: any;
+	verifyEmailErrors: ErrorsState;
+
+	forgotPasswordData: ForgotPasswordState;
 	forgotPasswordLoading: boolean;
-	forgotPasswordErrors: any;
+	forgotPasswordErrors: ErrorsState;
 }
 
 const authInitialState: AuthInitialState = {
-	sendOtpData: null,
+	sendOtpData: {
+		code: 0,
+		message: "",
+		result: {
+			token: ""
+		},
+		status: false
+	},
 	sendOtpLoading: false,
-	sendOtpErrors: null,
-	verifyOtpData: null,
+	sendOtpErrors: {
+		message: "",
+		code: 0,
+		errorData: {}
+	},
+
+	verifyOtpData: {
+		status: false,
+		code: 0,
+		message: "",
+		result: {
+			accessToken: "",
+			refreshToken: "",
+			userPermission: []
+		}
+	},
 	verifyOtpLoading: false,
-	verifyOtpErrors: null,
-	verifyEmailData: null,
+	verifyOtpErrors: {
+		message: "",
+		code: 0,
+		errorData: {}
+	},
+
+	verifyEmailData: {
+		status: false,
+		code: 0,
+		message: "",
+		result: {
+			accessToken: "",
+			refreshToken: "",
+			permissions: []
+		}
+	},
 	verifyEmailLoading: false,
-	verifyEmailErrors: null,
-	forgotPasswordData: null,
+	verifyEmailErrors: {
+		message: "",
+		code: 0,
+		errorData: {}
+	},
+
+	forgotPasswordData: {
+		code: 0,
+		message: "",
+		result: {},
+		status: false
+	},
 	forgotPasswordLoading: false,
-	forgotPasswordErrors: null
+	forgotPasswordErrors: {
+		message: "",
+		code: 0,
+		errorData: {}
+	}
 };
 
 export const authSlice = createSlice({
@@ -36,12 +96,12 @@ export const authSlice = createSlice({
 	reducers: {
 		sendOtpRequest: (state, action) => {
 			state.sendOtpLoading = true;
-			state.sendOtpErrors = null;
+			state.sendOtpErrors = authInitialState.sendOtpErrors;
 		},
 		setSendOtpResponse: (state, action) => {
 			state.sendOtpLoading = false;
 			state.sendOtpData = action.payload;
-			state.sendOtpErrors = null;
+			state.sendOtpErrors = authInitialState.sendOtpErrors;
 		},
 		setSendOtpError: (state, action) => {
 			state.sendOtpLoading = false;
@@ -49,12 +109,12 @@ export const authSlice = createSlice({
 		},
 		verifyOtpRequest: (state, action) => {
 			state.verifyOtpLoading = true;
-			state.verifyOtpErrors = null;
+			state.verifyOtpErrors = authInitialState.verifyOtpErrors;
 		},
 		setVerifyOtpResponse: (state, action) => {
 			state.verifyOtpLoading = false;
 			state.verifyOtpData = action.payload;
-			state.verifyOtpErrors = null;
+			state.verifyOtpErrors = authInitialState.verifyOtpErrors;
 		},
 		setVerifyOtpError: (state, action) => {
 			state.verifyOtpLoading = false;
@@ -63,12 +123,12 @@ export const authSlice = createSlice({
 
 		verifyEmailRequest: (state, action) => {
 			state.verifyEmailLoading = true;
-			state.verifyEmailErrors = null;
+			state.verifyEmailErrors = authInitialState.verifyEmailErrors;
 		},
 		setVerifyEmailResponse: (state, action) => {
 			state.verifyEmailLoading = false;
 			state.verifyEmailData = action.payload;
-			state.verifyEmailErrors = null;
+			state.verifyEmailErrors = authInitialState.verifyEmailErrors;
 		},
 		setVerifyEmailError: (state, action) => {
 			state.verifyEmailLoading = false;
@@ -77,12 +137,12 @@ export const authSlice = createSlice({
 
 		forgotPasswordRequest: (state, action) => {
 			state.verifyEmailLoading = true;
-			state.verifyEmailErrors = null;
+			state.verifyEmailErrors = authInitialState.forgotPasswordErrors;
 		},
 		setForgotPasswordResponse: (state, action) => {
 			state.verifyEmailLoading = false;
 			state.verifyEmailData = action.payload;
-			state.verifyEmailErrors = null;
+			state.verifyEmailErrors = authInitialState.forgotPasswordErrors;
 		},
 		setForgotPasswordError: (state, action) => {
 			state.verifyEmailLoading = false;

@@ -5,7 +5,6 @@ import {
 	TextStyle,
 	TouchableOpacity,
 	ViewStyle,
-	Platform
 } from "react-native";
 import styles from "./styles";
 
@@ -15,7 +14,7 @@ interface CustomButtonProps {
 	onPress?: () => void;
 	txtStyle?: TextStyle;
 	disabled?: boolean;
-	shadow?: boolean; // Add shadow prop
+	shadow?: boolean;
 }
 
 const CustomButton: React.FC<CustomButtonProps> = ({
@@ -24,9 +23,9 @@ const CustomButton: React.FC<CustomButtonProps> = ({
 	disabled,
 	btnStyle,
 	txtStyle,
-	shadow // Receive shadow prop
+	shadow
 }) => {
-	// Conditionally apply shadow style
+	
 	const containerStyle = [
 		styles.container,
 		btnStyle,

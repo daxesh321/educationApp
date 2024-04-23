@@ -8,11 +8,11 @@ import {
 	FlatList,
 	View
 } from "react-native";
-import styles from "@shared/components/snackBar/styles";
+import styles from "./styles";
+import {Asset} from "@assets/images/index";
+import {COLORS} from "@shared/theme/colors";
 
-let CLOSE = require("./close.png");
-
-interface SnackBarProps {}
+interface CustomSnackBarProps {}
 
 type SnackbarDataProps = {
 	title: string;
@@ -80,7 +80,7 @@ const SnackBarItem: React.FC<{
 					item?.onClosePress?.();
 					onRemoveItem();
 				}}>
-				<Image source={CLOSE} style={styles.closeImg} />
+				<Image source={Asset.CLOSE} style={styles.closeImg} />
 			</TouchableOpacity>
 		</Animated.View>
 	);
@@ -90,7 +90,7 @@ export const showSnackbar = (data: ShowSnackbarProps) => {
 	DeviceEventEmitter.emit("showSnackbar", data);
 };
 
-const SnackBar: React.FC<SnackBarProps> = () => {
+const CustomSnackBar: React.FC<CustomSnackBarProps> = () => {
 	const [visible, setVisible] = useState<any>(false);
 	const [value, setValue] = useState<Array<SnackbarDataProps>>([]);
 	const currentStack = useRef(0);
@@ -100,31 +100,31 @@ const SnackBar: React.FC<SnackBarProps> = () => {
 		let color;
 		switch (type) {
 			case "error":
-				color = "#FF3632";
+				color = COLORS.RED70;
 				break;
 			case "info":
-				color = "gray";
+				color = COLORS.GRAY;
 				break;
 			case "success":
-				color = "green";
+				color = COLORS.GREEN;
 				break;
 			case "warning":
-				color = "orange";
+				color = COLORS.ORANGE;
 				break;
 			default:
-				color = "black";
+				color = COLORS.BLACK;
 				break;
 		}
 		return color;
 	};
 
 	useEffect(() => {
-		DeviceEventEmitter.addListener("showSnackbar", handleAddListner);
+		DeviceEventEmitter.addListener("showSnackbar", handleAddListener);
 
 		return () => DeviceEventEmitter.removeAllListeners();
 	}, [value.length]);
 
-	const handleAddListner = useCallback(
+	const handleAddListener = useCallback(
 		(data: any) => {
 			currentStack.current = currentStack.current + 1;
 			setVisible(true);
@@ -188,4 +188,4 @@ const SnackBar: React.FC<SnackBarProps> = () => {
 	);
 };
 
-export default SnackBar;
+export default CustomSnackBar;

@@ -9,8 +9,8 @@ import SplashScreen from "react-native-splash-screen";
 import {Provider} from "react-redux";
 import {PersistGate} from "redux-persist/integration/react";
 import {persistor, store} from "@redux/configureStore";
-import ErrorBoundary from "@shared/components/errorBoundary";
 import RootNavigation from "@navigation/rootNavigation";
+import ErrorBoundary from "@shared/components/customErrorBoundary";
 
 LogBox.ignoreAllLogs();
 

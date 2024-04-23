@@ -1,3 +1,4 @@
+
 import { COLORS } from "@shared/theme/colors";
 import {StyleSheet, ViewStyle} from "react-native";
 

@@ -1,4 +1,6 @@
+import { FONT_FAMILY } from '@shared/theme/fontFamily';
 import { palette } from '@shared/theme/themes';
+import { normalize } from '@utils/ResponsiveDimension';
 import { StyleSheet, TextStyle, ViewStyle } from 'react-native';
 
 interface Style {
@@ -11,17 +13,18 @@ export default StyleSheet.create<Style>({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: palette.dullWhite,
-    borderRadius: 10,
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    margin: 16,
+    borderRadius: normalize(10),
+    paddingVertical: normalize(8),
+    paddingHorizontal: normalize(12),
+    margin: normalize(16),
   },
   searchIcon: {
-    marginRight: 8,
+    marginRight: normalize(8),
   },
   input: {
     flex: 1,
-    fontSize: 16,
+    fontSize: normalize(16),
     color: palette.text,
+    fontFamily:FONT_FAMILY.MONTSERRAT_REGULAR
   },
 });

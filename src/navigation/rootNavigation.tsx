@@ -1,11 +1,10 @@
-import React, {useEffect} from "react";
-import {FC} from "react";
+import React, {useEffect, FC} from "react";
 import Navigation from "@navigation/index";
-import NetworkCheck from "@shared/components/netInfo";
-import SnackBar from "@shared/components/snackBar";
 import {useDispatch} from "react-redux";
 import {setErrorDispatch} from "@utils/errorHandling";
 import CustomErrorModal from "@shared/components/customErrorModal";
+import NetworkCheck from "@shared/components/networkCheckInfo";
+import SnackBar from "@shared/components/customSnackBar";
 
 interface RootNavigationProps {}
 const RootNavigation: FC<RootNavigationProps> = () => {

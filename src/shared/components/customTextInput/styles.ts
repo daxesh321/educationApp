@@ -5,7 +5,8 @@ import {getPlatform} from "@utils/deviceInfo";
 import {StyleSheet, TextStyle, ViewStyle} from "react-native";
 
 interface Style {
-	container: ViewStyle;
+	mainContainer: ViewStyle;
+	errorMainContainer: ViewStyle;
 	iconContainer: ViewStyle;
 	countryCodeContainer: ViewStyle;
 	countryCodeTxt: TextStyle;
@@ -13,12 +14,21 @@ interface Style {
 	textInputContainer: TextStyle;
 	errorContainer: ViewStyle;
 	errorTxt: TextStyle;
+	eyeIconContainer: ViewStyle;
 }
 const styles = StyleSheet.create<Style>({
-	container: {
+	mainContainer: {
 		borderWidth: normalize(1),
 		flexDirection: "row",
 		borderColor: COLORS.BORDER_COLOR,
+		borderRadius: normalize(5),
+		marginTop: normalize(30),
+		height: normalize(40)
+	},
+	errorMainContainer: {
+		borderWidth: normalize(1),
+		flexDirection: "row",
+		borderColor: COLORS.PRIMARY_COLOR,
 		borderRadius: normalize(5),
 		marginTop: normalize(30),
 		height: normalize(40)
@@ -56,6 +66,10 @@ const styles = StyleSheet.create<Style>({
 		fontSize: normalize(12),
 		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR,
 		color: COLORS.PRIMARY_COLOR
+	},
+	eyeIconContainer: {
+		justifyContent: "center",
+		alignItems: "center"
 	}
 });
 

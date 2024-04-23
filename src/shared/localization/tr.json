@@ -1,15 +1,60 @@
 {
-  "Dashboard": { "welcomeBack": "Tekrar hoşgeldiniz", "hello": "Merhaba" },
-  "noLocationService": "Lokasyon Servisi Kapalı",
-  "logout": "Çıkış",
-  "yes": "Evet",
-  "no": "Hayır",
-  "cancel": "İptal",
-  "areYouSure": "Emin misiniz?",
-  "logoutDesc": "Çıkış yapmak üzeresiniz onaylıyor musunuz?",
-  "noInternet": "İnternet Bağlantısı Yok",
-  "somethingWentWrong": "Something went wrong..",
-  "tryAgain": "Try Again",
-  "search": "Search",
-  "enterYourName": "Enter your name"
+	"login": {
+		"enterYourEmailAddress": "E-posta adresinizi girin",
+		"enterYourPassword": "Şifrenizi girin",
+		"forgotPassword": "Şifremi Unuttum?",
+		"login": "Giriş yap",
+		"or": "VEYA",
+		"loginWithOtp": "OTP ile Giriş yap"
+	},
+	"loginOtp": {
+		"enterYourMobileNumber": "Cep Telefon Numaranızı Girin",
+		"sendOtp": "OTP Gönder",
+		"or": "YA DA",
+		"loginWithEmail": "E-posta ile Giriş Yap"
+	},
+	"verifyOtp": {
+		"dontGetOtpResendOtp": "OTP alamadınız mı? OTP'yi yeniden gönderin",
+		"otpMessage": "Aşağıdaki numaraya 4 haneli bir OTP gönderildi",
+		"change": "Değiştir",
+		"verifyOtp": "OTP'yi Doğrula",
+		"or": "YA DA",
+		"loginWithEmail": "E-posta ile Giriş Yap"
+	},
+	"forgotPassword": {
+		"forgotPassword": "Şifremi Unuttum",
+		"forgotPasswordDescription": "Şifrenizi sıfırlamak için kullanılan bağlantıyı gönderebilmemiz için hesabınızı oluştururken kullandığınız e-postayı girin",
+		"enterYourEmailAddress": "E-posta adresinizi girin",
+		"send": "Gönder",
+		"or": "VEYA",
+		"backToLoginIn": "Girişe Geri Dön"
+	},
+	"customErrorBoundary": {
+		"somethingWentWrong": "Bir şeyler yanlış gitti !!",
+		"ourApologiesForTheInconvenience": "Bu konuda üzgünüz.",
+		"encounteredIssue": "Talebiniz işlenirken bir sorunla karşılaştık.",
+		"contactOurSupportTeam": "Sorun devam ederse lütfen daha sonra tekrar deneyin veya destek ekibimizle iletişime geçin.",
+		"tryAgain": "Tekrar Deneyin"
+	},
+	"networkCheckInfo": {
+		"whoops": "Hata!!",
+		"noNetworkDescription": "İnternet bağlantısı bulunamadı. Bağlantınızı kontrol edin veya tekrar deneyin.",
+		"tryAgain": "Tekrar deneyin"
+	},
+	"welcomeBack": {
+		"welcomeBack": "Tekrar Hoş Geldiniz",
+		"loginInToYourAccountBelow": "Hesabınıza giriş yapın"
+	},
+	"validationMessages": {
+		"enterCorrectEmailAddress": "Doğru e-posta adresini girin*",
+		"enterCorrectPassword": "Doğru şifreyi girin*",
+		"mobileNumberMustBeTenDigits": "Cep telefonu numarası 10 haneli olmalıdır*"
+	},
+	"customErrorModal": {
+		"failureMessage": "Başarısızlık Mesajı",
+		"okay": "Tamam"
+	},
+	"customTextInput": {
+		"indiaCode": "+91"
+	}
 }

@@ -1,11 +1,12 @@
-import LocalizedStrings from 'react-native-localization';
-import en from '@shared/localization/en.json';
-import tr from '@shared/localization/tr.json';
+import LocalizedStrings from "react-native-localization";
+import en from "@shared/localization/en.json";
+import tr from "@shared/localization/tr.json";
 
 const localStrings = new LocalizedStrings({
-  tr,
-  en,
+	tr,
+	en
 });
 // ? Set the language manually
-localStrings.setLanguage('en');
+localStrings.setLanguage("en");
+
 export default localStrings;

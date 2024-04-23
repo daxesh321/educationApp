@@ -1,9 +1,15 @@
-import React from "react";
-import {FC} from "react";
-import {KeyboardTypeOptions, Text, TextInput, View} from "react-native";
+import React, {useState, FC} from "react";
+import {
+	KeyboardTypeOptions,
+	Text,
+	TextInput,
+	TouchableOpacity,
+	View
+} from "react-native";
 import styles from "./styles";
-import {STRINGS} from "@shared/constant/strings";
 import {COLORS} from "@shared/theme/colors";
+import {SvgIcons} from "@assets/svg/svgIcons";
+import localStrings from "@shared/localization";
 
 interface CustomTextInputProps {
 	value: string;
@@ -14,7 +20,7 @@ interface CustomTextInputProps {
 	errorMessage?: string | undefined;
 	svgIcon?: React.ReactNode;
 	isCountryCode?: boolean;
-	secureTextEntry?: boolean;
+	isEyeIconVisible?: boolean;
 }
 
 const CustomTextInput: FC<CustomTextInputProps> = ({
@@ -26,15 +32,22 @@ const CustomTextInput: FC<CustomTextInputProps> = ({
 	errorMessage,
 	svgIcon,
 	isCountryCode,
-	secureTextEntry
+	isEyeIconVisible = false
 }: CustomTextInputProps) => {
+	const [isPasswordSecure, setIsPasswordSecure] = useState<boolean>(
+		isEyeIconVisible ? true : false
+	);
+	const isError = errorMessage?.length !== 0 && errorMessage !== undefined;
+
 	return (
 		<>
-			<View style={styles.container}>
+			<View style={isError ? styles.errorMainContainer : styles.mainContainer}>
 				<View style={styles.iconContainer}>{svgIcon}</View>
 				{isCountryCode && (
 					<View style={styles.countryCodeContainer}>
-						<Text style={styles.countryCodeTxt}>{STRINGS.COUNTRY_CODE}</Text>
+						<Text style={styles.countryCodeTxt}>
+							{localStrings.customTextInput.indiaCode}
+						</Text>
 					</View>
 				)}
 				<View style={styles.inputContainer}>
@@ -46,11 +59,23 @@ const CustomTextInput: FC<CustomTextInputProps> = ({
 						style={styles.textInputContainer}
 						keyboardType={keyboardType}
 						maxLength={maxLength}
-						secureTextEntry={secureTextEntry}
+						secureTextEntry={isPasswordSecure ? true : false}
 					/>
 				</View>
+				{isEyeIconVisible && (
+					<TouchableOpacity
+						activeOpacity={0.1}
+						onPress={() =>
+							isPasswordSecure
+								? setIsPasswordSecure(false)
+								: setIsPasswordSecure(true)
+						}
+						style={styles.eyeIconContainer}>
+						{isPasswordSecure ? <SvgIcons.EYE_CLOSE /> : <SvgIcons.EYE_OPEN />}
+					</TouchableOpacity>
+				)}
 			</View>
-			{errorMessage?.length !== 0 && (
+			{isError && (
 				<View style={styles.errorContainer}>
 					<Text style={styles.errorTxt}>{errorMessage}</Text>
 				</View>

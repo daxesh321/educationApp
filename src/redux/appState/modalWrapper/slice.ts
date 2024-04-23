@@ -1,12 +1,22 @@
 import {SLICE_NAME} from "@redux/rootSliceName";
 import {createSlice} from "@reduxjs/toolkit";
+
+interface ErrorState {
+	message: string;
+	code: number;
+	errorData: object;
+}
 interface ModalWrapperInitialState {
-	errorData: any;
+	errorData: ErrorState;
 	isShowModal: boolean;
 }
 
 const modalWrapperInitialState: ModalWrapperInitialState = {
-	errorData: null,
+	errorData: {
+		message: "",
+		code: 0,
+		errorData: {}
+	},
 	isShowModal: false
 };
 
@@ -20,7 +30,7 @@ export const modalWrapperSlice = createSlice({
 		},
 		getRequestHideModal: state => {
 			state.isShowModal = false;
-			state.errorData = null;
+			state.errorData = modalWrapperInitialState.errorData;
 		}
 	}
 });

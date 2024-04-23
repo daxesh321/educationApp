@@ -20,11 +20,11 @@ const styles = StyleSheet.create<Styles>({
 	},
 	titleTxt: {
 		fontSize: normalize(20),
-		color: "black",
+		color: COLORS.BLACK,
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
 	},
 	shadowContainer: {
-		shadowColor: "#000",
+		shadowColor: COLORS.BLACK,
 		shadowOffset: {
 			width: 0,
 			height: 3

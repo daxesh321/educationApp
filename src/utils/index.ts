@@ -29,24 +29,20 @@ export const convertIntoFormData = (data: any) => {
 export const apiExceptions = (error: any) => {
 	switch (error.status) {
 		case 404:
-			console.log("Not Found", error);
 			Promise.reject(error);
 			break;
 		case 400:
-			console.log("Bad Request", error);
 			Promise.reject(error);
 			break;
 		case 401:
-			console.log("Unauthorized", error);
 			Promise.reject(error);
 			break;
 		case 403:
 			//token has expired renew the token here
-			console.log("Forbidden", error);
+
 			Promise.reject(error);
 			break;
 		default:
-			console.log("<----error---->", error);
 			Promise.reject(error);
 			break;
 	}

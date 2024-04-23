@@ -1,12 +1,10 @@
 import React, {memo, useEffect, useState} from "react";
 import {Image, Keyboard, Text, TouchableOpacity, View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
-import {STRINGS} from "@shared/constant/strings";
 import {normalize} from "@utils/ResponsiveDimension";
 import styles from "./styles";
 import CustomButton from "@shared/components/customButton";
-import keyboardAwareFunc from "@shared/components/keyboardAware/styles";
-import {Asset} from "@assets/index";
+import {Asset} from "@assets/images/index";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import NavigatorService from "@navigation/navigationService";
 import {SCREENS} from "@shared/constant";
@@ -14,7 +12,6 @@ import WelcomeBack from "@shared/components/welcomeBack";
 import {CodeField, Cursor} from "react-native-confirmation-code-field";
 import BackgroundTimer from "react-native-background-timer";
 import {OTP_TIME, REG_X} from "@shared/constant/appConfig";
-import moment from "moment";
 import {useDispatch} from "react-redux";
 import {sendOtpRequest, verifyOtpRequest} from "@redux/appState/auth/slice";
 import {
@@ -22,6 +19,9 @@ import {
 	ParamListBase,
 	RouteProp
 } from "@react-navigation/native";
+import {formatNumberToTime} from "@utils/dateManager";
+import keyboardAwareFunc from "@shared/components/keyboardAware";
+import localStrings from "@shared/localization";
 
 interface VerifyOtpProps {
 	navigation: NavigationProp<ParamListBase>;
@@ -40,7 +40,7 @@ interface VerifyOtpRequestObject {
 }
 
 const VerifyOtp: React.FC<VerifyOtpProps> = props => {
-	const {mobileNo} = props.route.params;
+	const {mobileNo} = props?.route?.params;
 	const [otp, setOtp] = useState<string>("");
 	const [otpTimer, setOtpTimer] = useState<number>(OTP_TIME.MAXIMUM_OTP_TIME);
 	const dispatch = useDispatch();
@@ -87,7 +87,7 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 	 */
 	const renderCell = ({index, symbol, isFocused}: RenderCellProps) => (
 		<Text key={index} style={[styles.cell, isFocused && styles.focusCell]}>
-			{symbol || (isFocused ? <Cursor /> : null)}{" "}
+			{symbol || (isFocused ? <Cursor /> : null)}
 		</Text>
 	);
 	/**
@@ -116,12 +116,10 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 	};
 
 	const renderTimerComponent = () => {
-		const duration = moment.duration(otpTimer, "seconds");
-		const formattedTime = moment.utc(duration.asMilliseconds()).format("mm:ss");
 		return (
 			<View style={styles.resendOtpContainer}>
 				<View style={styles.otpTimerContainer}>
-					<Text style={styles.otpTimerTxt}>{formattedTime}</Text>
+					<Text style={styles.otpTimerTxt}>{formatNumberToTime(otpTimer)}</Text>
 				</View>
 				<TouchableOpacity
 					onPress={resendOtp}
@@ -131,7 +129,9 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 							: styles.resendDisableContainer
 					}
 					disabled={otpTimer === 0 ? false : true}>
-					<Text style={styles.resendOtpTxt}>{STRINGS.RESEND_OTP_STRING}</Text>
+					<Text style={styles.resendOtpTxt}>
+						{localStrings.verifyOtp.dontGetOtpResendOtp}
+					</Text>
 				</TouchableOpacity>
 			</View>
 		);
@@ -148,6 +148,20 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 			</View>
 			<View style={styles.otpContainer}>
 				<WelcomeBack />
+				<View style={styles.otpSubContainer}>
+					<Text style={styles.otpMessageTxt}>
+						{localStrings.verifyOtp.otpMessage}
+					</Text>
+					<View style={styles.otpTextMessageContainer}>
+						<Text style={styles.otpMobileTxt}>{mobileNo}</Text>
+						<TouchableOpacity onPress={() => NavigatorService.back()}>
+							<Text style={styles.otpChangeTxt}>
+								{localStrings.verifyOtp.change}
+							</Text>
+						</TouchableOpacity>
+					</View>
+				</View>
+
 				<CodeField
 					value={otp}
 					onChangeText={val => onChangeOTP(val)}
@@ -161,7 +175,7 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 
 				<View style={styles.btnContainer}>
 					<CustomButton
-						title={STRINGS.VERIFY_OTP}
+						title={localStrings.verifyOtp.verifyOtp}
 						shadow
 						txtStyle={styles.loginTxt}
 						btnStyle={
@@ -171,10 +185,10 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 						onPress={() => handleVerifyOtp()}
 					/>
 					<View style={styles.orContainer}>
-						<Text style={styles.orTxt}>{STRINGS.OR}</Text>
+						<Text style={styles.orTxt}>{localStrings.verifyOtp.or}</Text>
 					</View>
 					<CustomButton
-						title={STRINGS.LOGIN_WITH_EMAIL}
+						title={localStrings.verifyOtp.loginWithEmail}
 						txtStyle={styles.loginOtpTxt}
 						btnStyle={styles.loginOtpBtn}
 						onPress={() => NavigatorService.navigate(SCREENS.LOGIN_SCREEN)}

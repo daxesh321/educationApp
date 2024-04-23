@@ -1,12 +1,10 @@
 import React, {memo} from "react";
 import {Image, Text, TouchableOpacity, View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
-import {STRINGS} from "@shared/constant/strings";
 import {normalize} from "@utils/ResponsiveDimension";
 import styles from "./styles";
 import CustomButton from "@shared/components/customButton";
-import keyboardAwareFunc from "@shared/components/keyboardAware/styles";
-import {Asset} from "@assets/index";
+import {Asset} from "@assets/images/index";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import {useFormik} from "formik";
 import {
@@ -20,6 +18,8 @@ import CustomTextInput from "@shared/components/customTextInput";
 import WelcomeBack from "@shared/components/welcomeBack";
 import {useDispatch} from "react-redux";
 import {verifyEmailRequest} from "@redux/appState/auth/slice";
+import keyboardAwareFunc from "@shared/components/keyboardAware";
+import localStrings from "@shared/localization";
 
 interface LoginProps {}
 
@@ -69,28 +69,30 @@ const Login: React.FC<LoginProps> = () => {
 						<SvgIcons.EMAIL height={normalize(20)} width={normalize(20)} />
 					}
 					keyboardType="email-address"
-					placeholder={STRINGS.ENTER_YOUR_EMAIL_ADDRESS}
-					errorMessage={errors.email ?? ""}
+					placeholder={localStrings.login.enterYourEmailAddress}
+					errorMessage={errors.email}
 				/>
 				<CustomTextInput
+					isEyeIconVisible
 					onChangeText={handleChange(FORMIK_INITIAL_KEY.PASSWORD)}
 					value={values.password}
 					svgIcon={
 						<SvgIcons.PASSWORD height={normalize(20)} width={normalize(20)} />
 					}
 					keyboardType="default"
-					placeholder={STRINGS.ENTER_YOUR_PASSWORD}
-					errorMessage={errors.password ?? ""}
-					secureTextEntry
+					placeholder={localStrings.login.enterYourPassword}
+					errorMessage={errors.password}
 				/>
 				<TouchableOpacity
 					style={styles.forgotContainer}
 					onPress={() => NavigatorService.navigate(SCREENS.FORGOT_PASSWORD)}>
-					<Text style={styles.forgotTxt}>{STRINGS.FORGET_PASSWORD}</Text>
+					<Text style={styles.forgotTxt}>
+						{localStrings.login.forgotPassword}
+					</Text>
 				</TouchableOpacity>
 				<View style={styles.btnContainer}>
 					<CustomButton
-						title={STRINGS.LOGIN}
+						title={localStrings.login.login}
 						shadow
 						txtStyle={styles.loginTxt}
 						btnStyle={valid ? styles.loginBtnUnValid : styles.loginBtn}
@@ -98,10 +100,10 @@ const Login: React.FC<LoginProps> = () => {
 						onPress={() => handleSubmit()}
 					/>
 					<View style={styles.orContainer}>
-						<Text style={styles.orTxt}>{STRINGS.OR}</Text>
+						<Text style={styles.orTxt}>{localStrings.login.or}</Text>
 					</View>
 					<CustomButton
-						title={STRINGS.LOGIN_WITH_OTP}
+						title={localStrings.login.loginWithOtp}
 						txtStyle={styles.loginOtpTxt}
 						btnStyle={styles.loginOtpBtn}
 						onPress={() => NavigatorService.navigate(SCREENS.LOGIN_OTP_SCREEN)}

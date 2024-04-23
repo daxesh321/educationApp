@@ -1,3 +1,4 @@
+import { COLORS } from '@shared/theme/colors';
 import { FONT_FAMILY } from '@shared/theme/fontFamily';
 import { normalize } from '@utils/ResponsiveDimension';
 import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from 'react-native';
@@ -14,7 +15,7 @@ interface Style {
 const styles = StyleSheet.create<Style>({
   container: {
     flex: 1,
-    backgroundColor: 'black',
+    backgroundColor: COLORS.BLACK,
     paddingHorizontal: normalize(20),
   },
   warningImage: {
@@ -25,22 +26,22 @@ const styles = StyleSheet.create<Style>({
   errorTitle: {
     fontSize: normalize(22),
     marginVertical: normalize(15),
-    color: '#EC675E',
+    color: COLORS.ORANGE10,
     letterSpacing: normalize(2),
-    fontFamily:FONT_FAMILY.EXTRA_BOLD
+    fontFamily:FONT_FAMILY.MONTSERRAT_EXTRA_BOLD
   },
   errorHeaderContainer: {alignItems: 'center'},
   footerDescription: {
-    color: 'white',
+    color: COLORS.WHITE,
     fontSize: normalize(16),
     letterSpacing: normalize(2),
     marginVertical: normalize(10),
-    fontFamily:FONT_FAMILY.SEMI_BOLD
+    fontFamily:FONT_FAMILY.MONTSERRAT_SEMI_BOLD
   },
   retryContainer: {
     width: '80%',
     borderRadius: normalize(10),
-    backgroundColor: '#E9AA53',
+    backgroundColor: COLORS.ORANGE20,
     justifyContent: 'center',
     alignItems: 'center',
     padding: normalize(10),
@@ -48,9 +49,9 @@ const styles = StyleSheet.create<Style>({
     marginTop: normalize(10),
   },
   tryAgainTxt: {
-    color: 'black',
+    color: COLORS.BLACK,
     fontSize: normalize(18),
-    fontFamily:FONT_FAMILY.SEMI_BOLD,
+    fontFamily:FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
     letterSpacing: normalize(2),
   },
 });

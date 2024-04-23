@@ -1,5 +1,5 @@
-import React, {useState} from "react";
-import {View, TextInput, StyleSheet} from "react-native";
+import React from "react";
+import {View, TextInput} from "react-native";
 import Icon from "react-native-vector-icons/Ionicons";
 import {palette} from "@shared/theme/themes";
 import styles from "./styles";

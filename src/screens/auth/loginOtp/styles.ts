@@ -18,6 +18,7 @@ interface Style {
 	btnContainer: ViewStyle;
 	forgotContainer: ViewStyle;
 	safeAreaContainer: ViewStyle;
+	subContainer:ViewStyle
 }
 
 const styles = StyleSheet.create<Style>({
@@ -89,6 +90,7 @@ const styles = StyleSheet.create<Style>({
 	btnContainer: {
 		justifyContent: "center",
 		alignItems: "center"
-	}
+	},
+	subContainer:{paddingHorizontal: normalize(20)}
 });
 export default styles;

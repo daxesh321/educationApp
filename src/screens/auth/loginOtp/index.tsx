@@ -1,12 +1,10 @@
 import React, {memo} from "react";
 import {Image, Text, View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
-import {STRINGS} from "@shared/constant/strings";
 import {normalize} from "@utils/ResponsiveDimension";
 import styles from "./styles";
 import CustomButton from "@shared/components/customButton";
-import keyboardAwareFunc from "@shared/components/keyboardAware/styles";
-import {Asset} from "@assets/index";
+import {Asset} from "@assets/images/index";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import {useFormik} from "formik";
 import {
@@ -20,6 +18,8 @@ import CustomTextInput from "@shared/components/customTextInput";
 import WelcomeBack from "@shared/components/welcomeBack";
 import {useDispatch} from "react-redux";
 import {sendOtpRequest} from "@redux/appState/auth/slice";
+import keyboardAwareFunc from "@shared/components/keyboardAware";
+import localStrings from "@shared/localization";
 
 interface LoginOtpProps {}
 interface SendOtpRequestObject {
@@ -55,23 +55,23 @@ const LoginOtp: React.FC<LoginOtpProps> = () => {
 					style={styles.logo}
 				/>
 			</View>
-			<View style={{paddingHorizontal: normalize(20)}}>
+			<View style={styles.subContainer}>
 				<WelcomeBack />
 				<CustomTextInput
 					onChangeText={handleChange(FORMIK_INITIAL_KEY.MOBILE_NO)}
 					value={values.mobileNo}
-					placeholder={STRINGS.ENTER_MOBILE_NUMBER}
+					placeholder={localStrings.loginOtp.enterYourMobileNumber}
 					keyboardType="decimal-pad"
 					maxLength={10}
 					svgIcon={
 						<SvgIcons.MOBILE height={normalize(20)} width={normalize(20)} />
 					}
 					isCountryCode
-					errorMessage={errors.mobileNo ?? ""}
+					errorMessage={errors.mobileNo}
 				/>
 				<View style={styles.btnContainer}>
 					<CustomButton
-						title={STRINGS.SEND_OTP}
+						title={localStrings.loginOtp.sendOtp}
 						shadow
 						txtStyle={styles.loginTxt}
 						btnStyle={valid ? styles.loginBtnUnValid : styles.loginBtn}
@@ -79,10 +79,10 @@ const LoginOtp: React.FC<LoginOtpProps> = () => {
 						onPress={() => handleSubmit()}
 					/>
 					<View style={styles.orContainer}>
-						<Text style={styles.orTxt}>{STRINGS.OR}</Text>
+						<Text style={styles.orTxt}>{localStrings.loginOtp.or}</Text>
 					</View>
 					<CustomButton
-						title={STRINGS.LOGIN_WITH_EMAIL}
+						title={localStrings.loginOtp.loginWithEmail}
 						txtStyle={styles.loginOtpTxt}
 						btnStyle={styles.loginOtpBtn}
 						onPress={() => NavigatorService.navigate(SCREENS.LOGIN_SCREEN)}

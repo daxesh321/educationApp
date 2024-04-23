@@ -1,15 +1,60 @@
 {
-  "Dashboard": { "welcomeBack": "Welcome Back", "hello": "Hello" },
-  "noLocationService": "Location Service Not Available",
-  "logout": "Logout",
-  "yes": "Yes",
-  "no": "No",
-  "cancel": "Cancel",
-  "areYouSure": "Are you sure?",
-  "logoutDesc": "You are about to log out, confirm?",
-  "noInternet": "No Internet Connection",
-  "somethingWentWrong": "Something went wrong..",
-  "tryAgain": "Try Again",
-  "search": "Search",
-  "enterYourName": "Enter your name"
+	"login": {
+		"enterYourEmailAddress": "Enter your email address",
+		"enterYourPassword": "Enter your Password",
+		"forgotPassword": "Forgot Password?",
+		"login": "Login",
+		"or": "OR",
+		"loginWithOtp": "Login with OTP"
+	},
+	"loginOtp": {
+		"enterYourMobileNumber": "Enter Your Mobile Number",
+		"sendOtp": "Send OTP",
+		"or": "OR",
+		"loginWithEmail": "Login with Email"
+	},
+	"verifyOtp": {
+		"dontGetOtpResendOtp": "Don’t get otp? Resend OTP",
+		"otpMessage": "A 4 digit OTP has been sent to the below number",
+		"change": "Change",
+		"verifyOtp": "Verify OTP",
+		"or": "OR",
+		"loginWithEmail": "Login with Email"
+	},
+	"forgotPassword": {
+		"forgotPassword": "Forgot Password",
+		"forgotPasswordDescription": "Enter the email you used to create your account so we can send you link for resetting your password",
+		"enterYourEmailAddress": "Enter your email address",
+		"send": "Send",
+		"or": "OR",
+		"backToLoginIn": "Back to Login in"
+	},
+	"customErrorBoundary": {
+		"somethingWentWrong": "Something went wrong !!",
+		"ourApologiesForTheInconvenience": "Our apologies for the inconvenience.",
+		"encounteredIssue": "We encountered an issue while processing your request.",
+		"contactOurSupportTeam": "Please try again later or contact our support team if the problem persists.",
+		"tryAgain": "Try Again"
+	},
+	"networkCheckInfo": {
+		"whoops": "Whoops!!",
+		"noNetworkDescription": "No Internet connection was found. Check your connection or try again.",
+		"tryAgain": "Try again"
+	},
+	"welcomeBack": {
+		"welcomeBack": "Welcome Back",
+		"loginInToYourAccountBelow": "login in to your account below"
+	},
+	"validationMessages": {
+		"enterCorrectEmailAddress": "Enter Correct email address*",
+		"enterCorrectPassword": "Enter Correct password*",
+		"mobileNumberMustBeTenDigits": "Mobile number must be 10 digits*"
+	},
+	"customErrorModal": {
+		"failureMessage": "Failure Message",
+		"okay": "Okay"
+	},
+	"customTextInput": {
+		"indiaCode": "+91"
+	}
 }

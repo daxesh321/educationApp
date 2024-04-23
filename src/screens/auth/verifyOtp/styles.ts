@@ -26,6 +26,12 @@ interface Style {
 	resendOtpTxt: TextStyle;
 	resendEnableContainer: ViewStyle;
 	resendDisableContainer: ViewStyle;
+	otpMessageContainer: ViewStyle;
+	otpMessageTxt: TextStyle;
+	otpMobileTxt: TextStyle;
+	otpChangeTxt: TextStyle;
+	otpTextMessageContainer: ViewStyle;
+	otpSubContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Style>({
@@ -105,7 +111,7 @@ const styles = StyleSheet.create<Style>({
 		alignItems: "center",
 		alignSelf: "center",
 		paddingTop: normalize(12),
-		color: COLORS.BLACK,
+		color: COLORS.BLACK10,
 		fontSize: normalize(16),
 		backgroundColor: COLORS.WHITE,
 		borderColor: COLORS.BORDER_COLOR,
@@ -142,10 +148,41 @@ const styles = StyleSheet.create<Style>({
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
 	},
 	resendEnableContainer: {
-		opacity: 1
+		opacity: 1,
+		width: "60%",
+		alignItems: "flex-end"
 	},
 	resendDisableContainer: {
-		opacity: 0.3
-	}
+		opacity: 0.3,
+		width: "60%",
+		alignItems: "flex-end"
+	},
+	otpMessageContainer: {
+		marginTop: normalize(10)
+	},
+	otpMessageTxt: {
+		fontSize: normalize(12),
+		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
+		color: COLORS.BLACK10
+	},
+	otpTextMessageContainer: {
+		flexDirection: "row",
+		alignItems: "center",
+		marginTop: normalize(5)
+	},
+	otpChangeTxt: {
+		fontSize: normalize(12),
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		color: COLORS.PRIMARY_COLOR,
+		textDecorationLine: "underline",
+		marginLeft: normalize(10)
+	},
+	otpMobileTxt: {
+		fontSize: normalize(12),
+		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR,
+		color: COLORS.BLACK10,
+		letterSpacing: normalize(1)
+	},
+	otpSubContainer: {padding: normalize(10)}
 });
 export default styles;

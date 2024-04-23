@@ -20,6 +20,14 @@ import {
 } from "./responseModal";
 import NavigatorService from "@navigation/navigationService";
 import {SCREENS} from "@shared/constant";
+import {errorHandling} from "@utils/errorHandling";
+import {API_RESPONSE_MESSAGE} from "@shared/constant/appConfig";
+import {HTTPS_STATUS_CODE} from "@services/serverErrorCode";
+import {showSnackbar} from "@shared/components/customSnackBar";
+
+interface HandleNavigationParams {
+	message: string;
+}
 
 function* sendRequestOtp(payload: any): Generator<any, void, any> {
 	try {
@@ -28,7 +36,7 @@ function* sendRequestOtp(payload: any): Generator<any, void, any> {
 			authService.getSendOtp,
 			{mobileNo}
 		);
-		if (sendOtpResponse.data.status) {
+		if (sendOtpResponse.data.code === HTTPS_STATUS_CODE.SUCCESS) {
 			yield call(NavigatorService.navigate, SCREENS.VERIFY_OTP_SCREEN, {
 				mobileNo
 			});
@@ -52,12 +60,25 @@ function* verifyRequestOtp(payload: any): Generator<any, void, any> {
 				token
 			}
 		);
-		if (verifyOtpResponse.data.code === 200) {
+		if (verifyOtpResponse.data.code === HTTPS_STATUS_CODE.SUCCESS) {
 			yield call(NavigatorService.navigate, SCREENS.HOME_SCREEN);
 			yield put(setVerifyOtpResponse(verifyOtpResponse.data));
 		}
 	} catch (error) {
 		yield put(setVerifyOtpError(error));
+	}
+}
+
+function* handleNavigation(
+	data: HandleNavigationParams
+): Generator<any, void, any> {
+	switch (data.message) {
+		case API_RESPONSE_MESSAGE.USER_ALREADY_LOGGED_IN:
+			yield call(errorHandling, data);
+			break;
+		default:
+			NavigatorService.navigate(SCREENS.HOME_SCREEN);
+			break;
 	}
 }
 
@@ -72,8 +93,9 @@ function* verifyRequestEmail(payload: any): Generator<any, void, any> {
 				userPassword
 			}
 		);
-		if (verifyRequestEmailResponse.data.code === 200) {
-			yield call(NavigatorService.navigate, SCREENS.HOME_SCREEN);
+
+		if (verifyRequestEmailResponse.data.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield call(handleNavigation, verifyRequestEmailResponse.data);
 			yield put(setVerifyEmailResponse(verifyRequestEmailResponse.data));
 		}
 	} catch (error) {
@@ -90,11 +112,15 @@ function* forgotPasswordRequest(payload: any): Generator<any, void, any> {
 				email
 			}
 		);
-		if (forgotPasswordResponse.data.code === 200) {
+
+		if (forgotPasswordResponse.data.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield call(showSnackbar, {
+				title: forgotPasswordResponse.data.message,
+				type: "success"
+			});
 			yield put(setForgotPasswordResponse(forgotPasswordResponse.data));
 		}
 	} catch (error) {
-		console.log("🚀 ~ function*verifyRequestOtp ~ error:", error);
 		yield put(setForgotPasswordError(error));
 	}
 }

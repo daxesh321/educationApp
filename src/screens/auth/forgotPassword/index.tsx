@@ -1,11 +1,9 @@
 import React, {memo} from "react";
 import {Image, Text, View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
-import {STRINGS} from "@shared/constant/strings";
 import {normalize} from "@utils/ResponsiveDimension";
 import CustomButton from "@shared/components/customButton";
-import keyboardAwareFunc from "@shared/components/keyboardAware/styles";
-import {Asset} from "@assets/index";
+import {Asset} from "@assets/images/index";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import {useFormik} from "formik";
 import {
@@ -18,6 +16,8 @@ import styles from "./styles";
 import CustomTextInput from "@shared/components/customTextInput";
 import {useDispatch} from "react-redux";
 import {forgotPasswordRequest} from "@redux/appState/auth/slice";
+import keyboardAwareFunc from "@shared/components/keyboardAware";
+import localStrings from "@shared/localization";
 interface ForgotPasswordProps {}
 interface ForgotPasswordRequestObject {
 	email: string;
@@ -57,12 +57,12 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = () => {
 					<SvgIcons.LOCK height={normalize(100)} width={normalize(100)} />
 					<View style={styles.forgotContainer}>
 						<Text style={styles.forgotTxt}>
-							{STRINGS.EMAIL_FORGET_PASSWORD}
+							{localStrings.forgotPassword.forgotPassword}
 						</Text>
 					</View>
 					<View style={styles.forgotContainer}>
 						<Text style={styles.forgotDescriptionTxt}>
-							{STRINGS.FORGOT_PASSWORD_DESCRIPTION}
+							{localStrings.forgotPassword.forgotPasswordDescription}
 						</Text>
 					</View>
 				</View>
@@ -73,12 +73,12 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = () => {
 						<SvgIcons.EMAIL height={normalize(20)} width={normalize(20)} />
 					}
 					keyboardType="email-address"
-					placeholder={STRINGS.ENTER_YOUR_EMAIL_ADDRESS}
-					errorMessage={errors.email ?? ""}
+					placeholder={localStrings.forgotPassword.enterYourEmailAddress}
+					errorMessage={errors.email}
 				/>
 				<View style={styles.btnContainer}>
 					<CustomButton
-						title={STRINGS.SEND}
+						title={localStrings.forgotPassword.send}
 						shadow
 						txtStyle={styles.sendTxt}
 						btnStyle={valid ? styles.sendBtnUnValid : styles.sendBtn}
@@ -86,10 +86,10 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = () => {
 						onPress={() => handleSubmit()}
 					/>
 					<View style={styles.orContainer}>
-						<Text style={styles.orTxt}>{STRINGS.OR}</Text>
+						<Text style={styles.orTxt}>{localStrings.forgotPassword.or}</Text>
 					</View>
 					<CustomButton
-						title={STRINGS.BACK_TO_LOGIN}
+						title={localStrings.forgotPassword.backToLoginIn}
 						txtStyle={styles.backToLoginTxt}
 						btnStyle={styles.backToLoginBtn}
 						onPress={() => NavigatorService.back()}
