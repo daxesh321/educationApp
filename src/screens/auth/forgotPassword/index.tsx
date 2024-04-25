@@ -1,6 +1,5 @@
 import React, {memo} from "react";
-import {Image, Text, View} from "react-native";
-import {SafeAreaView} from "react-native-safe-area-context";
+import {Image, Keyboard, Text, View} from "react-native";
 import {normalize} from "@utils/ResponsiveDimension";
 import CustomButton from "@shared/components/customButton";
 import {Asset} from "@assets/images/index";
@@ -35,6 +34,7 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = () => {
 	const {handleChange, values, errors, handleSubmit} = formik;
 
 	const handleOnSend = () => {
+		Keyboard.dismiss()
 		const reqObj: ForgotPasswordRequestObject = {
 			email: values.email
 		};
@@ -43,7 +43,7 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = () => {
 
 	const valid = !formik.isValid || values.email.length == 0;
 	return (
-		<SafeAreaView style={styles.safeAreaContainer}>
+		<View style={styles.mainContainer}>
 			<View style={styles.appLogoIconContainer}>
 				<Image source={Asset.AUTH_BACKGROUND} style={styles.appLogoImage} />
 				<SvgIcons.APP_LOGO
@@ -54,7 +54,6 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = () => {
 			</View>
 			<View style={styles.container}>
 				<View style={styles.forgotMainContainer}>
-					<SvgIcons.LOCK height={normalize(100)} width={normalize(100)} />
 					<View style={styles.forgotContainer}>
 						<Text style={styles.forgotTxt}>
 							{localStrings.forgotPassword.forgotPassword}
@@ -96,7 +95,7 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = () => {
 					/>
 				</View>
 			</View>
-		</SafeAreaView>
+		</View>
 	);
 };
 

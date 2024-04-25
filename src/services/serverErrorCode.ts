@@ -13,26 +13,20 @@ export enum HttpStatusCodeString {
 	NETWORK_CONNECTION = "Network Error"
 }
 
-type ErrorObject = {
-	message: string;
-	code?: number;
-	errorData?: any;
-};
-
-interface ErrorDataResponse {
-	status: number;
-}
-
 interface ErrorData {
-	message: string;
-	response: ErrorDataResponse;
+	data: {
+		message: string;
+		code: number;
+	};
 }
 
-const getErrorCode = (error: ErrorData): ErrorObject => ({
-	message: error.message,
-	code: error?.response?.status,
-	errorData: error?.response
-});
+const getErrorCode = (error: ErrorData) => {
+	return {
+		message: error?.data?.message,
+		code: error?.data?.code,
+		errorData: error?.data
+	};
+};
 
 export const errorUtils = {
 	getErrorCode

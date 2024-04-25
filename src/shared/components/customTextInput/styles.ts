@@ -3,6 +3,7 @@ import {FONT_FAMILY} from "@shared/theme/fontFamily";
 import {normalize} from "@utils/ResponsiveDimension";
 import {getPlatform} from "@utils/deviceInfo";
 import {StyleSheet, TextStyle, ViewStyle} from "react-native";
+import GlobalStyles from "@shared/theme/globalStyle";
 
 interface Style {
 	mainContainer: ViewStyle;
@@ -23,7 +24,9 @@ const styles = StyleSheet.create<Style>({
 		borderColor: COLORS.BORDER_COLOR,
 		borderRadius: normalize(5),
 		marginTop: normalize(30),
-		height: normalize(40)
+		height: normalize(40),
+		backgroundColor:COLORS.WHITE,
+		...GlobalStyles.shadow
 	},
 	errorMainContainer: {
 		borderWidth: normalize(1),
@@ -31,7 +34,9 @@ const styles = StyleSheet.create<Style>({
 		borderColor: COLORS.PRIMARY_COLOR,
 		borderRadius: normalize(5),
 		marginTop: normalize(30),
-		height: normalize(40)
+		height: normalize(40),
+		backgroundColor:COLORS.WHITE,
+		...GlobalStyles.shadow
 	},
 	iconContainer: {padding: normalize(10)},
 	countryCodeContainer: {

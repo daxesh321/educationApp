@@ -1,6 +1,5 @@
 import React, {memo} from "react";
-import {Image, Text, TouchableOpacity, View} from "react-native";
-import {SafeAreaView} from "react-native-safe-area-context";
+import {Image, Keyboard, Text, TouchableOpacity, View} from "react-native";
 import {normalize} from "@utils/ResponsiveDimension";
 import styles from "./styles";
 import CustomButton from "@shared/components/customButton";
@@ -41,6 +40,7 @@ const Login: React.FC<LoginProps> = () => {
 	const {handleChange, values, errors, handleSubmit} = formik;
 
 	const handleOnSave = () => {
+		Keyboard.dismiss()
 		const reqObj: VerifyEmailPasswordRequestObject = {
 			userEmail: values.email,
 			userPassword: values.password
@@ -51,7 +51,7 @@ const Login: React.FC<LoginProps> = () => {
 	const valid =
 		!formik.isValid || values.email.length == 0 || values.password.length == 0;
 	return (
-		<SafeAreaView style={styles.safeAreaContainer}>
+		<View style={styles.mainContainer}>
 			<View style={styles.appLogoIconContainer}>
 				<Image source={Asset.AUTH_BACKGROUND} style={styles.appLogoImage} />
 				<SvgIcons.APP_LOGO
@@ -110,7 +110,7 @@ const Login: React.FC<LoginProps> = () => {
 					/>
 				</View>
 			</View>
-		</SafeAreaView>
+		</View>
 	);
 };
 

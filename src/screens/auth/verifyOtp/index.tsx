@@ -1,17 +1,15 @@
 import React, {memo, useEffect, useState} from "react";
 import {Image, Keyboard, Text, TouchableOpacity, View} from "react-native";
-import {SafeAreaView} from "react-native-safe-area-context";
 import {normalize} from "@utils/ResponsiveDimension";
 import styles from "./styles";
 import CustomButton from "@shared/components/customButton";
 import {Asset} from "@assets/images/index";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import NavigatorService from "@navigation/navigationService";
-import {SCREENS} from "@shared/constant";
 import WelcomeBack from "@shared/components/welcomeBack";
 import {CodeField, Cursor} from "react-native-confirmation-code-field";
 import BackgroundTimer from "react-native-background-timer";
-import {OTP_TIME, REG_X} from "@shared/constant/appConfig";
+import {OTP_CELL_COUNT, OTP_TIME, REG_X} from "@shared/constant/appConfig";
 import {useDispatch} from "react-redux";
 import {sendOtpRequest, verifyOtpRequest} from "@redux/appState/auth/slice";
 import {
@@ -45,6 +43,8 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 	const [otpTimer, setOtpTimer] = useState<number>(OTP_TIME.MAXIMUM_OTP_TIME);
 	const dispatch = useDispatch();
 	const timerOn = false;
+	const isResendEnabled = otpTimer === 0;
+	const isValidOtpLength = otp.length !== OTP_CELL_COUNT;
 
 	/**
 	 * Call the 'startTimer' function when the timerOn value changed
@@ -99,6 +99,7 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 		}, 1000);
 	};
 	const resendOtp = () => {
+		Keyboard.dismiss()
 		setOtp("");
 		setOtpTimer(OTP_TIME.MAXIMUM_OTP_TIME);
 		startTimer();
@@ -109,6 +110,7 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 	};
 
 	const handleVerifyOtp = () => {
+		Keyboard.dismiss();
 		const reqObj: VerifyOtpRequestObject = {
 			otp
 		};
@@ -121,23 +123,28 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 				<View style={styles.otpTimerContainer}>
 					<Text style={styles.otpTimerTxt}>{formatNumberToTime(otpTimer)}</Text>
 				</View>
-				<TouchableOpacity
-					onPress={resendOtp}
-					style={
-						otpTimer === 0
-							? styles.resendEnableContainer
-							: styles.resendDisableContainer
-					}
-					disabled={otpTimer === 0 ? false : true}>
-					<Text style={styles.resendOtpTxt}>
-						{localStrings.verifyOtp.dontGetOtpResendOtp}
+				<View style={styles.resendContainer}>
+					<Text style={styles.dontGetOtpTxt}>
+						{localStrings.verifyOtp.dontGetOtp}
 					</Text>
-				</TouchableOpacity>
+					<TouchableOpacity
+						disabled={isResendEnabled ? false : true}
+						onPress={resendOtp}>
+						<Text
+							style={
+								isResendEnabled
+									? styles.enableResendOtpTxt
+									: styles.disableResendOtpTxt
+							}>
+							{localStrings.verifyOtp.resendOtp}
+						</Text>
+					</TouchableOpacity>
+				</View>
 			</View>
 		);
 	};
 	return (
-		<SafeAreaView style={styles.safeAreaContainer}>
+		<View style={styles.container}>
 			<View style={styles.appLogoIconContainer}>
 				<Image source={Asset.AUTH_BACKGROUND} style={styles.appLogoImage} />
 				<SvgIcons.APP_LOGO
@@ -147,8 +154,8 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 				/>
 			</View>
 			<View style={styles.otpContainer}>
-				<WelcomeBack />
-				<View style={styles.otpSubContainer}>
+				<WelcomeBack isSubTitleVisible={false} />
+				<View>
 					<Text style={styles.otpMessageTxt}>
 						{localStrings.verifyOtp.otpMessage}
 					</Text>
@@ -165,7 +172,7 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 				<CodeField
 					value={otp}
 					onChangeText={val => onChangeOTP(val)}
-					cellCount={4}
+					cellCount={OTP_CELL_COUNT}
 					rootStyle={styles.codeFieldRoot}
 					keyboardType="number-pad"
 					textContentType="oneTimeCode"
@@ -179,23 +186,14 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 						shadow
 						txtStyle={styles.loginTxt}
 						btnStyle={
-							otp.length !== 4 ? styles.loginBtnUnValid : styles.loginBtn
+							isValidOtpLength ? styles.loginBtnUnValid : styles.loginBtn
 						}
-						disabled={otp.length !== 4 ? true : false}
+						disabled={isValidOtpLength ? true : false}
 						onPress={() => handleVerifyOtp()}
-					/>
-					<View style={styles.orContainer}>
-						<Text style={styles.orTxt}>{localStrings.verifyOtp.or}</Text>
-					</View>
-					<CustomButton
-						title={localStrings.verifyOtp.loginWithEmail}
-						txtStyle={styles.loginOtpTxt}
-						btnStyle={styles.loginOtpBtn}
-						onPress={() => NavigatorService.navigate(SCREENS.LOGIN_SCREEN)}
 					/>
 				</View>
 			</View>
-		</SafeAreaView>
+		</View>
 	);
 };
 

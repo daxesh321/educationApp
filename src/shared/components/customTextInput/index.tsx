@@ -52,6 +52,7 @@ const CustomTextInput: FC<CustomTextInputProps> = ({
 				)}
 				<View style={styles.inputContainer}>
 					<TextInput
+					    autoCorrect={false}
 						value={value}
 						onChangeText={onChangeText}
 						placeholder={placeholder}

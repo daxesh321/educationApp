@@ -13,17 +13,16 @@ const styles = StyleSheet.create<Style>({
 	mainContainer: {
 		flexDirection: "row",
 		width: "75%",
-		padding: normalize(10),
 		alignItems: "center"
 	},
 	mainTxt: {
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		fontSize: normalize(24),
-		color: COLORS.BLACK10
+		color: COLORS.BLACK10,
+		marginBottom:normalize(5)
 	},
 	iconContainer: {marginLeft: normalize(5)},
 	loginInTxt: {
-		paddingHorizontal: normalize(10),
 		color: COLORS.PRIMARY_COLOR,
 		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR,
 		fontSize: normalize(12)

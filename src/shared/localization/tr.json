@@ -14,20 +14,19 @@
 		"loginWithEmail": "E-posta ile Giriş Yap"
 	},
 	"verifyOtp": {
-		"dontGetOtpResendOtp": "OTP alamadınız mı? OTP'yi yeniden gönderin",
-		"otpMessage": "Aşağıdaki numaraya 4 haneli bir OTP gönderildi",
+		"dontGetOtp": "Otp Almadınız mı?",
+		"resendOtp":"Otp’yi Yeniden Gönder",
+		"otpMessage": "Aşağıdaki numaraya 4 basamaklı bir OTP gönderildi",
 		"change": "Değiştir",
-		"verifyOtp": "OTP'yi Doğrula",
-		"or": "YA DA",
-		"loginWithEmail": "E-posta ile Giriş Yap"
-	},
+		"verifyOtp": "OTP’yi Doğrula"
+	},	
 	"forgotPassword": {
 		"forgotPassword": "Şifremi Unuttum",
 		"forgotPasswordDescription": "Şifrenizi sıfırlamak için kullanılan bağlantıyı gönderebilmemiz için hesabınızı oluştururken kullandığınız e-postayı girin",
 		"enterYourEmailAddress": "E-posta adresinizi girin",
 		"send": "Gönder",
 		"or": "VEYA",
-		"backToLoginIn": "Girişe Geri Dön"
+		"backToLoginIn": "Girişe Geri"
 	},
 	"customErrorBoundary": {
 		"somethingWentWrong": "Bir şeyler yanlış gitti !!",
@@ -46,9 +45,9 @@
 		"loginInToYourAccountBelow": "Hesabınıza giriş yapın"
 	},
 	"validationMessages": {
-		"enterCorrectEmailAddress": "Doğru e-posta adresini girin*",
-		"enterCorrectPassword": "Doğru şifreyi girin*",
-		"mobileNumberMustBeTenDigits": "Cep telefonu numarası 10 haneli olmalıdır*"
+		"enterCorrectEmailAddress": "Doğru e-posta adresini girin",
+		"enterCorrectPassword": "Doğru şifreyi girin",
+		"mobileNumberMustBeTenDigits": "Cep telefonu numarası 10 haneli olmalıdır"
 	},
 	"customErrorModal": {
 		"failureMessage": "Başarısızlık Mesajı",

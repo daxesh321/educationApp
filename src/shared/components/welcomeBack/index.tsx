@@ -5,9 +5,13 @@ import {Text, View} from "react-native";
 import styles from "./styles";
 import localStrings from "@shared/localization";
 
-interface WelcomeBackProps {}
+interface WelcomeBackProps {
+	isSubTitleVisible?: boolean;
+}
 
-const WelcomeBack: FC<WelcomeBackProps> = () => {
+const WelcomeBack: FC<WelcomeBackProps> = ({
+	isSubTitleVisible = true
+}: WelcomeBackProps) => {
 	return (
 		<>
 			<View style={styles.mainContainer}>
@@ -18,11 +22,13 @@ const WelcomeBack: FC<WelcomeBackProps> = () => {
 					<SvgIcons.HAND height={normalize(25)} width={normalize(25)} />
 				</View>
 			</View>
-			<View>
-				<Text style={styles.loginInTxt}>
-					{localStrings.welcomeBack.loginInToYourAccountBelow}
-				</Text>
-			</View>
+			{isSubTitleVisible && (
+				<View>
+					<Text style={styles.loginInTxt}>
+						{localStrings.welcomeBack.loginInToYourAccountBelow}
+					</Text>
+				</View>
+			)}
 		</>
 	);
 };

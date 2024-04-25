@@ -3,7 +3,7 @@ import moment from "moment";
 export const formatNumberToTime = (number: number) => {
 	const formattedTime = moment()
 		.startOf("day")
-		.add(number, "minutes")
+		.add(number, "seconds")
 		.format("mm:ss");
 	return formattedTime;
 };

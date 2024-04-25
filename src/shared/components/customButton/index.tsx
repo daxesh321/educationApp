@@ -7,6 +7,7 @@ import {
 	ViewStyle,
 } from "react-native";
 import styles from "./styles";
+import GlobalStyles from "@shared/theme/globalStyle";
 
 interface CustomButtonProps {
 	title: string;
@@ -23,13 +24,13 @@ const CustomButton: React.FC<CustomButtonProps> = ({
 	disabled,
 	btnStyle,
 	txtStyle,
-	shadow
+	shadow = true
 }) => {
 	
 	const containerStyle = [
 		styles.container,
 		btnStyle,
-		shadow && styles.shadowContainer
+		shadow && GlobalStyles.shadow
 	];
 
 	return (

@@ -14,12 +14,11 @@
 		"loginWithEmail": "Login with Email"
 	},
 	"verifyOtp": {
-		"dontGetOtpResendOtp": "Don’t get otp? Resend OTP",
+		"dontGetOtp": "Don’t get otp?",
+		"resendOtp":"Resend OTP",
 		"otpMessage": "A 4 digit OTP has been sent to the below number",
 		"change": "Change",
-		"verifyOtp": "Verify OTP",
-		"or": "OR",
-		"loginWithEmail": "Login with Email"
+		"verifyOtp": "Verify OTP"
 	},
 	"forgotPassword": {
 		"forgotPassword": "Forgot Password",
@@ -27,7 +26,7 @@
 		"enterYourEmailAddress": "Enter your email address",
 		"send": "Send",
 		"or": "OR",
-		"backToLoginIn": "Back to Login in"
+		"backToLoginIn": "Back to Login"
 	},
 	"customErrorBoundary": {
 		"somethingWentWrong": "Something went wrong !!",
@@ -46,9 +45,9 @@
 		"loginInToYourAccountBelow": "login in to your account below"
 	},
 	"validationMessages": {
-		"enterCorrectEmailAddress": "Enter Correct email address*",
-		"enterCorrectPassword": "Enter Correct password*",
-		"mobileNumberMustBeTenDigits": "Mobile number must be 10 digits*"
+		"enterCorrectEmailAddress": "Enter correct email address",
+		"enterCorrectPassword": "Enter correct password",
+		"mobileNumberMustBeTenDigits": "Mobile number must be 10 digits"
 	},
 	"customErrorModal": {
 		"failureMessage": "Failure Message",

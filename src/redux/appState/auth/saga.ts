@@ -20,18 +20,29 @@ import {
 } from "./responseModal";
 import NavigatorService from "@navigation/navigationService";
 import {SCREENS} from "@shared/constant";
-import {errorHandling} from "@utils/errorHandling";
-import {API_RESPONSE_MESSAGE} from "@shared/constant/appConfig";
 import {HTTPS_STATUS_CODE} from "@services/serverErrorCode";
 import {showSnackbar} from "@shared/components/customSnackBar";
+import {PayloadAction} from "@reduxjs/toolkit";
 
-interface HandleNavigationParams {
-	message: string;
+interface SendRequestOtpPayload {
+	mobileNo: string;
 }
 
-function* sendRequestOtp(payload: any): Generator<any, void, any> {
+interface VerifyRequestOtpPayload{
+	otp:string	
+}
+
+interface VerifyRequestEmailPayload{
+	userEmail:string;
+	userPassword:string
+}
+
+interface ForgotPasswordRequestPayload{
+	email:string
+}
+function* sendRequestOtp(action: PayloadAction<SendRequestOtpPayload>): Generator<object, void,RequestOtpResponse> {
 	try {
-		const mobileNo = payload.payload.mobileNo;
+		const mobileNo = action.payload.mobileNo
 		const sendOtpResponse: RequestOtpResponse = yield call(
 			authService.getSendOtp,
 			{mobileNo}
@@ -47,9 +58,9 @@ function* sendRequestOtp(payload: any): Generator<any, void, any> {
 	}
 }
 
-function* verifyRequestOtp(payload: any): Generator<any, void, any> {
+function* verifyRequestOtp(action: PayloadAction<VerifyRequestOtpPayload>): Generator<object, void, any> {
 	try {
-		const otpNo = payload.payload.otp;
+		const otpNo = action.payload.otp;
 		const token = yield select(
 			(state: RootState) => state.authSlice.sendOtpData.result.token
 		);
@@ -69,23 +80,10 @@ function* verifyRequestOtp(payload: any): Generator<any, void, any> {
 	}
 }
 
-function* handleNavigation(
-	data: HandleNavigationParams
-): Generator<any, void, any> {
-	switch (data.message) {
-		case API_RESPONSE_MESSAGE.USER_ALREADY_LOGGED_IN:
-			yield call(errorHandling, data);
-			break;
-		default:
-			NavigatorService.navigate(SCREENS.HOME_SCREEN);
-			break;
-	}
-}
-
-function* verifyRequestEmail(payload: any): Generator<any, void, any> {
+function* verifyRequestEmail(action: PayloadAction<VerifyRequestEmailPayload>): Generator<object, void, RequestEmailPasswordResponse> {
 	try {
-		const userEmail = payload.payload.userEmail;
-		const userPassword = payload.payload.userPassword;
+		const userEmail = action.payload.userEmail;
+		const userPassword = action.payload.userPassword;
 		const verifyRequestEmailResponse: RequestEmailPasswordResponse = yield call(
 			authService.getVerifyEmail,
 			{
@@ -95,7 +93,7 @@ function* verifyRequestEmail(payload: any): Generator<any, void, any> {
 		);
 
 		if (verifyRequestEmailResponse.data.code === HTTPS_STATUS_CODE.SUCCESS) {
-			yield call(handleNavigation, verifyRequestEmailResponse.data);
+			yield call(NavigatorService.navigate, SCREENS.HOME_SCREEN);
 			yield put(setVerifyEmailResponse(verifyRequestEmailResponse.data));
 		}
 	} catch (error) {
@@ -103,9 +101,9 @@ function* verifyRequestEmail(payload: any): Generator<any, void, any> {
 	}
 }
 
-function* forgotPasswordRequest(payload: any): Generator<any, void, any> {
+function* forgotPasswordRequest(action: PayloadAction<ForgotPasswordRequestPayload>): Generator<object, void, RequestForgotPasswordResponse> {
 	try {
-		const email = payload.payload.email;
+		const email = action.payload.email;
 		const forgotPasswordResponse: RequestForgotPasswordResponse = yield call(
 			authService.getForgotPassword,
 			{
@@ -125,7 +123,7 @@ function* forgotPasswordRequest(payload: any): Generator<any, void, any> {
 	}
 }
 
-export function* watchGetAuth(): Generator<any, void, any> {
+export function* watchGetAuth(): Generator<object, void, void> {
 	yield takeLatest(AuthActionTypes.SEND_OTP_REQUEST, sendRequestOtp);
 	yield takeLatest(AuthActionTypes.VERIFY_OTP_REQUEST, verifyRequestOtp);
 	yield takeLatest(AuthActionTypes.VERIFY_EMAIL_REQUEST, verifyRequestEmail);

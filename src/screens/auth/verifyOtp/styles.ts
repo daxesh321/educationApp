@@ -2,9 +2,10 @@ import {COLORS} from "@shared/theme/colors";
 import {FONT_FAMILY} from "@shared/theme/fontFamily";
 import {normalize} from "@utils/ResponsiveDimension";
 import {ViewStyle, StyleSheet, TextStyle, ImageStyle} from "react-native";
+import GlobalStyles from "@shared/theme/globalStyle";
 
 interface Style {
-	safeAreaContainer: ViewStyle;
+	container: ViewStyle;
 	appLogoIconContainer: ViewStyle;
 	appLogoImage: ImageStyle;
 	logo: ImageStyle;
@@ -23,19 +24,20 @@ interface Style {
 	otpContainer: ViewStyle;
 	otpTimerContainer: ViewStyle;
 	otpTimerTxt: TextStyle;
-	resendOtpTxt: TextStyle;
-	resendEnableContainer: ViewStyle;
-	resendDisableContainer: ViewStyle;
+	dontGetOtpTxt: TextStyle;
+	enableResendOtpTxt: TextStyle;
+	disableResendOtpTxt: TextStyle;
+	resendContainer: ViewStyle;
 	otpMessageContainer: ViewStyle;
 	otpMessageTxt: TextStyle;
 	otpMobileTxt: TextStyle;
 	otpChangeTxt: TextStyle;
 	otpTextMessageContainer: ViewStyle;
-	otpSubContainer: ViewStyle;
+
 }
 
 const styles = StyleSheet.create<Style>({
-	safeAreaContainer: {
+	container: {
 		flex: 1,
 		backgroundColor: COLORS.WHITE
 	},
@@ -55,7 +57,8 @@ const styles = StyleSheet.create<Style>({
 	},
 	btnContainer: {
 		justifyContent: "center",
-		alignItems: "center"
+		alignItems: "center",
+		marginBottom:normalize(20)
 	},
 	loginTxt: {
 		color: COLORS.WHITE,
@@ -99,7 +102,8 @@ const styles = StyleSheet.create<Style>({
 		marginBottom: normalize(20)
 	},
 	codeFieldRoot: {
-		marginTop: normalize(30)
+		marginTop: normalize(30),
+		marginHorizontal: normalize(30)
 	},
 	cell: {
 		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR,
@@ -116,14 +120,15 @@ const styles = StyleSheet.create<Style>({
 		backgroundColor: COLORS.WHITE,
 		borderColor: COLORS.BORDER_COLOR,
 		borderWidth: normalize(1),
-		borderRadius: normalize(4)
+		borderRadius: normalize(4),
+		...GlobalStyles.shadow
 	},
 	focusCell: {
 		borderColor: COLORS.BORDER_COLOR
 	},
 	resendOtpContainer: {
 		flexDirection: "row",
-		marginTop: normalize(20),
+		marginTop: normalize(30),
 		justifyContent: "space-between",
 		alignItems: "center"
 	},
@@ -142,20 +147,32 @@ const styles = StyleSheet.create<Style>({
 		fontSize: normalize(12),
 		color: COLORS.PRIMARY_COLOR
 	},
-	resendOtpTxt: {
-		color: COLORS.BLACK20,
+	dontGetOtpTxt: {
+		color: COLORS.INPUT_COLOR,
 		fontSize: normalize(12),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
 	},
-	resendEnableContainer: {
+	enableResendOtpTxt: {
+		color: COLORS.PRIMARY_COLOR,
+		fontSize: normalize(12),
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		marginLeft: normalize(3),
 		opacity: 1,
-		width: "60%",
-		alignItems: "flex-end"
+		textDecorationLine: "underline"
 	},
-	resendDisableContainer: {
-		opacity: 0.3,
+	disableResendOtpTxt: {
+		color: COLORS.BLACK20,
+		fontSize: normalize(12),
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		marginLeft: normalize(3),
+		textDecorationLine: "underline",
+		opacity: 0.3
+	},
+	resendContainer: {
+		flexDirection: "row",
 		width: "60%",
-		alignItems: "flex-end"
+		justifyContent: "flex-end",
+		alignItems: "center"
 	},
 	otpMessageContainer: {
 		marginTop: normalize(10)
@@ -183,6 +200,6 @@ const styles = StyleSheet.create<Style>({
 		color: COLORS.BLACK10,
 		letterSpacing: normalize(1)
 	},
-	otpSubContainer: {padding: normalize(10)}
+	
 });
 export default styles;

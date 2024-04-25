@@ -10,6 +10,4 @@ export const REG_X = {
 	ACCEPT_TEN_DIGIT_NUMBER: /^\d{10}$/
 };
 
-export const API_RESPONSE_MESSAGE = {
-	USER_ALREADY_LOGGED_IN: "User already Logged in "
-};
+export const OTP_CELL_COUNT = 4

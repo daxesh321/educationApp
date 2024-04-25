@@ -26,28 +26,8 @@ export const convertIntoFormData = (data: any) => {
 	});
 	return formData;
 };
-export const apiExceptions = (error: any) => {
-	switch (error.status) {
-		case 404:
-			Promise.reject(error);
-			break;
-		case 400:
-			Promise.reject(error);
-			break;
-		case 401:
-			Promise.reject(error);
-			break;
-		case 403:
-			//token has expired renew the token here
 
-			Promise.reject(error);
-			break;
-		default:
-			Promise.reject(error);
-			break;
-	}
-};
-export const isEmpty = (obj: any) => {
+export const isEmpty = (obj: Array<object>) => {
 	return obj && Object.keys(obj).length === 0 && obj.constructor === Object;
 };
 
@@ -59,7 +39,7 @@ export const generateUUID = () => {
 	});
 };
 
-export const mergeObjects = (...objects: any) => {
+export const mergeObjects = (...objects: Array<object>) => {
 	return Object.assign({}, ...objects);
 };
 

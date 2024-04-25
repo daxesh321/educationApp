@@ -16,14 +16,14 @@ interface Style {
 	appLogoImage: ImageStyle;
 	logo: ImageStyle;
 	btnContainer: ViewStyle;
-	safeAreaContainer: ViewStyle;
+	mainContainer: ViewStyle;
 	forgotMainContainer: ViewStyle;
 	forgotContainer: ViewStyle;
 	forgotTxt: TextStyle;
 	forgotDescriptionTxt: TextStyle;
 }
 const styles = StyleSheet.create<Style>({
-	safeAreaContainer: {
+	mainContainer: {
 		flex: 1,
 		backgroundColor: COLORS.WHITE
 	},

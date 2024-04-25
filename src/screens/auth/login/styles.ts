@@ -18,11 +18,11 @@ interface Style {
 	logo: ImageStyle;
 	btnContainer: ViewStyle;
 	forgotContainer: ViewStyle;
-	safeAreaContainer: ViewStyle;
+	mainContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Style>({
-	safeAreaContainer: {
+	mainContainer: {
 		flex: 1,
 		backgroundColor: COLORS.WHITE
 	},

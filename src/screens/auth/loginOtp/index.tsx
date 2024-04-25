@@ -1,6 +1,5 @@
-import React, {memo} from "react";
-import {Image, Text, View} from "react-native";
-import {SafeAreaView} from "react-native-safe-area-context";
+import React, {memo, useEffect} from "react";
+import {Image, Keyboard, Text, View} from "react-native";
 import {normalize} from "@utils/ResponsiveDimension";
 import styles from "./styles";
 import CustomButton from "@shared/components/customButton";
@@ -20,6 +19,7 @@ import {useDispatch} from "react-redux";
 import {sendOtpRequest} from "@redux/appState/auth/slice";
 import keyboardAwareFunc from "@shared/components/keyboardAware";
 import localStrings from "@shared/localization";
+import { REG_X } from "@shared/constant/appConfig";
 
 interface LoginOtpProps {}
 interface SendOtpRequestObject {
@@ -33,20 +33,29 @@ const LoginOtp: React.FC<LoginOtpProps> = () => {
 		validationSchema: LOGIN_OTP_VALIDATION_SCHEME,
 		onSubmit: () => {
 			handleOnSave();
-		}
+		},
 	});
 	const {handleChange, values, errors, handleSubmit, isValid} = formik;
 
 	const handleOnSave = () => {
+		Keyboard.dismiss()
 		const reqObj: SendOtpRequestObject = {
 			mobileNo: values.mobileNo
 		};
 		dispatch(sendOtpRequest(reqObj));
 	};
 
+	const handleMobileNumberChange = (text: string) => {
+		const formattedText = text.replace(REG_X.ACCEPT_NUMERIC, "");
+		handleChange(FORMIK_INITIAL_KEY.MOBILE_NO)(formattedText);
+		if (formattedText.length === 10) {
+			Keyboard.dismiss();
+		}
+	};
+
 	const valid = !isValid || values.mobileNo.length == 0;
 	return (
-		<SafeAreaView style={styles.safeAreaContainer}>
+		<View style={styles.container}>
 			<View style={styles.appLogoIconContainer}>
 				<Image source={Asset.AUTH_BACKGROUND} style={styles.appLogoImage} />
 				<SvgIcons.APP_LOGO
@@ -58,7 +67,7 @@ const LoginOtp: React.FC<LoginOtpProps> = () => {
 			<View style={styles.subContainer}>
 				<WelcomeBack />
 				<CustomTextInput
-					onChangeText={handleChange(FORMIK_INITIAL_KEY.MOBILE_NO)}
+				 onChangeText={handleMobileNumberChange}
 					value={values.mobileNo}
 					placeholder={localStrings.loginOtp.enterYourMobileNumber}
 					keyboardType="decimal-pad"
@@ -89,7 +98,7 @@ const LoginOtp: React.FC<LoginOtpProps> = () => {
 					/>
 				</View>
 			</View>
-		</SafeAreaView>
+		</View>
 	);
 };
 

@@ -21,4 +21,9 @@ enum ModalWrapperActionTypes {
 	GET_REQUEST_HIDE_MODAL = "modalWrapper/getRequestHideModal"
 }
 
-export {AuthActionTypes, ModalWrapperActionTypes};
+enum LoaderWrapperActionTypes {
+	GET_REQUEST_SHOW_LOADER = "loaderWrapper/getRequestShowLoader",
+	GET_REQUEST_HIDE_LOADER = "loaderWrapper/getRequestHideLoader"
+}
+
+export {AuthActionTypes, ModalWrapperActionTypes,LoaderWrapperActionTypes};

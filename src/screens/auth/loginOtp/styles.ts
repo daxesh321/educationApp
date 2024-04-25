@@ -17,12 +17,12 @@ interface Style {
 	logo: ImageStyle;
 	btnContainer: ViewStyle;
 	forgotContainer: ViewStyle;
-	safeAreaContainer: ViewStyle;
+	container: ViewStyle;
 	subContainer:ViewStyle
 }
 
 const styles = StyleSheet.create<Style>({
-	safeAreaContainer: {
+	container: {
 		flex: 1,
 		backgroundColor: COLORS.WHITE
 	},

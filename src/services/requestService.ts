@@ -5,10 +5,19 @@ import axios, {
 	InternalAxiosRequestConfig
 } from "axios";
 import {errorUtils} from "./serverErrorCode";
-import {errorHandling} from "@utils/errorHandling";
+import {errorHandling, getErrorDispatch} from "@utils/errorHandling";
+import { getRequestHideLoader, getRequestShowLoader } from "@redux/appState/loaderWrapper/slice";
 
 interface ApiResponse<T> {
 	data: T;
+}
+
+interface ErrorResponse {
+	data:{
+	code: number;
+    message: string;
+    status: boolean;
+	}
 }
 export enum REQUEST_METHOD {
 	GET = "GET",
@@ -19,7 +28,7 @@ export enum REQUEST_METHOD {
 }
 // Axios Configuration
 const cancelToken: CancelTokenSource = axios.CancelToken.source();
-
+const dispatch = getErrorDispatch()
 // Request Handling Functions
 const axiosReq = <T>(
 	url: string,
@@ -35,27 +44,32 @@ const axiosReq = <T>(
 };
 
 axios.interceptors.request.use(
-	(config: AxiosRequestConfig<any>): InternalAxiosRequestConfig<any> => {
+	(config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
 		// You can modify the request config here (e.g., adding headers, logging)
-		return config as InternalAxiosRequestConfig<any>;
+		
+		dispatch(getRequestShowLoader())
+		return config ;
 	},
 	error => {
+		dispatch(getRequestHideLoader())
 		return Promise.reject(error);
 	}
 );
 
 axios.interceptors.response.use(
 	(response: AxiosResponse) => {
+		dispatch(getRequestHideLoader())
 		return response;
 	},
 	error => {
-		errorHandling(error);
-		return Promise.reject(errorUtils.getErrorCode(error));
+		dispatch(getRequestHideLoader())
+		errorHandling(error.response.data);
+		return Promise.reject(error.response);
 	}
 );
 
 // Error Handling Function
-const handleRequestError = (err: any): object => {
+const handleRequestError = (err: ErrorResponse): object => {
 	return errorUtils.getErrorCode(err);
 };
 
@@ -67,7 +81,7 @@ const fetchAxios = <T>(
 	return new Promise((resolve, reject) => {
 		axiosReq<T>(url, request)
 			.then((response: any) => {
-				resolve(response); // Extract data property from response
+				resolve(response);
 			})
 			.catch(err => {
 				reject(handleRequestError(err));
