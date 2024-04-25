@@ -1,17 +1,17 @@
 {
   "images" : [
     {
-      "filename" : "57.png",
+      "filename" : "ic_left_corner_1x.png",
       "idiom" : "universal",
       "scale" : "1x"
     },
     {
-      "filename" : "58.png",
+      "filename" : "ic_left_corner_2x.png",
       "idiom" : "universal",
       "scale" : "2x"
     },
     {
-      "filename" : "60.png",
+      "filename" : "ic_left_corner_3x.png",
       "idiom" : "universal",
       "scale" : "3x"
     }

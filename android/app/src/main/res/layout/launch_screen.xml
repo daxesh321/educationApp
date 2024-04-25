@@ -3,13 +3,28 @@
     android:orientation="vertical" 
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@android:color/white">
+    android:background="@color/primaryColor">
 
     <ImageView 
-        android:layout_width="200dp" 
-        android:layout_height="200dp" 
-        android:src="@drawable/ic_launcher" 
+        android:layout_width="wrap_content" 
+        android:layout_height="wrap_content" 
+        android:src="@drawable/ic_accquaint" 
         android:scaleType="centerCrop" 
         android:layout_centerInParent="true" />
 
+    <ImageView 
+        android:layout_width="100dp" 
+        android:layout_height="100dp" 
+        android:src="@drawable/ic_right_corner" 
+        android:scaleType="centerCrop" 
+        android:layout_alignParentTop="true" 
+        android:layout_alignParentRight="true" />
+
+    <ImageView 
+        android:layout_width="150dp" 
+        android:layout_height="150dp" 
+        android:src="@drawable/ic_left_corner" 
+        android:scaleType="centerCrop" 
+        android:layout_alignParentBottom="true" 
+        android:layout_alignParentLeft="true" />
 </RelativeLayout>
