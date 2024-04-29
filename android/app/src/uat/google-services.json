@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "204371344769",
+    "project_id": "lms-portal-a234b",
+    "storage_bucket": "lms-portal-a234b.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:204371344769:android:dbae446c2e65ae7a1dfc80",
+        "android_client_info": {
+          "package_name": "com.accquaint.uat"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBE_EjdpDfpm95JHrBk15hj1mkNkC8e4EQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

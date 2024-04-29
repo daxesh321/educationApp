@@ -11,3 +11,7 @@ export const REG_X = {
 };
 
 export const OTP_CELL_COUNT = 4
+
+export const NOTIFICATION_TYPE={
+	DASHBOARD:'dashboard'
+}

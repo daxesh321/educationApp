@@ -1,13 +1,14 @@
 import {
 	NavigationContainerRef,
 	StackActions,
-	CommonActions
+	CommonActions,
+	ParamListBase
 } from "@react-navigation/native";
 
-let navigator: NavigationContainerRef<any> | null;
+let navigator: NavigationContainerRef<ParamListBase> | null;
 
 const setTopLevelNavigator = (
-	navigatorRef: NavigationContainerRef<any> | null
+	navigatorRef: NavigationContainerRef<ParamListBase> | null
 ) => {
 	navigator = navigatorRef;
 };

@@ -1,4 +1,5 @@
 #import "AppDelegate.h"
+#import <Firebase.h>
 #import "RNSplashScreen.h"
 
 #import <React/RCTBundleURLProvider.h>
@@ -16,6 +17,7 @@
    {
      [RNSplashScreen show];
    }
+  [FIRApp configure];
    return ret;
 
 }
