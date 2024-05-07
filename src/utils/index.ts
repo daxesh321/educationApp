@@ -1,3 +1,5 @@
+import localStrings from "@shared/localization";
+import moment from "moment";
 import {Platform} from "react-native";
 
 export const capitalizeFirstLetter = (str: string) => {
@@ -57,4 +59,19 @@ export const deepClone = (obj: any) => {
 	}
 
 	return clone;
+};
+
+ export const getGreetingMessage = () => {
+    const currentTime = moment();
+    const currentHour = currentTime.hour();
+
+    if (currentHour >= 5 && currentHour < 12) {
+        return localStrings.dashBoard.goodMorning;
+    } else if (currentHour >= 12 && currentHour < 17) {
+        return localStrings.dashBoard.goodAfternoon;
+    } else if (currentHour >= 17 && currentHour < 21) {
+        return localStrings.dashBoard.goodEvening;
+    } else {
+        return localStrings.dashBoard.goodNight;
+    }
 };

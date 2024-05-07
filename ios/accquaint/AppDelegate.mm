@@ -16,8 +16,8 @@
    if (ret == YES)
    {
      [RNSplashScreen show];
+     [FIRApp configure];
    }
-  [FIRApp configure];
    return ret;
 
 }

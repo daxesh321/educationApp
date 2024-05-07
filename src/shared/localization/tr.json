@@ -15,11 +15,12 @@
 	},
 	"verifyOtp": {
 		"dontGetOtp": "Otp Almadınız mı?",
-		"resendOtp":"Otp’yi Yeniden Gönder",
+		"resendOtp": "Otp’yi Yeniden Gönder",
 		"otpMessage": "Aşağıdaki numaraya 4 basamaklı bir OTP gönderildi",
 		"change": "Değiştir",
-		"verifyOtp": "OTP’yi Doğrula"
-	},	
+		"verifyOtp": "OTP’yi Doğrula",
+		"newOtpSent": "Yeni OTP gönderildi"
+	},
 	"forgotPassword": {
 		"forgotPassword": "Şifremi Unuttum",
 		"forgotPasswordDescription": "Şifrenizi sıfırlamak için kullanılan bağlantıyı gönderebilmemiz için hesabınızı oluştururken kullandığınız e-postayı girin",
@@ -55,5 +56,34 @@
 	},
 	"customTextInput": {
 		"indiaCode": "+91"
+	},
+	"bottomTabBar": {
+		"dashboard": "Gösterge Paneli",
+		"report": "Rapor",
+		"paymnet": "Ödeme",
+		"profile": "Profil"
+	},
+	"dashBoard": {
+		"dashboard": "Gösterge Paneli",
+		"pendingFees": "Bekleyen Ücretler",
+		"enrolleeStudent": "Kayıt Olan Öğrenciler",
+		"facultiesFees": "Fakülte Ücretleri",
+		"latestEnrolleeStudent": "Son Kayıt Olan Öğrenciler",
+		"view": "Görüntüle",
+		"feesCollection": "Ücretlerin Toplanması",
+		"today": "Bugün",
+		"thisWeek": "Bu Hafta",
+		"thisMonth": "Bu Ay",
+		"studentFees": "Öğrenci Ücretleri",
+		"facultyFees": "Fakülte Ücretleri",
+		"pending": "Bekleyen",
+		"clearPayout": "Ödemeyi Temizle",
+		"totalFees": "Toplam Ücretler",
+		"monthlyLecture": "Aylık Ders",
+		"goodMorning": "Günaydın",
+		"goodAfternoon": "İyi Öğlenler",
+		"goodEvening": "İyi Akşamlar",
+		"goodNight": "İyi Geceler",
+		"topLecture": "En İyi Ders"
 	}
 }

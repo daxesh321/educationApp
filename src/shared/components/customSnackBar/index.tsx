@@ -110,7 +110,7 @@ const CustomSnackBar: React.FC<CustomSnackBarProps> = () => {
                 color = COLORS.GRAY;
                 break;
             case "success":
-                color = COLORS.GREEN;
+                color = COLORS.PRIMARY_COLOR;
                 break;
             case "warning":
                 color = COLORS.ORANGE;

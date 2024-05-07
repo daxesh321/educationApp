@@ -70,9 +70,9 @@ function* verifyRequestOtp(action: PayloadAction<VerifyRequestOtpPayload>): Gene
 				otpNo,
 				token
 			}
-		);
+		);		
 		if (verifyOtpResponse.data.code === HTTPS_STATUS_CODE.SUCCESS) {
-			yield call(NavigatorService.navigate, SCREENS.HOME_SCREEN);
+			yield call(NavigatorService.reset, SCREENS.DASHBOARD);
 			yield put(setVerifyOtpResponse(verifyOtpResponse.data));
 		}
 	} catch (error) {
@@ -93,7 +93,7 @@ function* verifyRequestEmail(action: PayloadAction<VerifyRequestEmailPayload>): 
 		);
 
 		if (verifyRequestEmailResponse.data.code === HTTPS_STATUS_CODE.SUCCESS) {
-			yield call(NavigatorService.navigate, SCREENS.HOME_SCREEN);
+			yield call(NavigatorService.reset, SCREENS.DASHBOARD);
 			yield put(setVerifyEmailResponse(verifyRequestEmailResponse.data));
 		}
 	} catch (error) {

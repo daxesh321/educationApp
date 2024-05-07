@@ -20,6 +20,7 @@ import {
 import {formatNumberToTime} from "@utils/dateManager";
 import keyboardAwareFunc from "@shared/components/keyboardAware";
 import localStrings from "@shared/localization";
+import { showSnackbar } from "@shared/components/customSnackBar";
 
 interface VerifyOtpProps {
 	navigation: NavigationProp<ParamListBase>;
@@ -107,6 +108,10 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 			mobileNo
 		};
 		dispatch(sendOtpRequest(reqObj));
+		showSnackbar({
+			title:localStrings.verifyOtp.newOtpSent,
+			type:"success"
+		})
 	};
 
 	const handleVerifyOtp = () => {

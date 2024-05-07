@@ -15,10 +15,11 @@
 	},
 	"verifyOtp": {
 		"dontGetOtp": "Don’t get otp?",
-		"resendOtp":"Resend OTP",
+		"resendOtp": "Resend OTP",
 		"otpMessage": "A 4 digit OTP has been sent to the below number",
 		"change": "Change",
-		"verifyOtp": "Verify OTP"
+		"verifyOtp": "Verify OTP",
+		"newOtpSent":"New OTP is sent"
 	},
 	"forgotPassword": {
 		"forgotPassword": "Forgot Password",
@@ -55,5 +56,34 @@
 	},
 	"customTextInput": {
 		"indiaCode": "+91"
+	},
+	"bottomTabBar": {
+		"dashboard": "Dashboard",
+		"report": "Report",
+		"paymnet": "Payment",
+		"profile": "Profile"
+	},
+	"dashBoard": {
+		"dashboard": "Dashboard",
+		"pendingFees": "Pending Fees",
+		"enrolleeStudent": "Enrollee Students",
+		"facultiesFees": "Faculties Fees",
+		"latestEnrolleeStudent": "Latest Enrollee Students",
+		"view": "View",
+		"feesCollection": "Fees Collection",
+		"today": "Today",
+		"thisWeek": "This Week",
+		"thisMonth": "This Month",
+		"studentFees": "Student fees",
+		"facultyFees": "Faculty Fees",
+		"pending":"Pendding",
+		"clearPayout":"Clear Payout",
+		"totalFees"	:"Total Fees",
+		"monthlyLecture":"Monthly lecture",
+		"goodMorning":"Good Morning",
+		"goodAfternoon":"Good Afternoon",
+		"goodEvening":"Good Evening",
+		"goodNight":"Good Night",
+		"topLecture":"Top Lecture"
 	}
 }

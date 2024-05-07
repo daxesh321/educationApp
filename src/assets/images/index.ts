@@ -4,4 +4,6 @@ export const Asset = {
 	NETWORK_SIGNAL: require("@assets/images/networkSignal.png"),
 	WARNING: require("@assets/images/warning.png"),
 	CLOSE: require("@assets/images/close.png"),
+	AVATAR: require("@assets/images/avatar.png"),
+	PRIVACY_LOCK: require("@assets/images/privacyLock.png"),
 };

@@ -4,23 +4,38 @@ import {
 	NavigationContainer,
 	NavigationContainerRef
 } from "@react-navigation/native";
-import {SCREENS} from "@shared/constant/index";
-import HomeScreen from "@screens/home";
-import Login from "@screens/auth/login";
+import {SCREENS} from "@shared/constant";
+import TabNavigator from "./tabNavigator";
 import LoginOtp from "@screens/auth/loginOtp";
-import NavigationService from "@navigation/navigationService";
 import VerifyOtp from "@screens/auth/verifyOtp";
+import Login from "@screens/auth/login";
 import ForgotPassword from "@screens/auth/forgotPassword";
+import NavigationService from "@navigation/navigationService";
+import {useSelector} from "react-redux";
+import {RootState} from "@redux/configureStore";
 
 const Stack = createStackNavigator();
 
 const Navigation = () => {
+	const verifyOtpToken = useSelector(
+		(state: RootState) => state.authSlice?.verifyOtpData?.result?.accessToken
+	);
+	const verifyEmailToken = useSelector(
+		(state: RootState) => state.authSlice?.verifyEmailData?.result?.accessToken
+	);
+	const initialRouteName =
+		verifyOtpToken || verifyEmailToken
+			? SCREENS.DASHBOARD
+			: SCREENS.LOGIN_OTP_SCREEN;
 	return (
 		<NavigationContainer
 			ref={(navigatorRef: NavigationContainerRef<{}>) => {
 				NavigationService.setTopLevelNavigator(navigatorRef);
 			}}>
-			<Stack.Navigator screenOptions={{headerShown: false}}>
+			<Stack.Navigator
+				initialRouteName={initialRouteName}
+				screenOptions={{headerShown: false}}>
+					<Stack.Screen name={SCREENS.DASHBOARD} component={TabNavigator} />
 				<Stack.Screen name={SCREENS.LOGIN_OTP_SCREEN} component={LoginOtp} />
 				<Stack.Screen name={SCREENS.VERIFY_OTP_SCREEN} component={VerifyOtp} />
 				<Stack.Screen name={SCREENS.LOGIN_SCREEN} component={Login} />
@@ -28,7 +43,7 @@ const Navigation = () => {
 					name={SCREENS.FORGOT_PASSWORD}
 					component={ForgotPassword}
 				/>
-				<Stack.Screen name={SCREENS.HOME_SCREEN} component={HomeScreen} />
+			
 			</Stack.Navigator>
 		</NavigationContainer>
 	);

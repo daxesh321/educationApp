@@ -1,8 +1,33 @@
+import {SvgIcons} from "@assets/svg/svgIcons";
+
 // ? Screens
 export const SCREENS = {
-	HOME_SCREEN: "HomeScreen",
+	DASHBOARD: "Dashboard",
 	LOGIN_SCREEN: "Login",
 	LOGIN_OTP_SCREEN: "LoginOtp",
 	VERIFY_OTP_SCREEN: "VerifyOtp",
-	FORGOT_PASSWORD: "ForgotPassword"
+	FORGOT_PASSWORD: "ForgotPassword",
+	REPORT_SCREEN: "Report",
+	CALENDER_SCREEN: "Calender",
+	PAYMNET_SCREEN: "Paymnet",
+	PROFILE_SCREEN: "Profile"
+};
+
+export const TAB_BAR_ICON = {
+	DASHBOARD: {
+		active: SvgIcons.DASHBOARD_ACTIVE_ICON,
+		inactive: SvgIcons.DASHBOARD_DEACTIVE_ICON
+	},
+	REPORT: {
+		active: SvgIcons.REPORT_ACTIVE_ICON,
+		inactive: SvgIcons.REPORT_DEACTIVE_ICON
+	},
+	PAYMENT: {
+		active: SvgIcons.PAYMENT_ACTIVE_ICON,
+		inactive: SvgIcons.PAYMENT_DEACTIVE_ICON
+	},
+	PROFILE: {
+		active: SvgIcons.PROFILE_ACTIVE_ICON,
+		inactive: SvgIcons.PROFILE_DEACTIVE_ICON
+	}
 };

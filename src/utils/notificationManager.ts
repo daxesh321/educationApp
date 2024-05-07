@@ -49,10 +49,10 @@ const NotificationManager = () => {
 			{
 				switch (navigationData?.screen_type) {
 					case NOTIFICATION_TYPE.DASHBOARD:
-						NavigatorService.navigate(SCREENS.HOME_SCREEN)
+						NavigatorService.navigate(SCREENS.DASHBOARD)
 						break;
 					default:
-						NavigatorService.navigate(SCREENS.HOME_SCREEN)
+						NavigatorService.navigate(SCREENS.DASHBOARD)
 						break;
 				}
 			}
