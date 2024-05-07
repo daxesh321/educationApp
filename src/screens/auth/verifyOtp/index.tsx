@@ -20,11 +20,12 @@ import {
 import {formatNumberToTime} from "@utils/dateManager";
 import keyboardAwareFunc from "@shared/components/keyboardAware";
 import localStrings from "@shared/localization";
-import { showSnackbar } from "@shared/components/customSnackBar";
+import {showSnackbar} from "@shared/components/customSnackBar";
+import {RootStackParamList} from "@navigation/index";
 
 interface VerifyOtpProps {
 	navigation: NavigationProp<ParamListBase>;
-	route: RouteProp<{params: {mobileNo: string}}, "params">;
+	route: RouteProp<RootStackParamList, "VerifyOtp">;
 }
 interface RenderCellProps {
 	index: number;
@@ -100,7 +101,7 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 		}, 1000);
 	};
 	const resendOtp = () => {
-		Keyboard.dismiss()
+		Keyboard.dismiss();
 		setOtp("");
 		setOtpTimer(OTP_TIME.MAXIMUM_OTP_TIME);
 		startTimer();
@@ -109,9 +110,9 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 		};
 		dispatch(sendOtpRequest(reqObj));
 		showSnackbar({
-			title:localStrings.verifyOtp.newOtpSent,
-			type:"success"
-		})
+			title: localStrings.verifyOtp.newOtpSent,
+			type: "success"
+		});
 	};
 
 	const handleVerifyOtp = () => {

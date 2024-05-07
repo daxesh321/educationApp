@@ -1,17 +1,17 @@
 import {SvgIcons} from "@assets/svg/svgIcons";
 
 // ? Screens
-export const SCREENS = {
-	DASHBOARD: "Dashboard",
-	LOGIN_SCREEN: "Login",
-	LOGIN_OTP_SCREEN: "LoginOtp",
-	VERIFY_OTP_SCREEN: "VerifyOtp",
-	FORGOT_PASSWORD: "ForgotPassword",
-	REPORT_SCREEN: "Report",
-	CALENDER_SCREEN: "Calender",
-	PAYMNET_SCREEN: "Paymnet",
-	PROFILE_SCREEN: "Profile"
-};
+export enum SCREENS {
+	DASHBOARD = "Dashboard",
+	LOGIN_SCREEN = "Login",
+	LOGIN_OTP_SCREEN = "LoginOtp",
+	VERIFY_OTP_SCREEN = "VerifyOtp",
+	FORGOT_PASSWORD = "ForgotPassword",
+	REPORT_SCREEN = "Report",
+	CALENDER_SCREEN = "Calender",
+	PAYMNET_SCREEN = "Paymnet",
+	PROFILE_SCREEN = "Profile"
+}
 
 export const TAB_BAR_ICON = {
 	DASHBOARD: {

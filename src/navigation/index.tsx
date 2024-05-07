@@ -14,7 +14,15 @@ import NavigationService from "@navigation/navigationService";
 import {useSelector} from "react-redux";
 import {RootState} from "@redux/configureStore";
 
-const Stack = createStackNavigator();
+export type RootStackParamList = {
+	LoginOtp: undefined;
+	VerifyOtp: {mobileNo: string};
+	Login: undefined;
+	ForgotPassword: undefined;
+	Dashboard: undefined;
+};
+
+const Stack = createStackNavigator<RootStackParamList>();
 
 const Navigation = () => {
 	const verifyOtpToken = useSelector(
@@ -23,10 +31,12 @@ const Navigation = () => {
 	const verifyEmailToken = useSelector(
 		(state: RootState) => state.authSlice?.verifyEmailData?.result?.accessToken
 	);
-	const initialRouteName =
+
+	const initialRouteName: keyof RootStackParamList =
 		verifyOtpToken || verifyEmailToken
 			? SCREENS.DASHBOARD
 			: SCREENS.LOGIN_OTP_SCREEN;
+
 	return (
 		<NavigationContainer
 			ref={(navigatorRef: NavigationContainerRef<{}>) => {
@@ -35,7 +45,6 @@ const Navigation = () => {
 			<Stack.Navigator
 				initialRouteName={initialRouteName}
 				screenOptions={{headerShown: false}}>
-					<Stack.Screen name={SCREENS.DASHBOARD} component={TabNavigator} />
 				<Stack.Screen name={SCREENS.LOGIN_OTP_SCREEN} component={LoginOtp} />
 				<Stack.Screen name={SCREENS.VERIFY_OTP_SCREEN} component={VerifyOtp} />
 				<Stack.Screen name={SCREENS.LOGIN_SCREEN} component={Login} />
@@ -43,7 +52,7 @@ const Navigation = () => {
 					name={SCREENS.FORGOT_PASSWORD}
 					component={ForgotPassword}
 				/>
-			
+				<Stack.Screen name={SCREENS.DASHBOARD} component={TabNavigator} />
 			</Stack.Navigator>
 		</NavigationContainer>
 	);
