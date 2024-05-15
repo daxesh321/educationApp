@@ -83,9 +83,6 @@ const callServiceApi = <T>(
 	url: string,
 	request: AxiosRequestConfig
 ): Promise<T> => {
-	console.log("url=", url);
-	console.log("request=", request);
-
 	return new Promise((resolve, reject) => {
 		fetchAxios<T>(url, request)
 			.then(response => {

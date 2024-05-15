@@ -109,10 +109,6 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 			mobileNo
 		};
 		dispatch(sendOtpRequest(reqObj));
-		showSnackbar({
-			title: localStrings.verifyOtp.newOtpSent,
-			type: "success"
-		});
 	};
 
 	const handleVerifyOtp = () => {
