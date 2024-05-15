@@ -27,6 +27,7 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = () => {
 	const formik = useFormik({
 		initialValues: FORGOT_PASSWORD_INITIAL_VALUES,
 		validationSchema: FORGOT_PASSWORD_VALIDATION_SCHEME,
+		validateOnChange: false,
 		onSubmit: () => {
 			handleOnSend();
 		}
@@ -34,18 +35,18 @@ const ForgotPassword: React.FC<ForgotPasswordProps> = () => {
 	const {handleChange, values, errors, handleSubmit} = formik;
 
 	const handleOnSend = () => {
-		Keyboard.dismiss()
+		Keyboard.dismiss();
 		const reqObj: ForgotPasswordRequestObject = {
 			email: values.email
 		};
 		dispatch(forgotPasswordRequest(reqObj));
 	};
 
-	const valid = !formik.isValid || values.email.length == 0;
+	const valid = values.email.length == 0;
 	return (
 		<View style={styles.mainContainer}>
 			<View style={styles.appLogoIconContainer}>
-				<Image source={Asset.AUTH_BACKGROUND} style={styles.appLogoImage} />
+				<Image source={Asset.AUTH_BACKGROUND} style={styles.appLogoImage} resizeMode="stretch" />
 				<SvgIcons.APP_LOGO
 					height={normalize(200)}
 					width={normalize(200)}

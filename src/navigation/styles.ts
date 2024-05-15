@@ -13,10 +13,10 @@ interface Style {
 	calenderIconContainer: ViewStyle;
 }
 
-const topMargin = SCREEN_HEIGHT > normalize(670) ? normalize(15) : normalize(0);
+const topMargin = SCREEN_HEIGHT >= normalize(700) ? normalize(15) : normalize(0);
 const bottomMargin =isAndroid()
-  ? SCREEN_HEIGHT > normalize(670) ? normalize(80) : normalize(75)
-  : SCREEN_HEIGHT > normalize(670) ? normalize(55) : normalize(75);
+  ? SCREEN_HEIGHT > normalize(700) ? normalize(80) : normalize(75)
+  : SCREEN_HEIGHT > normalize(700) ? normalize(55) : normalize(75);
 const styles = StyleSheet.create<Style>({
 	tabBarContainer: {
 		position: "absolute",

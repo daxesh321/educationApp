@@ -21,6 +21,7 @@ interface CustomTextInputProps {
 	svgIcon?: React.ReactNode;
 	isCountryCode?: boolean;
 	isEyeIconVisible?: boolean;
+	onBlur?:(str:string|undefined|unknown)=>void;
 }
 
 const CustomTextInput: FC<CustomTextInputProps> = ({
@@ -32,7 +33,8 @@ const CustomTextInput: FC<CustomTextInputProps> = ({
 	errorMessage,
 	svgIcon,
 	isCountryCode,
-	isEyeIconVisible = false
+	isEyeIconVisible = false,
+	onBlur
 }: CustomTextInputProps) => {
 	const [isPasswordSecure, setIsPasswordSecure] = useState<boolean>(
 		isEyeIconVisible ? true : false
@@ -52,6 +54,7 @@ const CustomTextInput: FC<CustomTextInputProps> = ({
 				)}
 				<View style={styles.inputContainer}>
 					<TextInput
+						onBlur={onBlur}
 					    autoCorrect={false}
 						value={value}
 						onChangeText={onChangeText}

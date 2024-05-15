@@ -6,18 +6,21 @@ import axios, {
 } from "axios";
 import {errorUtils} from "./serverErrorCode";
 import {errorHandling, getErrorDispatch} from "@utils/errorHandling";
-import { getRequestHideLoader, getRequestShowLoader } from "@redux/appState/loaderWrapper/slice";
+import {
+	getRequestHideLoader,
+	getRequestShowLoader
+} from "@redux/appState/loaderWrapper/slice";
 
 interface ApiResponse<T> {
 	data: T;
 }
 
 interface ErrorResponse {
-	data:{
-	code: number;
-    message: string;
-    status: boolean;
-	}
+	data: {
+		code: number;
+		message: string;
+		status: boolean;
+	};
 }
 export enum REQUEST_METHOD {
 	GET = "GET",
@@ -28,41 +31,28 @@ export enum REQUEST_METHOD {
 }
 // Axios Configuration
 const cancelToken: CancelTokenSource = axios.CancelToken.source();
-const dispatch = getErrorDispatch()
-// Request Handling Functions
-const axiosReq = <T>(
-	url: string,
-	request: AxiosRequestConfig
-): Promise<AxiosResponse<ApiResponse<T>>> => {
-	const axiosRequest: AxiosRequestConfig = {
-		...request,
-		url,
-		cancelToken: cancelToken.token,
-		headers: request.headers
-	};
-	return axios(axiosRequest);
-};
+const dispatch = getErrorDispatch();
 
 axios.interceptors.request.use(
 	(config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
 		// You can modify the request config here (e.g., adding headers, logging)
-		
-		dispatch(getRequestShowLoader())
-		return config ;
+
+		dispatch(getRequestShowLoader());
+		return config;
 	},
 	error => {
-		dispatch(getRequestHideLoader())
+		dispatch(getRequestHideLoader());
 		return Promise.reject(error);
 	}
 );
 
 axios.interceptors.response.use(
 	(response: AxiosResponse) => {
-		dispatch(getRequestHideLoader())
+		dispatch(getRequestHideLoader());
 		return response;
 	},
 	error => {
-		dispatch(getRequestHideLoader())
+		dispatch(getRequestHideLoader());
 		errorHandling(error.response.data);
 		return Promise.reject(error.response);
 	}
@@ -79,16 +69,16 @@ const fetchAxios = <T>(
 	request: AxiosRequestConfig
 ): Promise<T> => {
 	return new Promise((resolve, reject) => {
-		axiosReq<T>(url, request)
-			.then((response: any) => {
-				resolve(response);
+		axios
+			.request<T>({url, ...request, cancelToken: cancelToken.token})
+			.then((response: AxiosResponse<T>) => {
+				resolve(response.data);
 			})
 			.catch(err => {
 				reject(handleRequestError(err));
 			});
 	});
 };
-
 const callServiceApi = <T>(
 	url: string,
 	request: AxiosRequestConfig

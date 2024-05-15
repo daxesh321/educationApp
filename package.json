@@ -24,11 +24,13 @@
 		"ios-dev": "react-native run-ios --scheme 'Dev'",
 		"ios-qa": "react-native run-ios --scheme 'Qa'",
 		"ios-uat": "react-native run-ios --scheme 'Uat'",
-		"ios-prod": "react-native run-ios --scheme 'Prod'"
+		"ios-prod": "react-native run-ios --scheme 'Prod'",
+		"xcode": "cd ios && xed . && cd .."
 	},
 	"dependencies": {
 		"@commitlint/cli": "^19.2.1",
 		"@commitlint/config-conventional": "^19.1.0",
+		"@freakycoder/react-native-bounceable": "^1.0.3",
 		"@react-native-async-storage/async-storage": "^1.23.1",
 		"@react-native-community/netinfo": "^11.3.1",
 		"@react-native-firebase/app": "^19.2.2",

@@ -1,4 +1,35 @@
 import { DefaultTheme } from '@react-navigation/native';
+interface Theme {
+  dark: boolean;
+  colors: {
+      primary: string;
+      background: string;
+      card: string;
+      text: string;
+      border: string;
+      notification: string;
+  };
+}
+
+interface DarkTheme {
+  dark: boolean;
+  colors: {
+      primary: string;
+      foreground:string;
+      background: string;
+      card: string;
+      text: string;
+      border: string;
+      tabBar: string;
+      notification: string;
+      iconWhite: string;
+    iconBlack: string;
+    dynamicBackground: string;
+    shadow: string;
+    borderColor: string;
+  };
+}
+
 
 export const palette = {
   primary: '#0564d4',
@@ -27,7 +58,7 @@ export const palette = {
   dullWhite: '#f2f2f2',
 };
 
-export const LightTheme: any = {
+export const LightTheme: Theme = {
   dark: false,
   colors: {
     ...DefaultTheme.colors,
@@ -35,7 +66,7 @@ export const LightTheme: any = {
   },
 };
 
-export const DarkTheme: any = {
+export const DarkTheme: DarkTheme = {
   ...DefaultTheme,
   colors: {
     ...LightTheme.colors,

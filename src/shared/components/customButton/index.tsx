@@ -3,11 +3,11 @@ import {
 	StyleProp,
 	Text,
 	TextStyle,
-	TouchableOpacity,
 	ViewStyle,
 } from "react-native";
 import styles from "./styles";
 import GlobalStyles from "@shared/theme/globalStyle";
+import RNBounceable from "@freakycoder/react-native-bounceable";
 
 interface CustomButtonProps {
 	title: string;
@@ -34,12 +34,9 @@ const CustomButton: React.FC<CustomButtonProps> = ({
 	];
 
 	return (
-		<TouchableOpacity
-			style={containerStyle}
-			onPress={onPress}
-			disabled={disabled}>
+		<RNBounceable style={containerStyle} disabled={disabled} onPress={onPress}>
 			<Text style={[styles.titleTxt, txtStyle]}>{title}</Text>
-		</TouchableOpacity>
+		</RNBounceable>
 	);
 };
 export default CustomButton;

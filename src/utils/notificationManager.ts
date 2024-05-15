@@ -6,6 +6,10 @@ import { NOTIFICATION_TYPE } from "@shared/constant/appConfig";
 import NavigatorService from "@navigation/navigationService";
 import { SCREENS } from "@shared/constant";
 
+
+interface NavigationData {
+    screen_type?: string; // Assuming screen_type is a string
+}
 export const getFCMToken = async () => {
 	messaging().onTokenRefresh(token => {
 	  console.log('getFCMToken refreshToken', token);
@@ -44,7 +48,7 @@ const NotificationManager = () => {
 		handlePushNotification();
 	}, []);
 
-	const handleNotificationRedirection = (navigationData:any)=>{
+	const handleNotificationRedirection = (navigationData:NavigationData| undefined)=>{
 		if(navigationData?.screen_type)
 			{
 				switch (navigationData?.screen_type) {

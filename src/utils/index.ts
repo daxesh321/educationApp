@@ -1,7 +1,10 @@
 import localStrings from "@shared/localization";
 import moment from "moment";
 import {Platform} from "react-native";
-
+import { isAndroid } from "./deviceInfo";
+interface Data {
+	[key: string]: string | string[] | undefined;
+}
 export const capitalizeFirstLetter = (str: string) => {
 	return str && str.length ? str.charAt(0).toUpperCase() + str.slice(1) : str;
 };
@@ -10,25 +13,28 @@ export const generateRandomNumber = (min: number, max: number) => {
 	return Math.floor(min + Math.random() * (max + 1 - min));
 };
 
-export const convertIntoFormData = (data: any) => {
-	let formData = new FormData();
-	// here we use key as item
+export const convertIntoFormData = (data: Data): FormData => {
+    const formData = new FormData();
 
-	Object.keys(data).forEach(item => {
-		if (item === "images") {
-			data[item].forEach((imageData: any) => {
-				formData.append(item, imageData);
-			});
-		} else {
-			formData.append(
-				item,
-				Platform.OS === "ios" ? data[item] : data[item].toString()
-			);
-		}
-	});
-	return formData;
+    Object.keys(data).forEach((item: string) => {
+        const itemValue = data[item];
+        if (itemValue !== undefined) {
+            if (item === "images" && Array.isArray(itemValue)) {
+                itemValue.forEach((imageData: string) => {
+                    // Assuming imageData is a base64 string or a local file path
+                    formData.append(item, imageData);
+                });
+            } else {
+                formData.append(
+                    item,
+                   !isAndroid() ? itemValue : itemValue.toString()
+                );
+            }
+        }
+    });
+
+    return formData;
 };
-
 export const isEmpty = (obj: Array<object>) => {
 	return obj && Object.keys(obj).length === 0 && obj.constructor === Object;
 };
@@ -45,20 +51,25 @@ export const mergeObjects = (...objects: Array<object>) => {
 	return Object.assign({}, ...objects);
 };
 
-export const deepClone = (obj: any) => {
-	if (obj === null || typeof obj !== "object") {
-		return obj;
-	}
+export const deepClone = <T>(obj: T): T => {
+    if (obj === null || typeof obj !== "object") {
+        return obj;
+    }
 
-	let clone: any = Array.isArray(obj) ? [] : {};
+    let clone: T;
 
-	for (let key in obj) {
-		if (obj.hasOwnProperty(key)) {
-			clone[key] = deepClone(obj[key]);
-		}
-	}
+	if (Array.isArray(obj)) {
+        clone = [] as unknown as T;
+    } else {
+        clone = {} as unknown as T;
+    }
+    for (const key in obj) {
+        if (Object.prototype.hasOwnProperty.call(obj, key)) {
+            clone[key] = deepClone(obj[key]);
+        }
+    }
 
-	return clone;
+    return clone;
 };
 
  export const getGreetingMessage = () => {

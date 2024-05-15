@@ -1,7 +1,8 @@
 import {COLORS} from "@shared/theme/colors";
 import {FONT_FAMILY} from "@shared/theme/fontFamily";
-import {normalize} from "@utils/ResponsiveDimension";
-import {ViewStyle, StyleSheet, TextStyle, ImageStyle} from "react-native";
+import {SCREEN_HEIGHT, normalize} from "@utils/ResponsiveDimension";
+import {isAndroid } from "@utils/deviceInfo";
+import {ViewStyle, StyleSheet, TextStyle, ImageStyle, Platform} from "react-native";
 
 interface Style {
 	forgotTxt: TextStyle;
@@ -20,7 +21,6 @@ interface Style {
 	container: ViewStyle;
 	subContainer:ViewStyle
 }
-
 const styles = StyleSheet.create<Style>({
 	container: {
 		flex: 1,
@@ -81,8 +81,8 @@ const styles = StyleSheet.create<Style>({
 		alignItems: "center"
 	},
 	appLogoImage: {
-		width: "100%",
-		height: normalize(372)
+		width: "100%", 
+		height: !isAndroid() &&SCREEN_HEIGHT >=700?normalize(372):normalize(320)
 	},
 	logo: {
 		position: "absolute"

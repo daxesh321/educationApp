@@ -27,16 +27,13 @@ import {PayloadAction} from "@reduxjs/toolkit";
 interface SendRequestOtpPayload {
 	mobileNo: string;
 }
-
 interface VerifyRequestOtpPayload{
 	otp:string	
 }
-
 interface VerifyRequestEmailPayload{
 	userEmail:string;
 	userPassword:string
 }
-
 interface ForgotPasswordRequestPayload{
 	email:string
 }
@@ -47,37 +44,39 @@ function* sendRequestOtp(action: PayloadAction<SendRequestOtpPayload>): Generato
 			authService.getSendOtp,
 			{mobileNo}
 		);
-		if (sendOtpResponse.data.code === HTTPS_STATUS_CODE.SUCCESS) {
+		
+		if (sendOtpResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
 			yield call(NavigatorService.navigate, SCREENS.VERIFY_OTP_SCREEN, {
 				mobileNo
 			});
-			yield put(setSendOtpResponse(sendOtpResponse.data));
+			yield put(setSendOtpResponse(sendOtpResponse));
 		}
 	} catch (error) {
 		yield put(setSendOtpError(error));
 	}
 }
 
-function* verifyRequestOtp(action: PayloadAction<VerifyRequestOtpPayload>): Generator<object, void, any> {
-	try {
-		const otpNo = action.payload.otp;
-		const token = yield select(
-			(state: RootState) => state.authSlice.sendOtpData.result.token
-		);
-		const verifyOtpResponse: VerifyRequestOtpResponse = yield call(
-			authService.getVerifyOtp,
-			{
-				otpNo,
-				token
-			}
-		);		
-		if (verifyOtpResponse.data.code === HTTPS_STATUS_CODE.SUCCESS) {
-			yield call(NavigatorService.reset, SCREENS.DASHBOARD);
-			yield put(setVerifyOtpResponse(verifyOtpResponse.data));
-		}
-	} catch (error) {
-		yield put(setVerifyOtpError(error));
-	}
+function* verifyRequestOtp(action: PayloadAction<VerifyRequestOtpPayload>): Generator<object, void, VerifyRequestOtpResponse> {
+    try {
+        const otpNo = action.payload.otp;
+        const token: string | VerifyRequestOtpResponse = yield select(
+            (state: RootState) => state.authSlice.sendOtpData.result.token
+        );
+        const accessToken: string = typeof token === 'string' ? token : '';
+        const verifyOtpResponse: VerifyRequestOtpResponse = yield call(
+            authService.getVerifyOtp,
+            {
+                otpNo,
+                token: accessToken
+            }
+        );
+        if (verifyOtpResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+            yield call(NavigatorService.reset, SCREENS.DASHBOARD);
+            yield put(setVerifyOtpResponse(verifyOtpResponse));
+        }
+    } catch (error) {
+        yield put(setVerifyOtpError(error));
+    }
 }
 
 function* verifyRequestEmail(action: PayloadAction<VerifyRequestEmailPayload>): Generator<object, void, RequestEmailPasswordResponse> {
@@ -91,10 +90,10 @@ function* verifyRequestEmail(action: PayloadAction<VerifyRequestEmailPayload>): 
 				userPassword
 			}
 		);
-
-		if (verifyRequestEmailResponse.data.code === HTTPS_STATUS_CODE.SUCCESS) {
+		
+		if (verifyRequestEmailResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
 			yield call(NavigatorService.reset, SCREENS.DASHBOARD);
-			yield put(setVerifyEmailResponse(verifyRequestEmailResponse.data));
+			yield put(setVerifyEmailResponse(verifyRequestEmailResponse));
 		}
 	} catch (error) {
 		yield put(setVerifyEmailError(error));
@@ -111,12 +110,12 @@ function* forgotPasswordRequest(action: PayloadAction<ForgotPasswordRequestPaylo
 			}
 		);
 
-		if (forgotPasswordResponse.data.code === HTTPS_STATUS_CODE.SUCCESS) {
+		if (forgotPasswordResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
 			yield call(showSnackbar, {
-				title: forgotPasswordResponse.data.message,
+				title: forgotPasswordResponse.message,
 				type: "success"
 			});
-			yield put(setForgotPasswordResponse(forgotPasswordResponse.data));
+			yield put(setForgotPasswordResponse(forgotPasswordResponse));
 		}
 	} catch (error) {
 		yield put(setForgotPasswordError(error));

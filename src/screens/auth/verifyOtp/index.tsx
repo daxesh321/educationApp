@@ -2,7 +2,6 @@ import React, {memo, useEffect, useState} from "react";
 import {Image, Keyboard, Text, TouchableOpacity, View} from "react-native";
 import {normalize} from "@utils/ResponsiveDimension";
 import styles from "./styles";
-import CustomButton from "@shared/components/customButton";
 import {Asset} from "@assets/images/index";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import NavigatorService from "@navigation/navigationService";
@@ -22,6 +21,7 @@ import keyboardAwareFunc from "@shared/components/keyboardAware";
 import localStrings from "@shared/localization";
 import {showSnackbar} from "@shared/components/customSnackBar";
 import {RootStackParamList} from "@navigation/index";
+import CustomButton from "@shared/components/customButton";
 
 interface VerifyOtpProps {
 	navigation: NavigationProp<ParamListBase>;
@@ -152,7 +152,7 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 	return (
 		<View style={styles.container}>
 			<View style={styles.appLogoIconContainer}>
-				<Image source={Asset.AUTH_BACKGROUND} style={styles.appLogoImage} />
+				<Image source={Asset.AUTH_BACKGROUND} style={styles.appLogoImage} resizeMode="stretch" />
 				<SvgIcons.APP_LOGO
 					height={normalize(200)}
 					width={normalize(200)}
@@ -189,7 +189,6 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 				<View style={styles.btnContainer}>
 					<CustomButton
 						title={localStrings.verifyOtp.verifyOtp}
-						shadow
 						txtStyle={styles.loginTxt}
 						btnStyle={
 							isValidOtpLength ? styles.loginBtnUnValid : styles.loginBtn

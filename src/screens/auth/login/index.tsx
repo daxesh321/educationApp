@@ -33,14 +33,16 @@ const Login: React.FC<LoginProps> = () => {
 	const formik = useFormik({
 		initialValues: LOGIN_INITIAL_VALUES,
 		validationSchema: LOGIN_VALIDATION_SCHEME,
+		validateOnBlur: true,
+		validateOnChange: false,
 		onSubmit: () => {
 			handleOnSave();
 		}
 	});
-	const {handleChange, values, errors, handleSubmit} = formik;
+	const {handleChange, values, errors, handleSubmit, handleBlur} = formik;
 
 	const handleOnSave = () => {
-		Keyboard.dismiss()
+		Keyboard.dismiss();
 		const reqObj: VerifyEmailPasswordRequestObject = {
 			userEmail: values.email,
 			userPassword: values.password
@@ -48,12 +50,11 @@ const Login: React.FC<LoginProps> = () => {
 		dispatch(verifyEmailRequest(reqObj));
 	};
 
-	const valid =
-		!formik.isValid || values.email.length == 0 || values.password.length == 0;
+	const valid = values.email.length == 0 || values.password.length == 0;
 	return (
 		<View style={styles.mainContainer}>
 			<View style={styles.appLogoIconContainer}>
-				<Image source={Asset.AUTH_BACKGROUND} style={styles.appLogoImage} />
+				<Image source={Asset.AUTH_BACKGROUND} style={styles.appLogoImage} resizeMode="stretch" />
 				<SvgIcons.APP_LOGO
 					height={normalize(200)}
 					width={normalize(200)}
@@ -63,6 +64,7 @@ const Login: React.FC<LoginProps> = () => {
 			<View style={styles.container}>
 				<WelcomeBack />
 				<CustomTextInput
+					onBlur={handleBlur(FORMIK_INITIAL_KEY.EMAIL)}
 					onChangeText={handleChange(FORMIK_INITIAL_KEY.EMAIL)}
 					value={values.email}
 					svgIcon={
@@ -73,6 +75,7 @@ const Login: React.FC<LoginProps> = () => {
 					errorMessage={errors.email}
 				/>
 				<CustomTextInput
+					onBlur={handleBlur(FORMIK_INITIAL_KEY.PASSWORD)}
 					isEyeIconVisible
 					onChangeText={handleChange(FORMIK_INITIAL_KEY.PASSWORD)}
 					value={values.password}

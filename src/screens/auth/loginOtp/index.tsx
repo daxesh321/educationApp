@@ -1,4 +1,4 @@
-import React, {memo, useEffect} from "react";
+import React, {memo} from "react";
 import {Image, Keyboard, Text, View} from "react-native";
 import {normalize} from "@utils/ResponsiveDimension";
 import styles from "./styles";
@@ -31,14 +31,15 @@ const LoginOtp: React.FC<LoginOtpProps> = () => {
 	const formik = useFormik({
 		initialValues: LOGIN_OTP_INITIAL_VALUES,
 		validationSchema: LOGIN_OTP_VALIDATION_SCHEME,
+		validateOnChange:false,
 		onSubmit: () => {
 			handleOnSave();
-		},
+		}
 	});
-	const {handleChange, values, errors, handleSubmit, isValid} = formik;
+	const {handleChange, values, errors, handleSubmit} = formik;
 
 	const handleOnSave = () => {
-		Keyboard.dismiss()
+		Keyboard.dismiss();
 		const reqObj: SendOtpRequestObject = {
 			mobileNo: values.mobileNo
 		};
@@ -53,11 +54,11 @@ const LoginOtp: React.FC<LoginOtpProps> = () => {
 		}
 	};
 
-	const valid = !isValid || values.mobileNo.length == 0;
+	const valid = values.mobileNo.length == 0;
 	return (
 		<View style={styles.container}>
 			<View style={styles.appLogoIconContainer}>
-				<Image source={Asset.AUTH_BACKGROUND} style={styles.appLogoImage} />
+				<Image resizeMode='stretch' source={Asset.AUTH_BACKGROUND} style={styles.appLogoImage} />
 				<SvgIcons.APP_LOGO
 					height={normalize(200)}
 					width={normalize(200)}

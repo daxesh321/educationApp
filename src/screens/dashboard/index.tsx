@@ -4,6 +4,7 @@ import styles from "./styles";
 import {
 	FlatList,
 	Image,
+	ImageProps,
 	ScrollView,
 	Text,
 	TouchableOpacity,
@@ -35,6 +36,13 @@ interface StudentItem {
 	color: string;
 	title: string;
 	value: string;
+}
+
+interface StundetContentItems{
+	image:ImageProps,
+	name:string,
+	time:string,
+	view:string,
 }
 
 const FilterButton = ({filter, selectedFilter, onPress}: FilterButtonProps) => {
@@ -75,7 +83,7 @@ const DashBoard: FC<DashBoardProps> = () => {
 		);
 	};
 
-	const renderStudentsContentItem = ({item}:any) => {
+	const renderStudentsContentItem = ({item}:{item:StundetContentItems}) => {
 		return (
 			<View style={styles.studentContainer}>
 				<View style={styles.studentDetailsMainContiner}>

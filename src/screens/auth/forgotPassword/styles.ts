@@ -1,6 +1,7 @@
 import {COLORS} from "@shared/theme/colors";
 import {FONT_FAMILY} from "@shared/theme/fontFamily";
-import {normalize} from "@utils/ResponsiveDimension";
+import {SCREEN_HEIGHT, normalize} from "@utils/ResponsiveDimension";
+import {isAndroid } from "@utils/deviceInfo";
 import {ViewStyle, StyleSheet, TextStyle, ImageStyle} from "react-native";
 
 interface Style {
@@ -75,7 +76,7 @@ const styles = StyleSheet.create<Style>({
 	},
 	appLogoImage: {
 		width: "100%",
-		height: normalize(372)
+		height: !isAndroid() &&SCREEN_HEIGHT >=700?normalize(372):normalize(320)
 	},
 	logo: {
 		position: "absolute"
