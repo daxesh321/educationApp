@@ -14,28 +14,40 @@ export interface SendOtpState {
  * Represents the state structure for verifying OTP.
  */
 export interface VerifyOtpState {
-    status: boolean;
     code: number;
-    message: string;
-    result: {
-        accessToken: string;
-        refreshToken: string;
-        userPermission: [];
-    };
+  message: string;
+  result: {
+    accessToken: string;
+    refreshToken: string;
+    userData: {
+      mobileAccess: boolean;
+      roleName: string;
+      userId: string;
+      userPermission: any[]; // Adjust based on the actual structure of userPermission
+      userRole: string;
+    }
+  };
+  status: boolean;
 }
 
 /**
  * Represents the state structure for verifying email.
  */
 export interface VerifyEmailState {
-    status: boolean;
     code: number;
-    message: string;
-    result: {
-        accessToken: string;
-        refreshToken: string;
-        permissions: [];
-    };
+  message: string;
+  result: {
+    accessToken: string;
+    refreshToken: string;
+    userData: {
+      mobileAccess: boolean;
+      roleName: string;
+      userId: string;
+      userPermission: any[]; // Adjust based on the actual structure of userPermission
+      userRole: string;
+    }
+  };
+  status: boolean;
 }
 
 /**

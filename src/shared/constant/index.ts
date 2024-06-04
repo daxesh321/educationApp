@@ -29,5 +29,13 @@ export const TAB_BAR_ICON = {
 	PROFILE: {
 		active: SvgIcons.PROFILE_ACTIVE_ICON,
 		inactive: SvgIcons.PROFILE_DEACTIVE_ICON
+	},
+	Attendance: {
+		active: SvgIcons.ATTENDANCE_ACTIVE_ICON,
+		inactive: SvgIcons.ATTENDANCE_DEACTIVE_ICON
 	}
 };
+
+export enum EVENT_TYPE {
+	LECTURE = "Lecture"
+}

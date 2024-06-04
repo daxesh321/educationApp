@@ -6,4 +6,5 @@ export const Asset = {
 	CLOSE: require("@assets/images/close.png"),
 	AVATAR: require("@assets/images/avatar.png"),
 	PRIVACY_LOCK: require("@assets/images/privacyLock.png"),
+	BRANCH_ICON: require("@assets/images/branch.png"),
 };

@@ -16,6 +16,12 @@ enum AuthActionTypes {
 	SET_FORGOT_PASSWORD_ERROR = "auth/setForgotPasswordError"
 }
 
+enum FacultyTimeTableActionTypes {
+	GET_FACULTY_TIMETABLE_DATA_REQUEST = "faculty/getFacultyTimeTableByIdRequest",
+	SET_FACULTY_TIMETABLE_DATA_RESPONSE = "faculty/setFacultyTimeTableDataResponse",
+	SET_FACULTY_TIMETABLE_ERROR = "faculty/setFacultyTimeTableError"
+}
+
 enum ModalWrapperActionTypes {
 	GET_REQUEST_SHOW_MODAL = "modalWrapper/getRequestShowModal",
 	GET_REQUEST_HIDE_MODAL = "modalWrapper/getRequestHideModal"
@@ -26,4 +32,9 @@ enum LoaderWrapperActionTypes {
 	GET_REQUEST_HIDE_LOADER = "loaderWrapper/getRequestHideLoader"
 }
 
-export {AuthActionTypes, ModalWrapperActionTypes,LoaderWrapperActionTypes};
+export {
+	AuthActionTypes,
+	ModalWrapperActionTypes,
+	LoaderWrapperActionTypes,
+	FacultyTimeTableActionTypes
+};

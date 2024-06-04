@@ -24,9 +24,9 @@ const styles = StyleSheet.create<Style>({
 		left: normalize(20),
 		right: normalize(20),
 		elevation: normalize(0),
-		backgroundColor: COLORS.WHITE,
-		borderRadius: normalize(24),
-		height: normalize(80),
+		backgroundColor: COLORS.PRIMARY_COLOR,
+		borderRadius: normalize(30),
+		height: normalize(70),
 		...GlobalStyles.dark_shadow,
 		alignItems: "center",
 		justifyContent: "center",
@@ -40,7 +40,7 @@ const styles = StyleSheet.create<Style>({
 	tabBarActiveTxt: {
 		fontSize: normalize(10),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		color: COLORS.PRIMARY_COLOR,
+		color: COLORS.WHITE,
 		marginTop: normalize(5)
 	},
 	tabBarDeactiveTxt: {

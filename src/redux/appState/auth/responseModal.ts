@@ -8,14 +8,20 @@ export interface RequestOtpResponse {
 }
 
 export interface VerifyRequestOtpResponse {
-		status: boolean;
-		code: number;
-		message: string;
-		result: {
-			accessToken: string;
-			refreshToken: string;
-			userPermission: [];
-		};
+	code: number;
+	message: string;
+	result: {
+	  accessToken: string;
+	  refreshToken: string;
+	  userData: {
+		mobileAccess: boolean;
+		roleName: string;
+		userId: string;
+		userPermission: any[];
+		userRole: string;
+	  }
+	};
+	status: boolean;
 }
 
 export interface RequestForgotPasswordResponse {
@@ -28,13 +34,19 @@ export interface RequestForgotPasswordResponse {
 }
 
 export interface RequestEmailPasswordResponse {
+	code: number;
+	message: string;
+	result: {
+	  accessToken: string;
+	  refreshToken: string;
+	  userData: {
+		mobileAccess: boolean;
+		roleName: string;
+		userId: string;
+		userPermission: any[];
+		userRole: string;
+	  }
+	};
 	status: boolean;
-		code: number;
-		message: string;
-		result: {
-			accessToken: string;
-			refreshToken: string;
-			permissions: [];
-		};
 	};
 

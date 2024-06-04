@@ -12,6 +12,9 @@ const CustomErrorModal = () => {
 		(state: RootState) => state.modalWrapperSlice
 	);
 	const dispatch = useDispatch();
+	const errorMessage = errorData?.message
+		? errorData?.message
+		: localStrings.errorModel.somethingWentWrong
 	return (
 		<Modal
 			visible={isShowModal}
@@ -30,7 +33,7 @@ const CustomErrorModal = () => {
 					<Text style={styles.messageTextStyle}>
 						{localStrings.customErrorModal.failureMessage}
 					</Text>
-					<Text style={styles.contentTextStyle}>{errorData?.message}</Text>
+					<Text style={styles.contentTextStyle}>{errorMessage}</Text>
 					<TouchableOpacity
 						style={styles.okayButtonStyle}
 						onPress={() => dispatch(getRequestHideModal())}>

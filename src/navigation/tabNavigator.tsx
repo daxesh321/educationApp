@@ -2,12 +2,9 @@ import React from "react";
 import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {SCREENS, TAB_BAR_ICON} from "@shared/constant";
 import Dashboard from "@screens/dashboard";
-import Payment from "@screens/payment";
 import Profile from "@screens/profile";
 import Report from "@screens/report";
-import Calender from "@screens/calender";
 import {Text, View} from "react-native";
-import {SvgIcons} from "@assets/svg/svgIcons";
 import styles from "./styles";
 import {normalize} from "@utils/ResponsiveDimension";
 import localStrings from "@shared/localization";
@@ -71,35 +68,8 @@ const TabNavigator: React.FC = () => {
 					tabBarIcon: ({focused}) =>
 						<TabBarIcon
 							focused={focused}
-							icon={TAB_BAR_ICON.REPORT}
+							icon={TAB_BAR_ICON.Attendance}
 							label={localStrings.bottomTabBar.report}
-						/>
-				})}
-			/>
-			{!isAdmin && (
-				<Tab.Screen
-					name={SCREENS.CALENDER_SCREEN}
-					component={Calender}
-					options={{
-						tabBarIcon: () => (
-							<SvgIcons.CalenderIcon
-								height={normalize(70)}
-								width={normalize(70)}
-								style={styles.calenderIconContainer}
-							/>
-						)
-					}}
-				/>
-			)}
-			<Tab.Screen
-				name={SCREENS.PAYMNET_SCREEN}
-				component={Payment}
-				options={({route}) => ({
-					tabBarIcon: ({focused}) =>
-						<TabBarIcon
-							focused={focused}
-							icon={TAB_BAR_ICON.PAYMENT}
-							label={localStrings.bottomTabBar.paymnet}
 						/>
 				})}
 			/>

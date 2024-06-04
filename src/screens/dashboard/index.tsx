@@ -1,215 +1,102 @@
-import React, { FC, memo, useState } from "react";
-import { SafeAreaView } from "react-native-safe-area-context";
+import React, {memo, useEffect, useState} from "react";
+import {FlatList, Image, Text, TouchableOpacity, View} from "react-native";
+import {SafeAreaView} from "react-native-safe-area-context";
 import styles from "./styles";
-import {
-	FlatList,
-	Image,
-	ImageProps,
-	ScrollView,
-	Text,
-	TouchableOpacity,
-	View
-} from "react-native";
-import { Asset } from "@assets/images";
-import {
-	enrolleeStudentData,
-	monthGraphData,
-	studentsData,
-	todaygraphData,
-	weekGraphData
-} from "@utils/dataUtils";
-import { COLORS } from "@shared/theme/colors";
+import {eventMonthsData} from "@utils/mockdata";
+import {useDispatch} from "react-redux";
+import {getFacultyTimeTableByIdRequest} from "@redux/appState/faculty/slice";
+import {EVENT_TYPE} from "@shared/constant";
 import localStrings from "@shared/localization";
-import { getGreetingMessage } from "@utils/index";
-import { SvgIcons } from "@assets/svg/svgIcons";
-import CustomLineChart from "@shared/components/customLineChart";
-import { normalize } from "@utils/ResponsiveDimension";
 
-interface DashBoardProps {}
-
-interface FilterButtonProps {
-	filter: string;
-	selectedFilter: string;
-	onPress: (filter: string) => void;
-}
-interface StudentItem {
-	color: string;
-	title: string;
-	value: string;
-}
-
-interface StundetContentItems{
-	image:ImageProps,
-	name:string,
-	time:string,
-	view:string,
-}
-
-const FilterButton = ({filter, selectedFilter, onPress}: FilterButtonProps) => {
-	const backgroundColor =
-		selectedFilter === filter ? COLORS.PRIMARY_COLOR : COLORS.WHITE;
-	const textColor =
-		backgroundColor === COLORS.WHITE ? COLORS.PRIMARY_COLOR : COLORS.WHITE;
-
+const LectureItem = ({item}: any) => {
 	return (
-		<TouchableOpacity
-			onPress={() => onPress(filter)}
-			style={[styles.filterBtnContainer, {backgroundColor: backgroundColor}]}>
-			<Text style={[styles.filterTxt, {color: textColor}]}>{filter}</Text>
-		</TouchableOpacity>
-	);
-};
-
-const DashBoard: FC<DashBoardProps> = () => {
-	const [feesFilter, setFeesFilter] = useState<string>(
-		localStrings.dashBoard.today
-	);
-
-	const renderStudentItem = ({item}: {item: StudentItem}) => {
-		return (
-			<View style={[styles.studentItemContainer, {shadowColor: item.color}]}>
-				<View
-					style={[
-						styles.privacyLockIconContainer,
-						{backgroundColor: item.color}
-					]}>
-					<Image source={Asset.PRIVACY_LOCK} style={styles.privacyLockIcon} />
-				</View>
-				<Text style={styles.studentDataListTitleTxt}>{item.title}</Text>
-				<Text style={[styles.studentDataListValueTxt, {color: item.color}]}>
-					{item.value}
-				</Text>
-			</View>
-		);
-	};
-
-	const renderStudentsContentItem = ({item}:{item:StundetContentItems}) => {
-		return (
-			<View style={styles.studentContainer}>
-				<View style={styles.studentDetailsMainContiner}>
-					<Image
-						source={item.image}
-						style={styles.studentsContentProfileImg}
-					/>
-					<View style={styles.studentDetailsContainer}>
-						<Text numberOfLines={1} style={styles.studentNameTxt}>
-						{item.name}
-						</Text>
-						<Text style={styles.studentTimeTxt}>{item.time}</Text>
+		<View style={styles.eventContainer}>
+			<View style={styles.eventTimeContainer}>
+				<Text style={styles.eventTimeTxt}>{item.time}</Text>
+				{item.type && (
+					<View style={styles.lectureContainer}>
+						<Text style={styles.lectureTxt}>{item.type}</Text>
 					</View>
-				</View>
-				<TouchableOpacity>
-					<Text style={styles.detailsTxt}>{item.view}</Text>
-					
-				</TouchableOpacity>
+				)}
 			</View>
-		);
-	};
-
-	const getGraphData = (value: string) => {
-		switch (value) {
-			case localStrings.dashBoard.today:
-				return todaygraphData || {labels: [], datasets: []}; // Return empty dataset if data is null
-			case localStrings.dashBoard.thisWeek:
-				return weekGraphData || {labels: [], datasets: []}; // Return empty dataset if data is null
-			case localStrings.dashBoard.thisMonth:
-				return monthGraphData || {labels: [], datasets: []}; // Return empty dataset if data is null
-			default:
-				return {labels: [], datasets: []}; // Return empty dataset for unknown cases
-		}
-	};
-	return (
-		<SafeAreaView style={styles.container}>
-			<View style={styles.headerContainer}>
-				<View>
-					<Text style={styles.headerTitleTxt}>
-						{localStrings.dashBoard.dashboard}
+			<Text style={styles.eventTitle}>{item.eventName}</Text>
+			<View style={styles.eventLocationContainer}>
+				<Image source={item.icon} style={styles.eventIcon} />
+				<Text style={styles.eventAreaTxt}>{item.areaName}</Text>
+				<Text style={styles.eventCityTXt}>{item.cityName}</Text>
+			</View>
+			{item.type && item.type === EVENT_TYPE.LECTURE && (
+				<TouchableOpacity style={styles.attendanceConatiner}>
+					<Text style={styles.attendanceTxt}>
+						{localStrings.dashBoard.takeAttendance}
 					</Text>
-					<View style={styles.greetingContainer}>
-						<Text style={styles.headerSubTitleTxt}>{getGreetingMessage()}</Text>
-						<SvgIcons.HAND height={normalize(15)} width={normalize(15)} />
-					</View>
-				</View>
-				<View>
-					<Image source={Asset.AVATAR} style={styles.profileIcon} />
-				</View>
-			</View>
-			<View style={styles.subContainer}>
-				<ScrollView
-					showsVerticalScrollIndicator={false}
-					contentContainerStyle={styles.scrollContainer}>
-					<View>
-						<FlatList
-							horizontal
-							data={studentsData}
-							renderItem={renderStudentItem}
-							showsHorizontalScrollIndicator={false}
-							keyExtractor={(item, index) => index.toString()}
-						/>
-					</View>
-					<View style={styles.studentsContentContainer}>
-						<View style={styles.studentsContentTitleContainer}>
-							<Text style={styles.studentsContentTitleTxt}>
-								{localStrings.dashBoard.latestEnrolleeStudent}
-							</Text>
-						</View>
-						<FlatList
-							ItemSeparatorComponent={() => (
-								<View style={styles.listSeprator} />
-							)}
-							showsVerticalScrollIndicator={false}
-							data={enrolleeStudentData}
-							renderItem={renderStudentsContentItem}
-							nestedScrollEnabled
-							keyExtractor={(item, index) => index.toString()}
-						/>
-					</View>
-
-					<View style={styles.feesGraphContentContainer}>
-						<View style={styles.studentsContentTitleContainer}>
-							<Text style={styles.studentsContentTitleTxt}>
-								{localStrings.dashBoard.feesCollection}
-							</Text>
-						</View>
-						<View style={styles.graphContainer}>
-							<View style={styles.graphDetailsContainer}>
-								<FilterButton
-									filter={localStrings.dashBoard.today}
-									selectedFilter={feesFilter}
-									onPress={setFeesFilter}
-								/>
-								<FilterButton
-									filter={localStrings.dashBoard.thisWeek}
-									selectedFilter={feesFilter}
-									onPress={setFeesFilter}
-								/>
-								<FilterButton
-									filter={localStrings.dashBoard.thisMonth}
-									selectedFilter={feesFilter}
-									onPress={setFeesFilter}
-								/>
-							</View>
-							<CustomLineChart data={getGraphData(feesFilter)}/>
-							<View style={styles.feesCategoryMainContainer}>
-								<View style={styles.feesCategoryContainer}>
-									<View style={styles.redRoundContainer} />
-									<Text style={styles.feesCategoryTxt}>
-										{localStrings.dashBoard.studentFees}
-									</Text>
-								</View>
-								<View style={styles.feesCategoryContainer}>
-									<View style={styles.yellowRoundContainer} />
-									<Text style={styles.feesCategoryTxt}>
-										{localStrings.dashBoard.facultiesFees}
-									</Text>
-								</View>
-							</View>
-						</View>
-					</View>
-				</ScrollView>
-			</View>
-		</SafeAreaView>
+				</TouchableOpacity>
+			)}
+		</View>
 	);
 };
+const Dashboard = () => {
+	const [selectedItem, setSelectedItem] = useState<Array<object>>(
+		eventMonthsData[0].data
+	);
+	const [selectedIndex, setSelectedIndex] = useState<number>(0);
+	const dispatch = useDispatch();
 
-export default memo(DashBoard);
+	useEffect(() => {
+		dispatch(getFacultyTimeTableByIdRequest({facultyId: "1234"}));
+	}, []);
+
+	const renderItem = ({item, index}: any) => {
+		const isSelected = selectedIndex === index;
+		return (
+			<TouchableOpacity
+				onPress={() => {
+					setSelectedItem(item.data);
+					setSelectedIndex(index);
+				}}
+				style={styles.monthConatiner}>
+				<Text style={styles.monthNameTxt}>{item.name}</Text>
+				<View style={isSelected && styles.selectedEventContainer}>
+					<Text
+						style={
+							isSelected ? styles.seletdMonthDateTxt : styles.monthDateTxt
+						}>
+						{item.date}
+					</Text>
+				</View>
+				<Text style={styles.monthDayTxt}>{item.day}</Text>
+				{isSelected && <View style={styles.selectedContainer} />}
+			</TouchableOpacity>
+		);
+	};
+
+	return (
+		<View style={styles.conatiner}>
+			<SafeAreaView style={styles.headerContainer}>
+				<Text style={styles.brachNameTxt}>
+					{localStrings.dashBoard.dashboard}
+				</Text>
+				<FlatList
+					data={eventMonthsData}
+					renderItem={renderItem}
+					horizontal
+					keyExtractor={index => index.toString()}
+				/>
+			</SafeAreaView>
+			<View style={styles.scheduleContainer}>
+				<Text style={styles.scheduleTxt}>
+					{localStrings.dashBoard.todaySchedule}
+				</Text>
+				<FlatList
+					data={selectedItem}
+					ItemSeparatorComponent={() => {
+						return <View style={styles.listSperetorContainer} />;
+					}}
+					keyExtractor={index => index.toString()}
+					renderItem={({item}) => <LectureItem item={item} />}
+				/>
+			</View>
+		</View>
+	);
+};
+export default memo(Dashboard);

@@ -65,25 +65,10 @@
 	},
 	"dashBoard": {
 		"dashboard": "Gösterge Paneli",
-		"pendingFees": "Bekleyen Ücretler",
-		"enrolleeStudent": "Kayıt Olan Öğrenciler",
-		"facultiesFees": "Fakülte Ücretleri",
-		"latestEnrolleeStudent": "Son Kayıt Olan Öğrenciler",
-		"view": "Görüntüle",
-		"feesCollection": "Ücretlerin Toplanması",
-		"today": "Bugün",
-		"thisWeek": "Bu Hafta",
-		"thisMonth": "Bu Ay",
-		"studentFees": "Öğrenci Ücretleri",
-		"facultyFees": "Fakülte Ücretleri",
-		"pending": "Bekleyen",
-		"clearPayout": "Ödemeyi Temizle",
-		"totalFees": "Toplam Ücretler",
-		"monthlyLecture": "Aylık Ders",
-		"goodMorning": "Günaydın",
-		"goodAfternoon": "İyi Öğlenler",
-		"goodEvening": "İyi Akşamlar",
-		"goodNight": "İyi Geceler",
-		"topLecture": "En İyi Ders"
+		"takeAttendance":"Yoklama Al",
+		"todaySchedule":"Bugünün Programı"
+	},
+	"errorModel":{
+		"somethingWentWrong":"bir şeyler yanlış gitti"
 	}
 }

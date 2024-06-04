@@ -24,6 +24,8 @@ export interface AuthInitialState {
 	forgotPasswordData: ForgotPasswordState;
 	forgotPasswordLoading: boolean;
 	forgotPasswordErrors: ErrorsState;
+
+	roleName:string
 }
 
 const authInitialState: AuthInitialState = {
@@ -43,14 +45,20 @@ const authInitialState: AuthInitialState = {
 	},
 
 	verifyOtpData: {
-		status: false,
 		code: 0,
 		message: "",
 		result: {
-			accessToken: "",
-			refreshToken: "",
-			userPermission: []
-		}
+		  accessToken: "",
+		  refreshToken: "",
+		  userData: {
+			mobileAccess: false,
+			roleName:"",
+			userId: "",
+			userPermission: [], // Adjust based on the actual structure of userPermission
+			userRole:"",
+		  }
+		},
+		status: false
 	},
 	verifyOtpLoading: false,
 	verifyOtpErrors: {
@@ -60,14 +68,20 @@ const authInitialState: AuthInitialState = {
 	},
 
 	verifyEmailData: {
-		status: false,
 		code: 0,
 		message: "",
 		result: {
-			accessToken: "",
-			refreshToken: "",
-			permissions: []
-		}
+		  accessToken: "",
+		  refreshToken: "",
+		  userData: {
+			mobileAccess: false,
+			roleName:"",
+			userId: "",
+			userPermission: [],
+			userRole:"",
+		  }
+		},
+		status: false
 	},
 	verifyEmailLoading: false,
 	verifyEmailErrors: {
@@ -87,7 +101,8 @@ const authInitialState: AuthInitialState = {
 		message: "",
 		code: 0,
 		errorData: {}
-	}
+	},
+	roleName:''
 };
 
 export const authSlice = createSlice({
@@ -147,6 +162,9 @@ export const authSlice = createSlice({
 		setForgotPasswordError: (state, action) => {
 			state.verifyEmailLoading = false;
 			state.verifyEmailErrors = action.payload;
+		},
+		setRoleName: (state, action) => {
+			state.roleName = action.payload;
 		}
 	}
 });
@@ -162,6 +180,7 @@ export const {
 	verifyEmailRequest,
 	forgotPasswordRequest,
 	setForgotPasswordError,
-	setForgotPasswordResponse
+	setForgotPasswordResponse,
+	setRoleName
 } = authSlice.actions;
 export default authSlice.reducer;

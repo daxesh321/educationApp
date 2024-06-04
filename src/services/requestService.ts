@@ -11,10 +11,6 @@ import {
 	getRequestShowLoader
 } from "@redux/appState/loaderWrapper/slice";
 
-interface ApiResponse<T> {
-	data: T;
-}
-
 interface ErrorResponse {
 	data: {
 		code: number;
@@ -31,8 +27,7 @@ export enum REQUEST_METHOD {
 }
 // Axios Configuration
 const cancelToken: CancelTokenSource = axios.CancelToken.source();
-const dispatch = getErrorDispatch();
-
+const dispatch = getErrorDispatch()
 axios.interceptors.request.use(
 	(config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
 		// You can modify the request config here (e.g., adding headers, logging)

@@ -2,6 +2,7 @@ import {call, put, select, takeLatest} from "redux-saga/effects";
 import {
 	setForgotPasswordError,
 	setForgotPasswordResponse,
+	setRoleName,
 	setSendOtpError,
 	setSendOtpResponse,
 	setVerifyEmailError,
@@ -70,8 +71,10 @@ function* verifyRequestOtp(action: PayloadAction<VerifyRequestOtpPayload>): Gene
                 token: accessToken
             }
         );
+		
         if (verifyOtpResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
             yield call(NavigatorService.reset, SCREENS.DASHBOARD);
+			yield put(setRoleName(verifyOtpResponse.result.userData.roleName))
             yield put(setVerifyOtpResponse(verifyOtpResponse));
         }
     } catch (error) {
@@ -89,10 +92,10 @@ function* verifyRequestEmail(action: PayloadAction<VerifyRequestEmailPayload>): 
 				userEmail,
 				userPassword
 			}
-		);
-		
+		);		
 		if (verifyRequestEmailResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
 			yield call(NavigatorService.reset, SCREENS.DASHBOARD);
+			yield put(setRoleName(verifyRequestEmailResponse.result.userData.roleName))
 			yield put(setVerifyEmailResponse(verifyRequestEmailResponse));
 		}
 	} catch (error) {

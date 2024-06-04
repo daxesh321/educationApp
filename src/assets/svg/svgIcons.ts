@@ -5,16 +5,17 @@ import AppLogo from "@assets/svg/appLogo.svg";
 import Mobile from "@assets/svg/mobile.svg";
 import EyeOpen from "@assets/svg/eyeOpen.svg";
 import EyeClose from "@assets/svg/eyeClose.svg";
-import DashboardRedIcon from "@assets/svg/dashboardRedIcon.svg";
+import DashboardDeactiveIcon from "@assets/svg/dashboardDeactiveIcon.svg";
 import DashboardIcon from "@assets/svg/dashboardIcon.svg";
 import PaymentIcon from "@assets/svg/payment.svg";
-import PaymentRedIcon from "@assets/svg/paymentRedIcon.svg";
+import PaymentActiveIcon from "@assets/svg/paymentRedIcon.svg";
 import ProfileIcon from "@assets/svg/profileIcon.svg";
-import ProfileRedIcon from "@assets/svg/profileRedIcon.svg";
+import ProfileActiveIcon from "@assets/svg/profileActiveIcon.svg";
 import ReportIcon from "@assets/svg/reportIcon.svg";
 import ReportRedIcon from "@assets/svg/reportRedIcon.svg";
 import CalenderIcon from "@assets/svg/calenderIcon.svg";
-
+import AttendanceActiveIcon from "@assets/svg/attendanceActiveIcon.svg"
+import AttendanceDeactiveIcon from "@assets/svg/attendanceDeactiveIcon.svg"
 
 export const SvgIcons = {
 	EMAIL: Email,
@@ -24,13 +25,15 @@ export const SvgIcons = {
 	MOBILE: Mobile,
 	EYE_OPEN: EyeOpen,
 	EYE_CLOSE: EyeClose,
-	DASHBOARD_ACTIVE_ICON:DashboardRedIcon,
-	DASHBOARD_DEACTIVE_ICON:DashboardIcon,
-	PAYMENT_ACTIVE_ICON:PaymentRedIcon,
+	DASHBOARD_ACTIVE_ICON:DashboardIcon,
+	DASHBOARD_DEACTIVE_ICON:DashboardDeactiveIcon,
+	PAYMENT_ACTIVE_ICON:PaymentActiveIcon,
 	PAYMENT_DEACTIVE_ICON:PaymentIcon,
-	PROFILE_ACTIVE_ICON:ProfileRedIcon,
+	PROFILE_ACTIVE_ICON:ProfileActiveIcon,
 	PROFILE_DEACTIVE_ICON:ProfileIcon,
 	REPORT_ACTIVE_ICON:ReportRedIcon,
 	REPORT_DEACTIVE_ICON:ReportIcon,
 	CalenderIcon:CalenderIcon,
+	ATTENDANCE_ACTIVE_ICON:AttendanceActiveIcon,
+	ATTENDANCE_DEACTIVE_ICON:AttendanceDeactiveIcon
 };

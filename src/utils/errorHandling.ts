@@ -1,23 +1,17 @@
 import {getRequestShowModal} from "@redux/appState/modalWrapper/slice";
-import {Dispatch} from "redux";
-
-let dispatch: Dispatch;
+import { store } from "@redux/configureStore";
 
 interface ErrorData{
 	message:string,
 	code:number,
 	status:boolean
 }
-export const setErrorDispatch = (value: Dispatch) => {
-	dispatch = value;
-};
-
 export const getErrorDispatch = () => {
-	return dispatch;
+	return store.dispatch;
 };
 
 export const errorHandling = (error: ErrorData) => {
-	
+	const dispatch = getErrorDispatch()
 	if (!dispatch) {
 		return;
 	}
