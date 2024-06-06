@@ -10,8 +10,28 @@ export const REG_X = {
 	ACCEPT_TEN_DIGIT_NUMBER: /^\d{10}$/
 };
 
-export const OTP_CELL_COUNT = 4
+export const OTP_CELL_COUNT = 4;
 
-export const NOTIFICATION_TYPE={
-	DASHBOARD:'dashboard'
+export const NOTIFICATION_TYPE = {
+	DASHBOARD: "dashboard"
+};
+export const enum DATE_FORMAT {
+	DDMMYYYY = "DD/MM/YYYY",
+	YYYYMMDD = "YYYY/MM/DD",
+	YYYY_MM_DD = "YYYY-MM-DD",
+	MMM_TO_YYYY_MM_DD = "MMM_TO_YYYY_MM_DD",
+	MMM = "MMM",
+	YYYY = "YYYY",
+	DDD_MMM_DD = "ddd, MMM DD",
+	DDMMMYYYY = "DD MMM YYYY",
+	DDMMM = "DD MMM",
+	DDDD_DD_MMM_YYYY = "dddd, DD MMM YYYY",
+	MMM_YYYY = "MMM YYYY"
 }
+
+export const enum DATE_MONTH_YEAR_FORMAT_TYPE {
+	DATE = 'DATE',
+	YEAR = 'YEAR',
+	MONTH = 'MONTH',
+	DAY = 'DAY',
+  }

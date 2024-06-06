@@ -4,45 +4,64 @@ export interface FacultyTimeTableDataResponse {
 	message: string;
 	result: [
 		{
-			lectureTimeTableId:string;
-			branchClassroomId:string;
+			lectureTimeTableId: string;
+			branchClassroomId: string;
 			batchId: string;
 			type: string;
-			startTime:string;
-			endTime:string;
+			startTime: string;
+			endTime: string;
 			date: string;
 			branch: {
 				branchId: string;
 				branchName: string;
 				state: {
 					state_id: string;
-					state_name:string;
+					state_name: string;
 				};
 				city: {
 					city_id: string;
 					city_name: string;
-					state_id:string;
+					state_id: string;
 				};
 				area: {
-					area_id:string;
-					area_name:string;
+					area_id: string;
+					area_name: string;
 					city_id: string;
 				};
 			};
 			faculty: {
 				facultyId: string;
 				user: {
-					facultyName:string;
+					facultyName: string;
 				};
 			};
 			courseModule: {
 				moduleId: string;
 				moduleName: string;
 				courseDetails: {
-					courseName:string;
+					courseName: string;
 					courseId: string;
 				};
 			};
 		}
 	];
+}
+
+export interface FacultyAttendanceListDataResponse {
+	status: boolean;
+	code: number;
+	message: string;
+	result: {
+		studentList: [
+			{
+				studentId: string;
+				studentName: string;
+			}
+		];
+		timetableIds: Array<string>;
+	};
+}
+
+export interface UserByID{
+	
 }

@@ -1,11 +1,18 @@
 import {createSlice} from "@reduxjs/toolkit";
 import {SLICE_NAME} from "@redux/rootSliceName";
-import {ErrorsState, FacultyTimeTableDataState} from "./sliceModel";
+import {
+	ErrorsState,
+	FacultyAttendanceListDataState,
+	FacultyTimeTableDataState
+} from "./sliceModel";
 
 export interface FacultyInitialState {
 	facultyTimeTableData: FacultyTimeTableDataState;
 	facultyTimeTableLoading: boolean;
 	facultyTimeTableError: ErrorsState;
+	facultyAttendanceListData: FacultyAttendanceListDataState;
+	facultyAttendanceListLoading: boolean;
+	facultyAttendanceListError: ErrorsState;
 }
 
 const facultyInitialState: FacultyInitialState = {
@@ -62,14 +69,34 @@ const facultyInitialState: FacultyInitialState = {
 		message: "",
 		code: 0,
 		errorData: {}
-	}
+	},
+	facultyAttendanceListData: {
+		status: true,
+		code: 200,
+		message: "",
+		result: {
+			studentList: [
+				{
+					studentId: "",
+					studentName: ""
+				}
+			],
+			timetableIds: []
+		}
+	},
+	facultyAttendanceListError: {
+		message: "",
+		code: 0,
+		errorData: {}
+	},
+	facultyAttendanceListLoading: false
 };
 
 export const facultySlice = createSlice({
 	name: SLICE_NAME.FACULTY,
 	initialState: facultyInitialState,
 	reducers: {
-		getFacultyTimeTableByIdRequest: (state, action) => {
+		getFacultyTimeTableByIdRequest: state => {
 			state.facultyTimeTableLoading = true;
 			state.facultyTimeTableError = facultyInitialState.facultyTimeTableError;
 		},
@@ -81,6 +108,21 @@ export const facultySlice = createSlice({
 		setFacultyTimeTableError: (state, action) => {
 			state.facultyTimeTableLoading = false;
 			state.facultyTimeTableError = action.payload;
+		},
+		getFacultyAttendanceListRequest: state => {
+			state.facultyAttendanceListLoading = true;
+			state.facultyAttendanceListError =
+				facultyInitialState.facultyAttendanceListError;
+		},
+		setFacultyAttendanceListResponse: (state, action) => {
+			state.facultyAttendanceListLoading = false;
+			state.facultyAttendanceListData = action.payload;
+			state.facultyAttendanceListError =
+				facultyInitialState.facultyAttendanceListError;
+		},
+		setFacultyAttendanceListError: (state, action) => {
+			state.facultyAttendanceListLoading = false;
+			state.facultyAttendanceListError = action.payload;
 		}
 	}
 });
@@ -88,6 +130,9 @@ export const facultySlice = createSlice({
 export const {
 	getFacultyTimeTableByIdRequest,
 	setFacultyTimeTableDataResponse,
-	setFacultyTimeTableError
+	setFacultyTimeTableError,
+	getFacultyAttendanceListRequest,
+	setFacultyAttendanceListError,
+	setFacultyAttendanceListResponse
 } = facultySlice.actions;
 export default facultySlice.reducer;

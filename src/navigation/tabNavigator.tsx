@@ -3,12 +3,12 @@ import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
 import {SCREENS, TAB_BAR_ICON} from "@shared/constant";
 import Dashboard from "@screens/dashboard";
 import Profile from "@screens/profile";
-import Report from "@screens/report";
 import {Text, View} from "react-native";
 import styles from "./styles";
 import {normalize} from "@utils/ResponsiveDimension";
 import localStrings from "@shared/localization";
 import {SvgProps} from "react-native-svg";
+import Attendance from "@screens/attendance";
 
 const Tab = createBottomTabNavigator();
 
@@ -62,14 +62,14 @@ const TabNavigator: React.FC = () => {
 				})}
 			/>
 			<Tab.Screen
-				name={SCREENS.REPORT_SCREEN}
-				component={Report}
+				name={SCREENS.ATTENDANCE_SCREEN}
+				component={Attendance}
 				options={({route}) => ({
 					tabBarIcon: ({focused}) =>
 						<TabBarIcon
 							focused={focused}
 							icon={TAB_BAR_ICON.Attendance}
-							label={localStrings.bottomTabBar.report}
+							label={localStrings.bottomTabBar.attendance}
 						/>
 				})}
 			/>

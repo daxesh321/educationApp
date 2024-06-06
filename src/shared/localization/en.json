@@ -61,7 +61,8 @@
 		"dashboard": "Dashboard",
 		"report": "Report",
 		"paymnet": "Payment",
-		"profile": "Profile"
+		"profile": "Profile",
+		"attendance":"Attendance"
 	},
 	"dashBoard": {
 		"dashboard": "Dashboard",
@@ -70,5 +71,8 @@
 	},
 	"errorModel":{
 		"somethingWentWrong":"Something Went Wrong"
+	},
+	"dropDownComponet":{
+		"serch":"Search..."
 	}
 }

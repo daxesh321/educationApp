@@ -61,7 +61,8 @@
 		"dashboard": "Gösterge Paneli",
 		"report": "Rapor",
 		"paymnet": "Ödeme",
-		"profile": "Profil"
+		"profile": "Profil",
+		"attendance":"Katılım"
 	},
 	"dashBoard": {
 		"dashboard": "Gösterge Paneli",
@@ -70,5 +71,8 @@
 	},
 	"errorModel":{
 		"somethingWentWrong":"bir şeyler yanlış gitti"
+	},
+	"dropDownComponet":{
+		"serch":"Aramak..."
 	}
 }

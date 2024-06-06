@@ -16,6 +16,10 @@ import ReportRedIcon from "@assets/svg/reportRedIcon.svg";
 import CalenderIcon from "@assets/svg/calenderIcon.svg";
 import AttendanceActiveIcon from "@assets/svg/attendanceActiveIcon.svg"
 import AttendanceDeactiveIcon from "@assets/svg/attendanceDeactiveIcon.svg"
+import EmptyEvent from "@assets/svg/ematyEvent.svg"
+import DropDownIcon from "@assets/svg/dropDownIcon.svg"
+import RightIcon from "@assets/svg/rightIcon.svg"
+import WrongIcon from "@assets/svg/wrongIcon.svg"
 
 export const SvgIcons = {
 	EMAIL: Email,
@@ -35,5 +39,9 @@ export const SvgIcons = {
 	REPORT_DEACTIVE_ICON:ReportIcon,
 	CalenderIcon:CalenderIcon,
 	ATTENDANCE_ACTIVE_ICON:AttendanceActiveIcon,
-	ATTENDANCE_DEACTIVE_ICON:AttendanceDeactiveIcon
+	ATTENDANCE_DEACTIVE_ICON:AttendanceDeactiveIcon,
+	EMPTY_EVENT:EmptyEvent,
+	DROP_DOWN_ICOM:DropDownIcon,
+	RIGHT_ICON:RightIcon,
+	WRONG_ICON:WrongIcon
 };

@@ -1,23 +1,24 @@
-import {call, put, takeLatest} from "redux-saga/effects";
+import {call, put, select, takeLatest} from "redux-saga/effects";
 import {
+	setFacultyAttendanceListError,
+	setFacultyAttendanceListResponse,
 	setFacultyTimeTableDataResponse,
 	setFacultyTimeTableError
 } from "./slice";
 import {HTTPS_STATUS_CODE} from "@services/serverErrorCode";
-import {PayloadAction} from "@reduxjs/toolkit";
-import {FacultyTimeTableActionTypes} from "@redux/actionTypes";
+import {FacultyActionTypes} from "@redux/actionTypes";
 import {facultyService} from "@services/faculty";
-import {FacultyTimeTableDataResponse} from "./responseModel";
-
-interface GetFacultyTimeTablePayload {
-	facultyId: string;
-}
+import {FacultyAttendanceListDataResponse, FacultyTimeTableDataResponse} from "./responseModel";
+import { getUserDataByUserId } from "../user/saga";
+import { RootState } from "@redux/configureStore";
 
 function* getFacultyTimeTableData(
-	action: PayloadAction<GetFacultyTimeTablePayload>
 ): Generator<object, void, FacultyTimeTableDataResponse> {
-	const facultyId = action.payload.facultyId;
 	try {
+		yield call(getUserDataByUserId);
+		const facultyId:string|FacultyTimeTableDataResponse = yield select(
+            (state: RootState) => state.userSlice.getUserIdData.result.faculty.faculty_id
+        );
 		const facultyTimeTableResponse: FacultyTimeTableDataResponse = yield call(
 			facultyService.getfacultyTimeTable,
 			{facultyId}
@@ -30,9 +31,35 @@ function* getFacultyTimeTableData(
 	}
 }
 
+function* getFacultyAttendanceListData(
+): Generator<object, void, FacultyAttendanceListDataResponse> {
+	try {
+		yield call(getUserDataByUserId);
+		const facultyId:string|FacultyAttendanceListDataResponse = yield select(
+            (state: RootState) => state.userSlice.getUserIdData.result.faculty.faculty_id
+        );
+		const facultyAttendanceListResponse: FacultyAttendanceListDataResponse = yield call(
+			facultyService.getfacultyAttendanceList,
+			{facultyId}
+		);
+		if (facultyAttendanceListResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(setFacultyAttendanceListResponse(facultyAttendanceListResponse));
+		}
+	} catch (error) {
+		yield put(setFacultyAttendanceListError(error));
+	}
+}
+
+
 export function* watchGetFacultyTimeTable(): Generator<object, void, void> {
 	yield takeLatest(
-		FacultyTimeTableActionTypes.GET_FACULTY_TIMETABLE_DATA_REQUEST,
-		getFacultyTimeTableData
+		FacultyActionTypes.GET_FACULTY_TIMETABLE_DATA_REQUEST,
+		getFacultyTimeTableData,
+		
+	);
+	yield takeLatest(
+		FacultyActionTypes.GET_FACULTY_ATTENDANCE_LIST_DATA_REQUEST,
+		getFacultyAttendanceListData
 	);
 }
+

@@ -10,7 +10,8 @@ export enum SCREENS {
 	REPORT_SCREEN = "Report",
 	CALENDER_SCREEN = "Calender",
 	PAYMNET_SCREEN = "Paymnet",
-	PROFILE_SCREEN = "Profile"
+	PROFILE_SCREEN = "Profile",
+	ATTENDANCE_SCREEN="Attendance",
 }
 
 export const TAB_BAR_ICON = {
@@ -37,5 +38,5 @@ export const TAB_BAR_ICON = {
 };
 
 export enum EVENT_TYPE {
-	LECTURE = "Lecture"
+	LECTURE = "lecture"
 }
