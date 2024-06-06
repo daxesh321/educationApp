@@ -2,15 +2,22 @@ import {call, put, select, takeLatest} from "redux-saga/effects";
 import {
 	setFacultyAttendanceListError,
 	setFacultyAttendanceListResponse,
+	setFacultyDetailsResponse,
+	setFacultyTDetailsError,
 	setFacultyTimeTableDataResponse,
 	setFacultyTimeTableError
 } from "./slice";
 import {HTTPS_STATUS_CODE} from "@services/serverErrorCode";
 import {FacultyActionTypes} from "@redux/actionTypes";
 import {facultyService} from "@services/faculty";
-import {FacultyAttendanceListDataResponse, FacultyTimeTableDataResponse} from "./responseModel";
+import {FacultyAttendanceListDataResponse, FacultyTimeTableDataResponse,FacultyDetailsDataResponse} from "./responseModel";
 import { getUserDataByUserId } from "../user/saga";
 import { RootState } from "@redux/configureStore";
+import { PayloadAction } from "@reduxjs/toolkit";
+
+interface GetFacultyTimeTablePayload {
+	facultyId: string;
+}
 
 function* getFacultyTimeTableData(
 ): Generator<object, void, FacultyTimeTableDataResponse> {
@@ -50,8 +57,26 @@ function* getFacultyAttendanceListData(
 	}
 }
 
+function* getFacultyDetailsData(
+	action: PayloadAction<GetFacultyTimeTablePayload>
+): Generator<object, void, FacultyDetailsDataResponse> {
+	const facultyId = action.payload.facultyId;
+	try {
+		const facultyDetailsResponse: FacultyDetailsDataResponse = yield call(
+			facultyService.getfacultyDetails,
+			{facultyId}
+		);
 
-export function* watchGetFacultyTimeTable(): Generator<object, void, void> {
+		if (facultyDetailsResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(setFacultyDetailsResponse(facultyDetailsResponse));
+		}
+	} catch (error) {
+		yield put(setFacultyTDetailsError(error));
+	}
+}
+
+
+export function* watchGetFaculty(): Generator<object, void, void> {
 	yield takeLatest(
 		FacultyActionTypes.GET_FACULTY_TIMETABLE_DATA_REQUEST,
 		getFacultyTimeTableData,
@@ -61,5 +86,9 @@ export function* watchGetFacultyTimeTable(): Generator<object, void, void> {
 		FacultyActionTypes.GET_FACULTY_ATTENDANCE_LIST_DATA_REQUEST,
 		getFacultyAttendanceListData
 	);
+	yield takeLatest(
+		FacultyActionTypes.GET_FACULTY_DETAILS_DATA_REQUEST,
+		getFacultyDetailsData
+	)
 }
 

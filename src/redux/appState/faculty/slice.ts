@@ -3,7 +3,8 @@ import {SLICE_NAME} from "@redux/rootSliceName";
 import {
 	ErrorsState,
 	FacultyAttendanceListDataState,
-	FacultyTimeTableDataState
+	FacultyTimeTableDataState,
+	FacultyDetailsDataState,
 } from "./sliceModel";
 
 export interface FacultyInitialState {
@@ -13,6 +14,9 @@ export interface FacultyInitialState {
 	facultyAttendanceListData: FacultyAttendanceListDataState;
 	facultyAttendanceListLoading: boolean;
 	facultyAttendanceListError: ErrorsState;
+	facultyDetailsData: FacultyDetailsDataState;
+	facultyDetailsLoading: boolean;
+	facultyDetailsError: ErrorsState;
 }
 
 const facultyInitialState: FacultyInitialState = {
@@ -89,7 +93,37 @@ const facultyInitialState: FacultyInitialState = {
 		code: 0,
 		errorData: {}
 	},
-	facultyAttendanceListLoading: false
+	facultyAttendanceListLoading: false,
+	facultyDetailsData: {
+		status: true,
+		code: 200,
+		message: "",
+		result: {
+			facultyId: "",
+			userId: "",
+			facultyAbout:"",
+			areaId: "",
+			cityId: "",
+			stateId: "",
+			branchId: null,
+			userRole: "",
+			userName: "",
+			userEmail: "",
+			userPhone: "",
+			userAddress1: "",
+			userAddress2: "",
+			userPhoto: null,
+			userBirthDate: null,
+			userGender: null,
+			userStatus:"",
+		}
+	},
+	facultyDetailsLoading: false,
+	facultyDetailsError: {
+		message: "",
+		code: 0,
+		errorData: {}
+	}
 };
 
 export const facultySlice = createSlice({
@@ -123,6 +157,19 @@ export const facultySlice = createSlice({
 		setFacultyAttendanceListError: (state, action) => {
 			state.facultyAttendanceListLoading = false;
 			state.facultyAttendanceListError = action.payload;
+		},
+		getFacultyDetailsRequest: (state, action) => {
+			state.facultyDetailsLoading = true;
+			state.facultyDetailsError = facultyInitialState.facultyDetailsError;
+		},
+		setFacultyDetailsResponse: (state, action) => {
+			state.facultyDetailsLoading = false;
+			state.facultyDetailsData = action.payload;
+			state.facultyDetailsError = facultyInitialState.facultyDetailsError;
+		},
+		setFacultyTDetailsError: (state, action) => {
+			state.facultyDetailsLoading = false;
+			state.facultyDetailsError = action.payload;
 		}
 	}
 });
@@ -133,6 +180,9 @@ export const {
 	setFacultyTimeTableError,
 	getFacultyAttendanceListRequest,
 	setFacultyAttendanceListError,
-	setFacultyAttendanceListResponse
+	setFacultyAttendanceListResponse,
+	getFacultyDetailsRequest,
+	setFacultyDetailsResponse,
+	setFacultyTDetailsError
 } = facultySlice.actions;
 export default facultySlice.reducer;

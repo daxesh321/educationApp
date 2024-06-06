@@ -62,6 +62,27 @@ export interface FacultyAttendanceListDataResponse {
 	};
 }
 
-export interface UserByID{
-	
+export interface FacultyDetailsDataResponse {
+	status: boolean;
+	code: number;
+	message: string
+	result: {
+		facultyId: string
+		userId: string
+		facultyAbout: string
+		areaId:string
+		cityId:string
+		stateId: string
+		branchId: null;
+		userRole: string
+		userName:string
+		userEmail: string
+		userPhone: string
+		userAddress1: string
+		userAddress2:string
+		userPhoto:string
+		userBirthDate: null;
+		userGender: null;
+		userStatus: string;
+	};
 }

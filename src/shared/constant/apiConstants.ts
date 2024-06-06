@@ -7,5 +7,6 @@ export const API_URL = {
 	FORGOT_PASSWORD: `${BASE_URL}auth/forgot-password`,
 	FACULTY_TIME_TABLE: `${BASE_URL}faculty-timetable/`,
 	USER_ID:`${BASE_URL}user/`,
-	FACULTY_ATTENDANCE_LIST:`${BASE_URL}faculty/attendance-list/`
+	FACULTY_ATTENDANCE_LIST:`${BASE_URL}faculty/attendance-list/`,
+	FACULTY_DETAILS:`${BASE_URL}faculty/details/`
 };

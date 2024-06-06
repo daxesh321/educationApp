@@ -20,9 +20,14 @@ enum FacultyActionTypes {
 	GET_FACULTY_TIMETABLE_DATA_REQUEST = "faculty/getFacultyTimeTableByIdRequest",
 	SET_FACULTY_TIMETABLE_DATA_RESPONSE = "faculty/setFacultyTimeTableDataResponse",
 	SET_FACULTY_TIMETABLE_ERROR = "faculty/setFacultyTimeTableError",
+
 	GET_FACULTY_ATTENDANCE_LIST_DATA_REQUEST="faculty/getFacultyAttendanceListRequest",
 	SET_FACULTY_ATTENDANCE_LIST_DATA_RESPONSE="faculty/setFacultyAttendanceListResponse",
-	SET_FACULTY_ATTENDANCE_LIST_ERROR="faculty/setFacultyAttendanceListError"
+	SET_FACULTY_ATTENDANCE_LIST_ERROR="faculty/setFacultyAttendanceListError",
+
+	GET_FACULTY_DETAILS_DATA_REQUEST="faculty/getFacultyDetailsRequest",
+	SET_FACULTY_DETAILS_DATA_RESPONSE="faculty/setFacultyDetailsResponse",
+	SET_FACULTY_DETAILS_DATA_ERROR="faculty/setFacultyTDetailsError"
 }
 
 enum UserDataByIdActionTypes{
