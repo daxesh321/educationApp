@@ -13,7 +13,13 @@ import ForgotPassword from "@screens/auth/forgotPassword";
 import NavigationService from "@navigation/navigationService";
 import {useSelector} from "react-redux";
 import {RootState} from "@redux/configureStore";
-import dashboard from "@screens/dashboard";
+import Dashboard from "@screens/dashboard";
+import AdminDashboard from "@screens/dashboard/adminDashboard";
+import StudentDashboard from "@screens/dashboard/studentDashboard";
+import FacultyDashboard from "@screens/dashboard/facultyDashboard";
+import StudentProfile from "@screens/profile/studentProfile";
+import FacultyProfile from "@screens/profile/facultyProfile";
+import Course from "@screens/course";
 
 export type RootStackParamList = {
 	LoginOtp: undefined;
@@ -22,6 +28,13 @@ export type RootStackParamList = {
 	ForgotPassword: undefined;
 	Dashboard: undefined;
 	Calender: undefined;
+	Profile: undefined;
+	AdminDashboard: undefined;
+	FacultyDashboard: undefined;
+	StudentDashboard: undefined;
+	StudentProfile:undefined;
+	FacultyProfile:undefined;
+	Course:undefined
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -33,15 +46,10 @@ const Navigation = () => {
 	const verifyEmailToken = useSelector(
 		(state: RootState) => state.authSlice?.verifyEmailData?.result?.accessToken
 	);
-
 	const roleName = useSelector((state: RootState) => state.authSlice?.roleName);
-
-	
 	const initialRouteName: keyof RootStackParamList =
 		verifyOtpToken || verifyEmailToken
-			? roleName !== "admin"
-				? SCREENS.DASHBOARD
-				: SCREENS.CALENDER_SCREEN
+			? SCREENS.DASHBOARD
 			: SCREENS.LOGIN_OTP_SCREEN;
 
 	return (
@@ -52,14 +60,38 @@ const Navigation = () => {
 			<Stack.Navigator
 				initialRouteName={initialRouteName}
 				screenOptions={{headerShown: false}}>
-				 <Stack.Screen name={SCREENS.LOGIN_OTP_SCREEN} component={LoginOtp} />
+				<Stack.Screen name={SCREENS.LOGIN_OTP_SCREEN} component={LoginOtp} />
 				<Stack.Screen name={SCREENS.VERIFY_OTP_SCREEN} component={VerifyOtp} />
 				<Stack.Screen name={SCREENS.LOGIN_SCREEN} component={Login} />
 				<Stack.Screen
 					name={SCREENS.FORGOT_PASSWORD}
 					component={ForgotPassword}
-				/> 
+				/>
 				<Stack.Screen name={SCREENS.DASHBOARD} component={TabNavigator} />
+				<Stack.Screen
+					name={SCREENS.ADMIN_DASHBOARD}
+					component={AdminDashboard}
+				/>
+				<Stack.Screen
+					name={SCREENS.FAULATY_DASHBOARD}
+					component={FacultyDashboard}
+				/>
+				<Stack.Screen
+					name={SCREENS.STUDENT_DASHBOARD}
+					component={StudentDashboard}
+				/>
+				<Stack.Screen
+					name={SCREENS.STUDENT_PROFILE}
+					component={StudentProfile}
+				/>
+				<Stack.Screen
+					name={SCREENS.FACULTY_PROFILE}
+					component={FacultyProfile}
+				/>
+				<Stack.Screen
+					name={SCREENS.COURSE}
+					component={Course}
+				/>
 			</Stack.Navigator>
 		</NavigationContainer>
 	);

@@ -35,3 +35,9 @@ export const enum DATE_MONTH_YEAR_FORMAT_TYPE {
 	MONTH = 'MONTH',
 	DAY = 'DAY',
   }
+
+export const enum LOGIN_ROLE_ID_TYPE{
+	ADMIN="admin",
+	FACULTY="faculty",
+	STUDENT="student"
+}

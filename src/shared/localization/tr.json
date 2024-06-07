@@ -62,17 +62,27 @@
 		"report": "Rapor",
 		"paymnet": "Ödeme",
 		"profile": "Profil",
-		"attendance":"Katılım"
+		"attendance":"Katılım",
+		"myCourse":"Kursum"
 	},
 	"dashBoard": {
 		"dashboard": "Gösterge Paneli",
 		"takeAttendance":"Yoklama Al",
-		"todaySchedule":"Bugünün Programı"
+		"todaySchedule":"Bugünün Programı",
+		"startExam":"sınava başla"
 	},
 	"errorModel":{
 		"somethingWentWrong":"bir şeyler yanlış gitti"
 	},
 	"dropDownComponet":{
-		"serch":"Aramak..."
+		"serch":"Aramak...",
+		"batch":"grup",
+		"date":"Tarih"
+	},
+	"course":{
+		"course":"kurs"
+	},
+	"attendance":{
+		"attendance":"katılım"
 	}
 }

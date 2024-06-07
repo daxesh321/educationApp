@@ -1,0 +1,99 @@
+import {COLORS} from "@shared/theme/colors";
+import {FONT_FAMILY} from "@shared/theme/fontFamily";
+import {normalize} from "@utils/ResponsiveDimension";
+import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from "react-native";
+
+interface Styles {
+	conatiner: ViewStyle;
+	subContainer: ViewStyle;
+	titleTxt: TextStyle;
+	profileContainer: ViewStyle;
+	profileIcon: ImageStyle;
+	userContainer: ViewStyle;
+	userNameTxt: TextStyle;
+	userRoleTxt: TextStyle;
+	userDetailsContainer: ViewStyle;
+	userPersonalDetailsContainer: ViewStyle;
+	userDetailsSubContainer: ViewStyle;
+	userMainTxt: TextStyle;
+	userDetailTxt: TextStyle;
+	userEmailDetailsContainer:ViewStyle;
+	aboutMeTxt:TextStyle
+}
+
+const styles = StyleSheet.create<Styles>({
+	conatiner: {
+		flex: 1,
+		backgroundColor: COLORS.WHITE20
+	},
+	subContainer: {
+		paddingHorizontal: normalize(10)
+	},
+	titleTxt: {
+		fontSize: normalize(34),
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		color: COLORS.BLACK
+	},
+	profileContainer: {
+		flexDirection: "row",
+		alignItems: "center",
+		marginTop: normalize(40)
+	},
+	profileIcon: {
+		height: normalize(77),
+		width: normalize(77)
+	},
+	userContainer: {
+		marginLeft: normalize(20)
+	},
+	userNameTxt: {
+		fontSize: normalize(22),
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
+	},
+	userRoleTxt: {
+		fontSize: normalize(13),
+		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
+		color: COLORS.GRAY20
+	},
+	userDetailsContainer: {
+		marginTop: normalize(20)
+	},
+	userPersonalDetailsContainer: {
+		justifyContent: "space-between",
+		alignItems: "center",
+		flexDirection: "row",
+		width: "100%"
+	},
+	userDetailsSubContainer: {
+		height: normalize(76),
+		width: "48%",
+		backgroundColor: COLORS.WHITE,
+		borderRadius: 10,
+		justifyContent: "center",
+		padding: normalize(10)
+	},
+	userMainTxt: {
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		fontSize: normalize(16),
+		color: COLORS.BLACK
+	},
+	userDetailTxt: {
+		fontSize: normalize(13),
+		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
+		color: COLORS.GRAY20,
+		marginTop: normalize(5)
+	},
+	userEmailDetailsContainer: {
+		backgroundColor: COLORS.WHITE,
+		marginTop: normalize(10),
+		padding:normalize(20),
+		borderRadius: normalize(10)
+	},
+	aboutMeTxt:{
+		fontSize: normalize(16),
+		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
+		color: COLORS.BLACK,
+		marginTop: normalize(5)
+	}
+});
+export default styles;

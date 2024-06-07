@@ -1,14 +1,20 @@
 import React from "react";
-import {createBottomTabNavigator} from "@react-navigation/bottom-tabs";
-import {SCREENS, TAB_BAR_ICON} from "@shared/constant";
+import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { SCREENS, TAB_BAR_ICON } from "@shared/constant";
 import Dashboard from "@screens/dashboard";
-import Profile from "@screens/profile";
-import {Text, View} from "react-native";
+import { Text, View } from "react-native";
 import styles from "./styles";
-import {normalize} from "@utils/ResponsiveDimension";
+import { normalize } from "@utils/ResponsiveDimension";
 import localStrings from "@shared/localization";
-import {SvgProps} from "react-native-svg";
+import { SvgProps } from "react-native-svg";
 import Attendance from "@screens/attendance";
+import FacultyProfile from "@screens/profile/facultyProfile";
+import { useSelector } from "react-redux";
+import { RootState } from "@redux/configureStore";
+import AdminDashboard from "@screens/dashboard/adminDashboard";
+import StudentProfile from "@screens/profile/studentProfile";
+import StudentDashboard from "@screens/dashboard/studentDashboard";
+import course from "@screens/course";
 
 const Tab = createBottomTabNavigator();
 
@@ -22,13 +28,9 @@ interface TabBarIconProps {
 }
 
 const TabNavigator: React.FC = () => {
-	const isAdmin = false;
+	const userRole: any = useSelector((state: RootState) => state.authSlice.roleName);
 
-	const TabBarIcon: React.FC<TabBarIconProps> = ({
-		focused,
-		icon,
-		label
-	}: TabBarIconProps) => (
+	const TabBarIcon: React.FC<TabBarIconProps> = ({ focused, icon, label }: TabBarIconProps) => (
 		<View style={styles.tabBarIconContainer}>
 			{focused ? (
 				<icon.active height={normalize(20)} width={normalize(20)} />
@@ -46,45 +48,137 @@ const TabNavigator: React.FC = () => {
 			screenOptions={{
 				tabBarStyle: styles.tabBarContainer,
 				headerShown: false,
-				tabBarShowLabel: false
-			}}>
-			<Tab.Screen
-				name={SCREENS.DASHBOARD}
-				component={Dashboard}
-				options={({route}) => ({
-					tabBarIcon: ({focused}) => (
-						<TabBarIcon
-							focused={focused}
-							icon={TAB_BAR_ICON.DASHBOARD}
-							label={localStrings.bottomTabBar.dashboard}
-						/>
-					)
-				})}
-			/>
-			<Tab.Screen
-				name={SCREENS.ATTENDANCE_SCREEN}
-				component={Attendance}
-				options={({route}) => ({
-					tabBarIcon: ({focused}) =>
-						<TabBarIcon
-							focused={focused}
-							icon={TAB_BAR_ICON.Attendance}
-							label={localStrings.bottomTabBar.attendance}
-						/>
-				})}
-			/>
-			<Tab.Screen
-				name={SCREENS.PROFILE_SCREEN}
-				component={Profile}
-				options={({route}) => ({
-					tabBarIcon: ({focused}) =>
-						<TabBarIcon
-					focused={focused}
-					icon={TAB_BAR_ICON.PROFILE}
-					label={localStrings.bottomTabBar.profile}
-				/>
-				})}
-			/>
+				tabBarShowLabel: false,
+			}}
+		>
+			{userRole === "faculty" ? (
+				<>
+					<Tab.Screen
+						name={SCREENS.DASHBOARD}
+						component={Dashboard}
+						options={({ route }) => ({
+							tabBarIcon: ({ focused }) => (
+								<TabBarIcon
+									focused={focused}
+									icon={TAB_BAR_ICON.DASHBOARD}
+									label={localStrings.bottomTabBar.dashboard}
+								/>
+							),
+						})}
+					/>
+					<Tab.Screen
+						name={SCREENS.ATTENDANCE_SCREEN}
+						component={Attendance}
+						options={({ route }) => ({
+							tabBarIcon: ({ focused }) => (
+								<TabBarIcon
+									focused={focused}
+									icon={TAB_BAR_ICON.Attendance}
+									label={localStrings.bottomTabBar.attendance}
+								/>
+							),
+						})}
+					/>
+					<Tab.Screen
+						name={SCREENS.FACULTY_PROFILE}
+						component={FacultyProfile}
+						options={({ route }) => ({
+							tabBarIcon: ({ focused }) => (
+								<TabBarIcon
+									focused={focused}
+									icon={TAB_BAR_ICON.PROFILE}
+									label={localStrings.bottomTabBar.profile}
+								/>
+							),
+						})}
+					/>
+				</>
+			) : userRole === "student" ? (
+				<>
+					<Tab.Screen
+						name={SCREENS.STUDENT_DASHBOARD}
+						component={StudentDashboard}
+						options={({ route }) => ({
+							tabBarIcon: ({ focused }) => (
+								<TabBarIcon
+									focused={focused}
+									icon={TAB_BAR_ICON.DASHBOARD}
+									label={localStrings.bottomTabBar.dashboard}
+								/>
+							),
+						})}
+					/>
+					<Tab.Screen
+						name={SCREENS.COURSE}
+						component={course}
+						options={({ route }) => ({
+							tabBarIcon: ({ focused }) => (
+								<TabBarIcon
+									focused={focused}
+									icon={TAB_BAR_ICON.Attendance}
+									label={localStrings.bottomTabBar.myCourse}
+								/>
+							),
+						})}
+					/>
+					<Tab.Screen
+						name={SCREENS.STUDENT_PROFILE}
+						component={StudentProfile}
+						options={({ route }) => ({
+							tabBarIcon: ({ focused }) => (
+								<TabBarIcon
+									focused={focused}
+									icon={TAB_BAR_ICON.PROFILE}
+									label={localStrings.bottomTabBar.profile}
+								/>
+							),
+						})}
+					/>
+				</>
+			) : (
+				// Default fallback, can be customized or redirected to an error screen
+				<>
+					<Tab.Screen
+						name={SCREENS.STUDENT_DASHBOARD}
+						component={StudentDashboard}
+						options={({ route }) => ({
+							tabBarIcon: ({ focused }) => (
+								<TabBarIcon
+									focused={focused}
+									icon={TAB_BAR_ICON.DASHBOARD}
+									label={localStrings.bottomTabBar.dashboard}
+								/>
+							),
+						})}
+					/>
+					<Tab.Screen
+						name={SCREENS.ATTENDANCE_SCREEN}
+						component={Attendance}
+						options={({ route }) => ({
+							tabBarIcon: ({ focused }) => (
+								<TabBarIcon
+									focused={focused}
+									icon={TAB_BAR_ICON.Attendance}
+									label={localStrings.bottomTabBar.attendance}
+								/>
+							),
+						})}
+					/>
+					<Tab.Screen
+						name={SCREENS.PROFILE_SCREEN}
+						component={StudentProfile}
+						options={({ route }) => ({
+							tabBarIcon: ({ focused }) => (
+								<TabBarIcon
+									focused={focused}
+									icon={TAB_BAR_ICON.PROFILE}
+									label={localStrings.bottomTabBar.profile}
+								/>
+							),
+						})}
+					/>
+				</>
+			)}
 		</Tab.Navigator>
 	);
 };

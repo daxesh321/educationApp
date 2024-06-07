@@ -269,3 +269,21 @@ export const eventData = [
 		currentPage: 1
 	}
 ];
+
+export const data = [
+	{label: "Item 1", value: "1"},
+	{label: "Item 2", value: "2"},
+	{label: "Item 3", value: "3"},
+	{label: "Item 4", value: "4"},
+	{label: "Item 5", value: "5"},
+	{label: "Item 6", value: "6"},
+	{label: "Item 7", value: "7"},
+	{label: "Item 8", value: "8"}
+];
+
+export const attendanceData = [
+	{id: "1", name: "Charlie Dokidis"},
+	{id: "2", name: "John Doe"},
+	{id: "3", name: "Jane Smith"},
+	{id: "4", name: "Alex Johnson"}
+  ];

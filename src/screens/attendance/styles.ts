@@ -1,6 +1,6 @@
 import {COLORS} from "@shared/theme/colors";
 import {FONT_FAMILY} from "@shared/theme/fontFamily";
-import { normalize } from "@utils/ResponsiveDimension";
+import {normalize} from "@utils/ResponsiveDimension";
 import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from "react-native";
 
 interface Styles {
@@ -16,6 +16,10 @@ interface Styles {
 	attendanceaMainContainer: ViewStyle;
 	headerTxt: TextStyle;
 	studentListContainer: ViewStyle;
+	rightIconContainer: ViewStyle;
+	activeRightIconContainer:ViewStyle
+	activeWrongIconContainer:ViewStyle;
+	wrongIconContainer:ViewStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -79,6 +83,20 @@ const styles = StyleSheet.create<Styles>({
 	studentListContainer: {
 		alignItems: "center",
 		flexDirection: "row"
+	},
+	rightIconContainer: {
+		marginRight: normalize(10),
+		opacity: normalize(0.5)
+	},
+	activeRightIconContainer:{
+		marginRight: normalize(10),
+		opacity: normalize(1)
+	},
+	activeWrongIconContainer:{
+		opacity: normalize(1)
+	},
+	wrongIconContainer:{
+		opacity: normalize(0.5)
 	}
 });
 export default styles;

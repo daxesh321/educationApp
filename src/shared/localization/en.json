@@ -62,17 +62,27 @@
 		"report": "Report",
 		"paymnet": "Payment",
 		"profile": "Profile",
-		"attendance":"Attendance"
+		"attendance":"Attendance",
+		"myCourse":"My Course"
 	},
 	"dashBoard": {
 		"dashboard": "Dashboard",
 		"takeAttendance":"Take Attendance",
-		"todaySchedule":"Today’s Schedule"
+		"todaySchedule":"Today’s Schedule",
+		"startExam":"Start Exam"
 	},
 	"errorModel":{
 		"somethingWentWrong":"Something Went Wrong"
 	},
 	"dropDownComponet":{
-		"serch":"Search..."
+		"serch":"Search...",
+		"batch":"Batch",
+		"date":"Date"
+	},
+	"course":{
+		"course":"Course"
+	},
+	"attendance":{
+		"attendance":"Attendance"
 	}
 }
