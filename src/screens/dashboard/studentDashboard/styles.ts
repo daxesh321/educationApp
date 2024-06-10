@@ -5,6 +5,7 @@ import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from "react-native";
 
 interface Styles {
 	conatiner: ViewStyle;
+	profileContainer: ViewStyle;
 	headerContainer: ViewStyle;
 	brachNameTxt: TextStyle;
 	brachContainer: ViewStyle;
@@ -29,19 +30,19 @@ interface Styles {
 	monthDayTxt: TextStyle;
 	selectedEventContainer: ViewStyle;
 	selectedContainer: ViewStyle;
-	listSperetorContainer:ViewStyle
+	listSperetorContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
 	conatiner: {
 		flex: 1,
-		backgroundColor:COLORS.WHITE20
+		backgroundColor: COLORS.WHITE20
 	},
 	headerContainer: {
 		paddingHorizontal: normalize(15),
-		borderBottomLeftRadius:normalize(10),
-		borderBottomRightRadius:normalize(10),
-		backgroundColor:COLORS.WHITE
+		borderBottomLeftRadius: normalize(10),
+		borderBottomRightRadius: normalize(10),
+		backgroundColor: COLORS.WHITE
 	},
 	brachNameTxt: {
 		fontSize: normalize(34),
@@ -54,7 +55,7 @@ const styles = StyleSheet.create<Styles>({
 	},
 	scheduleContainer: {
 		paddingHorizontal: normalize(15),
-		backgroundColor: COLORS.WHITE20,
+		backgroundColor: COLORS.WHITE20
 	},
 	scheduleTxt: {
 		fontSize: normalize(22),
@@ -172,6 +173,9 @@ const styles = StyleSheet.create<Styles>({
 	listSperetorContainer: {
 		height: normalize(20),
 		width: "100%"
+	},
+	profileContainer: {
+		alignSelf:'flex-end'
 	}
 });
 export default styles;

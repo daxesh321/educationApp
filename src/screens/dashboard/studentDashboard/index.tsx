@@ -1,12 +1,13 @@
-import React, {memo, useEffect, useState} from "react";
+import React, {useState} from "react";
 import {FlatList, Image, Text, TouchableOpacity, View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import styles from "./styles";
 import {eventMonthsData} from "@utils/mockdata";
-import {useDispatch} from "react-redux";
-import {getFacultyTimeTableByIdRequest} from "@redux/appState/faculty/slice";
-import {EVENT_TYPE} from "@shared/constant";
+import {EVENT_TYPE, SCREENS} from "@shared/constant";
 import localStrings from "@shared/localization";
+import {SvgIcons} from "@assets/svg/svgIcons";
+import NavigatorService from "@navigation/navigationService";
+import { normalize } from "@utils/ResponsiveDimension";
 
 const LectureItem = ({item}: any) => {
 	return (
@@ -36,19 +37,13 @@ const LectureItem = ({item}: any) => {
 	);
 };
 
-
-const StudentDashboard=()=>{
-    const [selectedItem, setSelectedItem] = useState<Array<object>>(
+const StudentDashboard = () => {
+	const [selectedItem, setSelectedItem] = useState<Array<object>>(
 		eventMonthsData[0].data
 	);
 	const [selectedIndex, setSelectedIndex] = useState<number>(0);
-	// const dispatch = useDispatch();
 
-	// useEffect(() => {
-	// 	dispatch(getFacultyTimeTableByIdRequest({facultyId: "1234"}));
-	// }, []);
-
-	const renderItem = ({item, index}: any) => {      
+	const renderItem = ({item, index}: any) => {
 		const isSelected = selectedIndex === index;
 		return (
 			<TouchableOpacity
@@ -75,9 +70,11 @@ const StudentDashboard=()=>{
 	return (
 		<View style={styles.conatiner}>
 			<SafeAreaView style={styles.headerContainer}>
-				<Text style={styles.brachNameTxt}>
-					{localStrings.dashBoard.dashboard}
-				</Text>
+				<TouchableOpacity
+					onPress={() => NavigatorService.navigate(SCREENS.STUDENT_PROFILE)}
+					style={styles.profileContainer}>
+					<SvgIcons.PROFILE_ACTIVE_ICON height={normalize(31)} width={normalize(32)} />
+				</TouchableOpacity>
 				<FlatList
 					data={eventMonthsData}
 					renderItem={renderItem}
@@ -100,6 +97,6 @@ const StudentDashboard=()=>{
 			</View>
 		</View>
 	);
-}
+};
 
-export default StudentDashboard
+export default StudentDashboard;

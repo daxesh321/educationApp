@@ -63,13 +63,15 @@
 		"paymnet": "Ödeme",
 		"profile": "Profil",
 		"attendance":"Katılım",
-		"myCourse":"Kursum"
+		"myCourse":"Kursum",
+		"fees":"ücretler",
+		"mcq":"mcq"
 	},
 	"dashBoard": {
 		"dashboard": "Gösterge Paneli",
 		"takeAttendance":"Yoklama Al",
 		"todaySchedule":"Bugünün Programı",
-		"startExam":"sınava başla"
+		"startExam":"sınava başla"		
 	},
 	"errorModel":{
 		"somethingWentWrong":"bir şeyler yanlış gitti"
@@ -84,5 +86,15 @@
 	},
 	"attendance":{
 		"attendance":"katılım"
+	},
+	"profile":{
+		"profile":"profil"
+	},
+	"studentMcq":{
+		"selectModule":"Modül Seç",
+		"allModule":"tümModül"
+	},
+	"stundentProfile":{
+		"editProfile":"Edit Profile"
 	}
 }

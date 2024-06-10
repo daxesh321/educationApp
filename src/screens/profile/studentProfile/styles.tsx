@@ -5,6 +5,8 @@ import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from "react-native";
 
 interface Styles {
 	conatiner: ViewStyle;
+	headerContainer: ViewStyle;
+	backIconContainer: ViewStyle;
 	subContainer: ViewStyle;
 	titleTxt: TextStyle;
 	profileContainer: ViewStyle;
@@ -17,8 +19,13 @@ interface Styles {
 	userDetailsSubContainer: ViewStyle;
 	userMainTxt: TextStyle;
 	userDetailTxt: TextStyle;
-	userEmailDetailsContainer:ViewStyle;
-	aboutMeTxt:TextStyle
+	userEmailDetailsContainer: ViewStyle;
+	aboutMeTxt: TextStyle;
+	buttonContainer: ViewStyle;
+	editBtnContainer: ViewStyle;
+	buttonTxt: TextStyle;
+	payBtnContainer: ViewStyle;
+	scrollContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -26,13 +33,23 @@ const styles = StyleSheet.create<Styles>({
 		flex: 1,
 		backgroundColor: COLORS.WHITE20
 	},
+	headerContainer: {
+		flexDirection: "row",
+		justifyContent: "space-between",
+		alignItems: "center",
+		width:'65%'
+	},
+	backIconContainer: {
+		padding:normalize(10),
+	},
 	subContainer: {
 		paddingHorizontal: normalize(10)
 	},
 	titleTxt: {
 		fontSize: normalize(34),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		color: COLORS.BLACK
+		color: COLORS.BLACK,
+		textAlign: "center"
 	},
 	profileContainer: {
 		flexDirection: "row",
@@ -86,14 +103,40 @@ const styles = StyleSheet.create<Styles>({
 	userEmailDetailsContainer: {
 		backgroundColor: COLORS.WHITE,
 		marginTop: normalize(10),
-		padding:normalize(20),
+		padding: normalize(20),
 		borderRadius: normalize(10)
 	},
-	aboutMeTxt:{
+	aboutMeTxt: {
 		fontSize: normalize(16),
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
 		color: COLORS.BLACK,
 		marginTop: normalize(5)
+	},
+	buttonContainer: {
+		marginTop: normalize(20),
+		flexDirection: "row",
+		alignItems: "center",
+		alignSelf: "center"
+	},
+	editBtnContainer: {
+		width: "100%",
+		backgroundColor: COLORS.PRIMARY_COLOR,
+		padding: normalize(20)
+	},
+	buttonTxt: {
+		color: COLORS.WHITE,
+		fontSize: normalize(16),
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
+	},
+	payBtnContainer: {
+		width: "46%",
+		backgroundColor: COLORS.BLACK,
+		padding: normalize(20),
+		marginLeft: normalize(25)
+	},
+	scrollContainer: {
+		paddingHorizontal: normalize(10),
+		paddingBottom: normalize(100)
 	}
 });
 export default styles;

@@ -46,8 +46,9 @@ const styles = StyleSheet.create<Style>({
 	tabBarDeactiveTxt: {
 		fontSize: normalize(10),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		color: COLORS.BLACK10,
-		marginTop: normalize(5)
+		color: COLORS.WHITE,
+		marginTop: normalize(5),
+		opacity:0.5
 	},
 	calenderIconContainer: {marginBottom: bottomMargin}
 });

@@ -11,10 +11,11 @@ import Attendance from "@screens/attendance";
 import FacultyProfile from "@screens/profile/facultyProfile";
 import { useSelector } from "react-redux";
 import { RootState } from "@redux/configureStore";
-import AdminDashboard from "@screens/dashboard/adminDashboard";
 import StudentProfile from "@screens/profile/studentProfile";
 import StudentDashboard from "@screens/dashboard/studentDashboard";
-import course from "@screens/course";
+import Course from "@screens/course";
+import Mcqs from "@screens/mcqs";
+import studentFees from "@screens/studentFees";
 
 const Tab = createBottomTabNavigator();
 
@@ -29,6 +30,7 @@ interface TabBarIconProps {
 
 const TabNavigator: React.FC = () => {
 	const userRole: any = useSelector((state: RootState) => state.authSlice.roleName);
+console.log("usrRole",userRole);
 
 	const TabBarIcon: React.FC<TabBarIconProps> = ({ focused, icon, label }: TabBarIconProps) => (
 		<View style={styles.tabBarIconContainer}>
@@ -110,7 +112,7 @@ const TabNavigator: React.FC = () => {
 					/>
 					<Tab.Screen
 						name={SCREENS.COURSE}
-						component={course}
+						component={Course}
 						options={({ route }) => ({
 							tabBarIcon: ({ focused }) => (
 								<TabBarIcon
@@ -121,19 +123,34 @@ const TabNavigator: React.FC = () => {
 							),
 						})}
 					/>
+		
 					<Tab.Screen
-						name={SCREENS.STUDENT_PROFILE}
-						component={StudentProfile}
+						name={SCREENS.STUDENT_FEES}
+						component={studentFees}
 						options={({ route }) => ({
 							tabBarIcon: ({ focused }) => (
 								<TabBarIcon
 									focused={focused}
-									icon={TAB_BAR_ICON.PROFILE}
-									label={localStrings.bottomTabBar.profile}
+									icon={TAB_BAR_ICON.FEES}
+									label={localStrings.bottomTabBar.fees}
 								/>
 							),
 						})}
 					/>
+					<Tab.Screen
+						name={SCREENS.MCQS}
+						component={Mcqs}
+						options={({ route }) => ({
+							tabBarIcon: ({ focused }) => (
+								<TabBarIcon
+									focused={focused}
+									icon={TAB_BAR_ICON.MCQ}
+									label={localStrings.bottomTabBar.mcq}
+								/>
+							),
+						})}
+					/>
+
 				</>
 			) : (
 				// Default fallback, can be customized or redirected to an error screen

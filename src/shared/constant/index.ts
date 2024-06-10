@@ -17,7 +17,9 @@ export enum SCREENS {
 	ADMIN_DASHBOARD="AdminDashboard",
 	STUDENT_PROFILE="StudentProfile",
 	FACULTY_PROFILE="FacultyProfile",
-	COURSE="Course"
+	COURSE="Course",
+	MCQS="Mcqs",
+	STUDENT_FEES="StudentFees"
 }
 
 export const TAB_BAR_ICON = {
@@ -40,6 +42,14 @@ export const TAB_BAR_ICON = {
 	Attendance: {
 		active: SvgIcons.ATTENDANCE_ACTIVE_ICON,
 		inactive: SvgIcons.ATTENDANCE_DEACTIVE_ICON
+	},
+	FEES:{
+		active: SvgIcons.FEES_ICON,
+		inactive: SvgIcons.FEES_ICON
+	},
+	MCQ:{
+		active: SvgIcons.MCQ_ICON,
+		inactive: SvgIcons.MCQ_ICON
 	}
 };
 

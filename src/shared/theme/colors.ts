@@ -45,4 +45,5 @@ export const COLORS = {
 	TRANSPARENT_GRAY:'rgba(189, 189, 189, 1)',
 	TRANSPARENT_DARK_GRAY:"rgba(79, 79, 79, 1)",
 	LIGHT_RED:"#EE4E561A",
+	GRAY_30:"#E2EAED",
 };

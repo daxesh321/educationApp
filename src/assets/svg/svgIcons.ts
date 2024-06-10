@@ -20,6 +20,11 @@ import EmptyEvent from "@assets/svg/ematyEvent.svg"
 import DropDownIcon from "@assets/svg/dropDownIcon.svg"
 import RightIcon from "@assets/svg/rightIcon.svg"
 import WrongIcon from "@assets/svg/wrongIcon.svg"
+import CheckBoxIcon from "@assets/svg/checkboxIcon.svg"
+import CourseListIcon from "@assets/svg/courseListIcon.svg"
+import BackIcon from "@assets/svg/backIcon.svg"
+import FeesIcon from "@assets/svg/feesIcon.svg"
+import McqIcon  from "@assets/svg/mcqIcon.svg"
 
 export const SvgIcons = {
 	EMAIL: Email,
@@ -43,5 +48,10 @@ export const SvgIcons = {
 	EMPTY_EVENT:EmptyEvent,
 	DROP_DOWN_ICOM:DropDownIcon,
 	RIGHT_ICON:RightIcon,
-	WRONG_ICON:WrongIcon
+	WRONG_ICON:WrongIcon,
+	CHECK_BOX_ICON:CheckBoxIcon,
+	COURSE_LIST_ICON:CourseListIcon,
+	BACK_ICON:BackIcon,
+	FEES_ICON	:FeesIcon,
+	MCQ_ICON:McqIcon
 };

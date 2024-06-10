@@ -287,3 +287,42 @@ export const attendanceData = [
 	{id: "3", name: "Jane Smith"},
 	{id: "4", name: "Alex Johnson"}
   ];
+
+  export  const topics = {
+    "Introduction to US Accounting": [
+      "Overview",
+      "History",
+      "Principles",
+      "Current Practices"
+    ],
+    "Financial Accounting": [
+      "Financial Statements",
+      "Accounting Cycle",
+      "Assets and Liabilities",
+      "Equity"
+    ],
+    "Managerial and Cost Accounting": [
+      "Cost Behaviors",
+      "Costing Methods",
+      "Budgeting",
+      "Performance Measurement"
+    ],
+    "Taxation": [
+      "Tax Principles",
+      "Corporate Tax",
+      "Individual Tax",
+      "Tax Planning"
+    ],
+    "Auditing": [
+      "Audit Process",
+      "Internal Controls",
+      "Types of Audits",
+      "Audit Reports"
+    ],
+    "Business Law and Ethics": [
+      "Legal Environment",
+      "Business Ethics",
+      "Contracts",
+      "Employment Law"
+    ]
+  };

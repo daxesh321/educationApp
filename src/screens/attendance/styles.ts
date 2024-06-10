@@ -24,7 +24,7 @@ interface Styles {
 
 const styles = StyleSheet.create<Styles>({
 	conatiner: {
-		flex: normalize(1),
+		flex: 1,
 		backgroundColor: COLORS.WHITE20
 	},
 	dropdown: {
