@@ -5,7 +5,6 @@ import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from "react-native";
 
 interface Styles {
 	conatiner: ViewStyle;
-	profileContainer: ViewStyle;
 	headerContainer: ViewStyle;
 	brachNameTxt: TextStyle;
 	brachContainer: ViewStyle;
@@ -30,7 +29,20 @@ interface Styles {
 	monthDayTxt: TextStyle;
 	selectedEventContainer: ViewStyle;
 	selectedContainer: ViewStyle;
+	unSelectedContainer: ViewStyle;
 	listSperetorContainer: ViewStyle;
+	monthMainConatiner: ViewStyle;
+	currentMonthContainer: ViewStyle;
+	monthTxt: TextStyle;
+	yearTxt: TextStyle;
+	itemSeparatorContainer: ViewStyle;
+	emtyContainer: ViewStyle;
+	emtyTxt: TextStyle;
+	ematyLooKTxt: TextStyle;
+	contentContainer: ViewStyle;
+	unSelectedEventContainer: ViewStyle;
+	profileIconContainer: ViewStyle;
+	profileIcon: ImageStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -55,7 +67,8 @@ const styles = StyleSheet.create<Styles>({
 	},
 	scheduleContainer: {
 		paddingHorizontal: normalize(15),
-		backgroundColor: COLORS.WHITE20
+		backgroundColor: COLORS.WHITE20,
+		flex: 1
 	},
 	scheduleTxt: {
 		fontSize: normalize(22),
@@ -77,13 +90,14 @@ const styles = StyleSheet.create<Styles>({
 		marginTop: normalize(10),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		color: COLORS.BLACK,
-		fontSize: normalize(16)
+		fontSize: normalize(16),
+		textTransform: "capitalize"
 	},
 	eventLocationContainer: {
 		width: "55%",
-		justifyContent: "center",
-		alignItems: "center",
-		flexDirection: "row"
+		marginTop: normalize(10),
+		flexDirection: "row",
+		alignItems: "center"
 	},
 	eventIcon: {
 		height: normalize(20),
@@ -91,7 +105,7 @@ const styles = StyleSheet.create<Styles>({
 		marginRight: normalize(5)
 	},
 	eventAreaTxt: {
-		margin: normalize(5),
+		marginLeft: normalize(5),
 		color: COLORS.GRAY20,
 		fontSize: normalize(13),
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD
@@ -99,6 +113,7 @@ const styles = StyleSheet.create<Styles>({
 	eventCityTXt: {
 		marginTop: normalize(10),
 		marginBottom: normalize(10),
+		marginLeft: normalize(5),
 		color: COLORS.GRAY20,
 		fontSize: normalize(13),
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD
@@ -125,7 +140,8 @@ const styles = StyleSheet.create<Styles>({
 		alignItems: "center",
 		backgroundColor: COLORS.LIGHT_RED,
 		padding: normalize(10),
-		borderRadius: normalize(5)
+		borderRadius: normalize(5),
+		marginTop: normalize(10)
 	},
 	attendanceTxt: {
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
@@ -134,7 +150,6 @@ const styles = StyleSheet.create<Styles>({
 		color: COLORS.PRIMARY_COLOR
 	},
 	monthConatiner: {
-		marginTop: normalize(30),
 		margin: normalize(12),
 		justifyContent: "center",
 		alignItems: "center"
@@ -162,20 +177,95 @@ const styles = StyleSheet.create<Styles>({
 	selectedEventContainer: {
 		backgroundColor: COLORS.PRIMARY_COLOR,
 		padding: normalize(5),
-		borderRadius: normalize(100)
+		borderRadius: normalize(20),
+		height: normalize(40),
+		width: normalize(40),
+		justifyContent: "center",
+		alignItems: "center"
+	},
+
+	unSelectedEventContainer: {
+		padding: normalize(5),
+		borderRadius: normalize(20),
+		height: normalize(40),
+		width: normalize(40),
+		justifyContent: "center",
+	alignItems: "center"
+
 	},
 	selectedContainer: {
-		width: normalize(29),
-		height: normalize(2),
+		width: normalize(6),
+		height: normalize(6),
+		borderRadius: normalize(3),
 		backgroundColor: COLORS.PRIMARY_COLOR,
+		marginTop: normalize(5)
+	},
+	unSelectedContainer: {
+		width: normalize(6),
+		height: normalize(6),
+		borderRadius: normalize(3),
+		backgroundColor: COLORS.WHITE,
 		marginTop: normalize(5)
 	},
 	listSperetorContainer: {
 		height: normalize(20),
 		width: "100%"
 	},
-	profileContainer: {
-		alignSelf:'flex-end'
+	monthMainConatiner: {
+		flexDirection: "row",
+		alignItems: "center",
+		marginTop: normalize(15)
+	},
+	currentMonthContainer: {
+		backgroundColor: COLORS.PRIMARY_COLOR,
+		alignItems: "center",
+		height: normalize(68),
+		width: normalize(64),
+		justifyContent: "center",
+		borderRadius: normalize(5)
+	},
+	monthTxt: {
+		color: COLORS.WHITE,
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		fontSize: normalize(14)
+	},
+	yearTxt: {
+		color: COLORS.WHITE,
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		fontSize: normalize(14)
+	},
+	itemSeparatorContainer: {
+		height: normalize(30),
+		backgroundColor: COLORS.PRIMARY_COLOR,
+		width: normalize(1),
+		alignSelf: "center"
+	},
+	emtyContainer: {
+		justifyContent: "center",
+		alignItems: "center",
+		flex: 1
+	},
+	emtyTxt: {
+		color: COLORS.BLACK,
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		fontSize: normalize(20)
+	},
+	ematyLooKTxt: {
+		color: COLORS.BLACK20,
+		marginTop: normalize(10),
+		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR,
+		fontSize: normalize(14)
+	},
+	contentContainer: {
+		paddingBottom: normalize(120),
+		flexGrow: normalize(1)
+	},
+	profileIconContainer: {
+		alignSelf: "flex-end"
+	},
+	profileIcon: {
+		height: normalize(70),
+		width: normalize(70)
 	}
 });
 export default styles;
