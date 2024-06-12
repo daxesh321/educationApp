@@ -54,5 +54,7 @@ export const TAB_BAR_ICON = {
 };
 
 export enum EVENT_TYPE {
-	LECTURE = "Lecture"
+	LECTURE = "lecture",
+	ONLINE_EXAM="online_exam",
+	OFFLINE_EXAM="OFFLINE EXAM",
 }

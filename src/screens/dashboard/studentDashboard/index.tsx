@@ -20,7 +20,7 @@ import moment from "moment";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import {normalize} from "@utils/ResponsiveDimension";
 import CalenderComponet from "@shared/components/calenderComponent";
-import {FacultyeventMothData} from "@utils/mockdata";
+import {StudentTimeTableData} from "@utils/mockdata";
 import NavigatorService from "@navigation/navigationService";
 
 const LectureItem = ({item}: any) => {
@@ -37,7 +37,9 @@ const LectureItem = ({item}: any) => {
 					</View>
 				)}
 			</View>
-			<Text style={styles.eventTitle}>{item.courseModule.moduleName}</Text>
+			<Text style={styles.eventTitle}>
+				{item.course_modules_topic.topicName}
+			</Text>
 			<View style={styles.eventLocationContainer}>
 				<Image source={Asset.BRANCH_ICON} style={styles.eventIcon} />
 				<Text
@@ -45,13 +47,15 @@ const LectureItem = ({item}: any) => {
 						styles.eventAreaTxt
 					}>{`${item.branch.area.area_name}, ${item.branch.city.city_name}`}</Text>
 			</View>
-			{item.type && item.type === EVENT_TYPE.LECTURE && (
-				<TouchableOpacity style={styles.attendanceConatiner}>
-					<Text style={styles.attendanceTxt}>
-						{localStrings.dashBoard.takeAttendance}
-					</Text>
-				</TouchableOpacity>
-			)}
+			{item.type &&
+				item.type !== EVENT_TYPE.LECTURE &&
+				(
+					<TouchableOpacity style={styles.attendanceConatiner}>
+						<Text style={styles.attendanceTxt}>
+							{localStrings.dashBoard.startExam}
+						</Text>
+					</TouchableOpacity>
+				)}
 		</View>
 	);
 };
@@ -72,7 +76,7 @@ const Dashboard = () => {
 	);
 	const flatlistRef = useRef<FlatList>(null);
 
-	const [list, setList] = useState<Array<object>>(FacultyeventMothData);
+	const [list, setList] = useState<Array<object>>(StudentTimeTableData);
 
 	useEffect(() => {
 		if (currentDate) {
@@ -85,7 +89,7 @@ const Dashboard = () => {
 	}, [currentDate]);
 
 	useEffect(() => {
-		const filteredData = FacultyeventMothData.filter(
+		const filteredData = StudentTimeTableData.filter(
 			(item: any) =>
 				moment(item.date).format(DATE_FORMAT.YYYY_MM_DD) === selectedItem
 		);

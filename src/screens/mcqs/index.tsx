@@ -6,6 +6,7 @@ import styles from "./styles";
 import { topics } from "@utils/mockdata";
 import CustomCheckBox from "@shared/components/customCheckBox";
 import { normalize } from "@utils/ResponsiveDimension";
+import NavigatorService from "@navigation/navigationService";
 
 interface CheckedSubtopicsType {
   [key: string]: { [key: string]: boolean } & { allChecked?: boolean };
@@ -95,7 +96,10 @@ const Course: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.conatiner}>
+      <TouchableOpacity onPress={()=>NavigatorService.back()} style={styles.backIcon}>
       <SvgIcons.BACK_ICON height={normalize(22)} width={normalize(41)} />
+      </TouchableOpacity>
+     
       <Text style={styles.headerText}>Select Module</Text>
       <View style={styles.moduleContainer}>
         <Text style={styles.allModulesText}>All Modules</Text>

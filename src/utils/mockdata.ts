@@ -242,6 +242,275 @@ export const FacultyeventMothData = [
 		}
 	}
 ];
+
+export const StudentTimeTableData=[
+	{
+		"lectureTimeTableId": "7025fb4f-a6cd-4c6b-9890-710506b10999",
+		"type": "lecture",
+		"facultyId": "6fd3adc9-3529-41b4-ac0c-b691cadc436e",
+		"startTime": "09:00",
+		"endTime": "10:00",
+		"date": "2024-05-23T00:00:00.000Z",
+		"branch": {
+		  "branchId": "0d9d8ab2-7343-4c72-814b-367d64a57860",
+		  "branchName": "ranip",
+		  "state": {
+			"state_id": "8a91dc8e-d965-44e1-a2dc-015c56f99ef4",
+			"state_name": "Uttranchal"
+		  },
+		  "city": {
+			"city_id": "084c13e3-c209-4b07-83a4-d9e91237779e",
+			"city_name": "Gandhinagar",
+			"state_id": "fd289850-9a7d-43b4-b31a-90c509eecccc"
+		  },
+		  "area": {
+			"area_id": "02279b25-5ab6-4d61-8fef-f67528488872",
+			"area_name": "Maninagar",
+			"city_id": "e58971cb-b66f-4ffe-b882-0f641dab7604"
+		  }
+		},
+		"course_modules_topic": {
+			"topicId": "e07f499a-ccbe-494a-8e62-6c0720f6e58a",
+			"topicName": "Financial Accounting",
+			"documentUrl": null,
+			"videoUrls": null,
+			"courseDetails": {
+			  "courseName": "USA T",
+			  "courseId": "14a299d9-fc40-4885-83ad-9d2b1126119d"
+			},
+			"course_module": {
+			  "courseModuleName": "science",
+			  "courseModuleId": "5691803e-dada-46e8-a44e-5162de5a5183"
+			}
+		  },
+		"branch_classroom": {
+		  "branchClassroomId": "a0cc5d34-7683-4e6b-86f8-ba67f53b5715",
+		  "classNo": 2,
+		  "className": "def"
+		},
+		"batch": {
+		  "batchId": "9deb201c-22c0-41b0-ba08-f304381852b0",
+		  "batchNo": "3"
+		},
+		"courseModulesCount": 0,
+		"courseModuleTopicsCount": 0,
+		"documentUrlsCount": 0,
+		"videoUrlsCount": 0
+	  },
+	  {
+		"lectureTimeTableId": "a11dc601-f9b2-4741-b7a6-4d516ee5a5d8",
+		"type": "online_exam",
+		"facultyId": "6fd3adc9-3529-41b4-ac0c-b691cadc436e",
+		"startTime": "09:00",
+		"endTime": "10:00",
+		"date": "2024-05-18T00:00:00.000Z",
+		"branch": {
+		  "branchId": "0d9d8ab2-7343-4c72-814b-367d64a57860",
+		  "branchName": "ranip",
+		  "state": {
+			"state_id": "8a91dc8e-d965-44e1-a2dc-015c56f99ef4",
+			"state_name": "Uttranchal"
+		  },
+		  "city": {
+			"city_id": "084c13e3-c209-4b07-83a4-d9e91237779e",
+			"city_name": "Gandhinagar",
+			"state_id": "fd289850-9a7d-43b4-b31a-90c509eecccc"
+		  },
+		  "area": {
+			"area_id": "02279b25-5ab6-4d61-8fef-f67528488872",
+			"area_name": "Maninagar",
+			"city_id": "e58971cb-b66f-4ffe-b882-0f641dab7604"
+		  }
+		},
+		"course_modules_topic": {
+			"topicId": "e07f499a-ccbe-494a-8e62-6c0720f6e58a",
+			"topicName": "Managerial and Cost Accounting",
+			"documentUrl": null,
+			"videoUrls": null,
+			"courseDetails": {
+			  "courseName": "USA T",
+			  "courseId": "14a299d9-fc40-4885-83ad-9d2b1126119d"
+			},
+			"course_module": {
+			  "courseModuleName": "science",
+			  "courseModuleId": "5691803e-dada-46e8-a44e-5162de5a5183"
+			}
+		  },
+		"branch_classroom": {
+		  "branchClassroomId": "a0cc5d34-7683-4e6b-86f8-ba67f53b5715",
+		  "classNo": 2,
+		  "className": "def"
+		},
+		"batch": {
+		  "batchId": "9deb201c-22c0-41b0-ba08-f304381852b0",
+		  "batchNo": "3"
+		},
+		"courseModulesCount": 0,
+		"courseModuleTopicsCount": 0,
+		"documentUrlsCount": 0,
+		"videoUrlsCount": 0
+	  },
+	  {
+		"lectureTimeTableId": "bf64f986-0f98-457e-8d46-d6d7b2aa42df",
+		"type": "online_exam",
+		"facultyId": "6fd3adc9-3529-41b4-ac0c-b691cadc436e",
+		"startTime": "09:00",
+		"endTime": "10:00",
+		"date": "2024-05-19T00:00:00.000Z",
+		"branch": {
+		  "branchId": "0d9d8ab2-7343-4c72-814b-367d64a57860",
+		  "branchName": "ranip",
+		  "state": {
+			"state_id": "8a91dc8e-d965-44e1-a2dc-015c56f99ef4",
+			"state_name": "Uttranchal"
+		  },
+		  "city": {
+			"city_id": "084c13e3-c209-4b07-83a4-d9e91237779e",
+			"city_name": "Gandhinagar",
+			"state_id": "fd289850-9a7d-43b4-b31a-90c509eecccc"
+		  },
+		  "area": {
+			"area_id": "02279b25-5ab6-4d61-8fef-f67528488872",
+			"area_name": "Maninagar",
+			"city_id": "e58971cb-b66f-4ffe-b882-0f641dab7604"
+		  }
+		},
+		"course_modules_topic": {
+		  "topicId": "e07f499a-ccbe-494a-8e62-6c0720f6e58a",
+		  "topicName": "production",
+		  "documentUrl": null,
+		  "videoUrls": null,
+		  "courseDetails": {
+			"courseName": "USA T",
+			"courseId": "14a299d9-fc40-4885-83ad-9d2b1126119d"
+		  },
+		  "course_module": {
+			"courseModuleName": "science",
+			"courseModuleId": "5691803e-dada-46e8-a44e-5162de5a5183"
+		  }
+		},
+		"branch_classroom": {
+		  "branchClassroomId": "a0cc5d34-7683-4e6b-86f8-ba67f53b5715",
+		  "classNo": 2,
+		  "className": "def"
+		},
+		"batch": {
+		  "batchId": "9deb201c-22c0-41b0-ba08-f304381852b0",
+		  "batchNo": "3"
+		},
+		"courseModulesCount": 1,
+		"courseModuleTopicsCount": 1,
+		"documentUrlsCount": 0,
+		"videoUrlsCount": 0
+	  },
+	  {
+		"lectureTimeTableId": "d6a3cd6f-c93d-4ca2-a3a6-a3a51e45b941",
+		"type": "lecture",
+		"facultyId": "6fd3adc9-3529-41b4-ac0c-b691cadc436e",
+		"startTime": "09:00",
+		"endTime": "10:00",
+		"date": "2024-06-26T00:00:00.000Z",
+		"branch": {
+		  "branchId": "0d9d8ab2-7343-4c72-814b-367d64a57860",
+		  "branchName": "ranip",
+		  "state": {
+			"state_id": "8a91dc8e-d965-44e1-a2dc-015c56f99ef4",
+			"state_name": "Uttranchal"
+		  },
+		  "city": {
+			"city_id": "084c13e3-c209-4b07-83a4-d9e91237779e",
+			"city_name": "Gandhinagar",
+			"state_id": "fd289850-9a7d-43b4-b31a-90c509eecccc"
+		  },
+		  "area": {
+			"area_id": "02279b25-5ab6-4d61-8fef-f67528488872",
+			"area_name": "Maninagar",
+			"city_id": "e58971cb-b66f-4ffe-b882-0f641dab7604"
+		  }
+		},
+		"course_modules_topic": {
+			"topicId": "e07f499a-ccbe-494a-8e62-6c0720f6e58a",
+			"topicName": "Taxation",
+			"documentUrl": null,
+			"videoUrls": null,
+			"courseDetails": {
+			  "courseName": "USA T",
+			  "courseId": "14a299d9-fc40-4885-83ad-9d2b1126119d"
+			},
+			"course_module": {
+			  "courseModuleName": "science",
+			  "courseModuleId": "5691803e-dada-46e8-a44e-5162de5a5183"
+			}
+		  },
+		"branch_classroom": {
+		  "branchClassroomId": "a0cc5d34-7683-4e6b-86f8-ba67f53b5715",
+		  "classNo": 2,
+		  "className": "def"
+		},
+		"batch": {
+		  "batchId": "9deb201c-22c0-41b0-ba08-f304381852b0",
+		  "batchNo": "3"
+		},
+		"courseModulesCount": 0,
+		"courseModuleTopicsCount": 0,
+		"documentUrlsCount": 0,
+		"videoUrlsCount": 0
+	  },
+	  {
+		"lectureTimeTableId": "d6a3cd6f-c93d-4ca2-a3a6-a3a51e45b941",
+		"type": "offline_exam",
+		"facultyId": "6fd3adc9-3529-41b4-ac0c-b691cadc436e",
+		"startTime": "09:00",
+		"endTime": "10:00",
+		"date": "2024-06-26T00:00:00.000Z",
+		"branch": {
+		  "branchId": "0d9d8ab2-7343-4c72-814b-367d64a57860",
+		  "branchName": "ranip",
+		  "state": {
+			"state_id": "8a91dc8e-d965-44e1-a2dc-015c56f99ef4",
+			"state_name": "Uttranchal"
+		  },
+		  "city": {
+			"city_id": "084c13e3-c209-4b07-83a4-d9e91237779e",
+			"city_name": "Gandhinagar",
+			"state_id": "fd289850-9a7d-43b4-b31a-90c509eecccc"
+		  },
+		  "area": {
+			"area_id": "02279b25-5ab6-4d61-8fef-f67528488872",
+			"area_name": "Maninagar",
+			"city_id": "e58971cb-b66f-4ffe-b882-0f641dab7604"
+		  }
+		},
+		"course_modules_topic": {
+			"topicId": "e07f499a-ccbe-494a-8e62-6c0720f6e58a",
+			"topicName": "Taxation",
+			"documentUrl": null,
+			"videoUrls": null,
+			"courseDetails": {
+			  "courseName": "USA T",
+			  "courseId": "14a299d9-fc40-4885-83ad-9d2b1126119d"
+			},
+			"course_module": {
+			  "courseModuleName": "science",
+			  "courseModuleId": "5691803e-dada-46e8-a44e-5162de5a5183"
+			}
+		  },
+		"branch_classroom": {
+		  "branchClassroomId": "a0cc5d34-7683-4e6b-86f8-ba67f53b5715",
+		  "classNo": 2,
+		  "className": "def"
+		},
+		"batch": {
+		  "batchId": "9deb201c-22c0-41b0-ba08-f304381852b0",
+		  "batchNo": "3"
+		},
+		"courseModulesCount": 0,
+		"courseModuleTopicsCount": 0,
+		"documentUrlsCount": 0,
+		"videoUrlsCount": 0
+	  }
+]
+
 export const eventData = [
 	{
 		timetableData: {

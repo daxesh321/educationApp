@@ -1,7 +1,7 @@
 import {COLORS} from "@shared/theme/colors";
 import {FONT_FAMILY} from "@shared/theme/fontFamily";
 import {normalize} from "@utils/ResponsiveDimension";
-import {StyleSheet, TextStyle, ViewStyle} from "react-native";
+import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from "react-native";
 
 interface Styles {
 	conatiner: ViewStyle;
@@ -15,6 +15,7 @@ interface Styles {
 	subTopicList: ViewStyle;
 	subTopicContainer: ViewStyle;
 	subTopicText: TextStyle;
+	backIcon:ImageStyle
 }
 const styles = StyleSheet.create<Styles>({
 	conatiner: {
@@ -78,6 +79,9 @@ const styles = StyleSheet.create<Styles>({
 		width: "99%",
 		alignItems: "center",
 		paddingHorizontal: normalize(15)
+	},
+	backIcon:{
+		padding:normalize(10)
 	}
 });
 export default styles;
