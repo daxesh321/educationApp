@@ -144,19 +144,7 @@ export const getTabScreens = (userRole:string) => {
                             )
                         }}
                     />
-                    <Tab.Screen
-                        name={SCREENS.STUDENT_PROFILE}
-                        component={studentProfile}
-                        options={{
-                            tabBarIcon: ({ focused }) => (
-                                <TabBarIcon
-                                    focused={focused}
-                                    icon={TAB_BAR_ICON.PROFILE}
-                                    label={localStrings.bottomTabBar.profile}
-                                />
-                            )
-                        }}
-                    />
+                 
                 </>
             );
         default:

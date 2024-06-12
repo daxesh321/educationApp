@@ -1,6 +1,6 @@
 import {Asset} from "@assets/images";
 
-export const eventMothData = [
+export const FacultyeventMothData = [
 	{
 		lectureTimeTableId: "0c14ae83-b89e-4013-957c-c56f907c9061",
 		type: "lecture",

@@ -21,7 +21,7 @@ import moment from "moment";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import {normalize} from "@utils/ResponsiveDimension";
 import CalenderComponet from "@shared/components/calenderComponent";
-import {eventMothData} from "@utils/mockdata";
+import {FacultyeventMothData} from "@utils/mockdata";
 import NavigatorService from "@navigation/navigationService";
 
 const LectureItem = ({item}: any) => {
@@ -73,7 +73,7 @@ const Dashboard = () => {
 	);
 	const flatlistRef = useRef<FlatList>(null);
 
-	const [list, setList] = useState<Array<object>>(eventMothData);
+	const [list, setList] = useState<Array<object>>(FacultyeventMothData);
 
 	useEffect(() => {
 		if (currentDate) {
@@ -86,7 +86,7 @@ const Dashboard = () => {
 	}, [currentDate]);
 
 	useEffect(() => {
-		const filteredData = eventMothData.filter(
+		const filteredData = FacultyeventMothData.filter(
 			(item: any) =>
 				moment(item.date).format(DATE_FORMAT.YYYY_MM_DD) === selectedItem
 		);
