@@ -63,21 +63,19 @@ export const getDateMonthYear = (value: any, type: string) => {
   };
 
   
-  export const getDaysArray = (value: string) => {
-	const dateFormat: any = getFormattedDate(
-		value,
-		DATE_FORMAT.MMM_TO_YYYY_MM_DD
-	);
+  export const getDaysArray = (month: string, year: string) => {
+	const dateString = `${month} ${year}`;
+	const dateFormat = moment(dateString, "MMM YYYY").format("YYYY-MM-DD");
 	const date = new Date(dateFormat);
-	const month = date.getMonth() + 1;
+	const monthIndex = date.getMonth();
 	date.setDate(1);
 	const allDays = [];
-
-	while (date.getMonth() + 1 === month) {
-		const d = `${date.getFullYear()}-${month.toString().padStart(2, "0")}-${date.getDate().toString().padStart(2, "0")}`;
-		allDays.push(d);
-		date.setDate(date.getDate() + 1);
+  
+	while (date.getMonth() === monthIndex) {
+	  const d = `${date.getFullYear()}-${(date.getMonth() + 1).toString().padStart(2, "0")}-${date.getDate().toString().padStart(2, "0")}`;
+	  allDays.push(d);
+	  date.setDate(date.getDate() + 1);
 	}
+  
 	return allDays;
-};
-
+  };

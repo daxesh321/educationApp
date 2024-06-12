@@ -5,21 +5,17 @@ import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from "react-native";
 
 interface Styles {
 	conatiner: ViewStyle;
-	dropdown: ViewStyle;
-	placeholderTxt: TextStyle;
-	selectedTxt: TextStyle;
-	dropDownIcon: ImageStyle;
-	inputSearchTxt: TextStyle;
 	attendanceaContainer: ViewStyle;
 	nameTxt: TextStyle;
 	attendanceIconContainer: ViewStyle;
 	attendanceaMainContainer: ViewStyle;
 	headerTxt: TextStyle;
-	studentListContainer: ViewStyle;
 	rightIconContainer: ViewStyle;
-	activeRightIconContainer:ViewStyle
-	activeWrongIconContainer:ViewStyle;
-	wrongIconContainer:ViewStyle
+	activeRightIconContainer: ViewStyle;
+	activeWrongIconContainer: ViewStyle;
+	wrongIconContainer: ViewStyle;
+	headerContainer: ViewStyle;
+  backIconContainer:ViewStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -27,37 +23,20 @@ const styles = StyleSheet.create<Styles>({
 		flex: 1,
 		backgroundColor: COLORS.WHITE20
 	},
-	dropdown: {
-		marginTop: normalize(16),
-		paddingHorizontal: normalize(15),
-		width: "30%",
-		borderRadius: normalize(22),
-		backgroundColor: COLORS.WHITE,
-		marginRight: normalize(10)
+	headerContainer: {
+		flexDirection: "row",
+		justifyContent: "space-between",
+		alignItems: "center",
+		width: "80%",
+		paddingHorizontal: normalize(5)
 	},
-	placeholderTxt: {
-		fontSize: normalize(16),
-		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
-		color: COLORS.BLACK
-	},
-	selectedTxt: {
-		fontSize: normalize(16),
-		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
-		color: COLORS.BLACK
-	},
-	dropDownIcon: {
-		width: normalize(20),
-		height: normalize(20),
-		tintColor: COLORS.BLACK
-	},
-	inputSearchTxt: {
-		height: normalize(40),
-		fontSize: normalize(16)
-	},
+  backIconContainer:{
+    padding:normalize(10)
+  },
 	attendanceaContainer: {
 		backgroundColor: COLORS.WHITE,
-		margin: normalize(10),
-		padding: normalize(10),
+		marginVertical: normalize(10),
+		padding: normalize(20),
 		borderRadius: normalize(10),
 		justifyContent: "space-between",
 		alignItems: "center",
@@ -66,7 +45,7 @@ const styles = StyleSheet.create<Styles>({
 	nameTxt: {
 		fontSize: normalize(16),
 		color: COLORS.BLACK,
-		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
 	},
 	attendanceIconContainer: {
 		flexDirection: "row",
@@ -78,25 +57,23 @@ const styles = StyleSheet.create<Styles>({
 	},
 	headerTxt: {
 		fontSize: normalize(34),
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
-	},
-	studentListContainer: {
-		alignItems: "center",
-		flexDirection: "row"
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		marginVertical: normalize(20)
 	},
 	rightIconContainer: {
 		marginRight: normalize(10),
-		opacity: normalize(0.5)
+		opacity: 0.5
 	},
-	activeRightIconContainer:{
+	activeRightIconContainer: {
 		marginRight: normalize(10),
-		opacity: normalize(1)
+		opacity: 1
 	},
-	activeWrongIconContainer:{
-		opacity: normalize(1)
+	activeWrongIconContainer: {
+		opacity: 1
 	},
-	wrongIconContainer:{
-		opacity: normalize(0.5)
+	wrongIconContainer: {
+		opacity: 0.5
 	}
 });
+
 export default styles;

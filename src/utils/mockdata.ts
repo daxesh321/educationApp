@@ -1,219 +1,245 @@
 import {Asset} from "@assets/images";
 
-export const eventMonthsData = [
+export const eventMothData = [
 	{
-		name: "May",
-		date: 16,
-		day: "Mon",
-		data: [
-			{
-				time: "8:00 AM - 11:00 AM",
-				eventName: "Introduction to US Accounting",
-				areaName: "Maninagar ,",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Lecture"
+		lectureTimeTableId: "0c14ae83-b89e-4013-957c-c56f907c9061",
+		type: "lecture",
+		startTime: "09:00",
+		endTime: "10:00",
+		date: "2024-06-25T00:00:00.000Z",
+		branch: {
+			branchId: "5b75d082-a4fc-45aa-8481-e75bef6c1d1f",
+			branchName: "shiverangini",
+			state: {
+				state_id: "22fa5f5e-4530-4b1a-99d9-892922f8a2d4",
+				state_name: "Uttranchal"
 			},
-			{
-				time: "10:00 AM - 11:00 AM",
-				eventName: "Introduction to US Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "online Exam"
+			city: {
+				city_id: "08eb6886-6304-4e3f-bfee-bac262f21d19",
+				city_name: "Surat",
+				state_id: "d86c0bbc-1509-4f67-aa9d-1951149c9a1b"
 			},
-			{
-				time: "9:00 AM - 11:00 AM",
-				eventName: "Introduction to US Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Offline Exam"
+			area: {
+				area_id: "546c79c7-125f-4710-90ae-85c1eb35ab78",
+				area_name: "Maninagar",
+				city_id: "3bedc864-872a-45da-bd78-7fbb33df8811"
 			}
-		]
+		},
+		faculty: {
+			facultyId: "b1034460-45cd-451a-b832-3c24cb0b7600",
+			user: {
+				facultyName: "anisha"
+			}
+		},
+		courseModule: {
+			moduleId: "bd3c0596-b212-4d3f-b17d-df8766dc2f0c",
+			moduleName: "Physics",
+			courseDetails: {
+				courseName: "Science",
+				courseId: "ea95db65-1252-4257-b86a-ece18e0c58e3"
+			}
+		},
+		branch_classroom: {
+			branchClassroomId: "80503173-ecb8-4a55-89e7-4dbeb417da77",
+			classNo: 1,
+			className: "abc"
+		},
+		batch: {
+			batchId: "77136d75-3465-4ba3-91ad-4862e0b0dac5",
+			batchNo: "2"
+		}
 	},
 	{
-		name: "May",
-		date: 17,
-		day: "TUE",
-		data: [
-			{
-				time: "1:00 PM - 2:00 PM",
-				eventName: "Introduction to IND Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Offline Exam"
+		lectureTimeTableId: "560d9d6c-4fcf-4a9c-9746-62118649e813",
+		type: "online_exam",
+		startTime: "09:00",
+		endTime: "10:00",
+		date: "2024-06-21T00:00:00.000Z",
+		branch: {
+			branchId: "934a8668-8b89-4783-809f-91502b698d5a",
+			branchName: "paldi",
+			state: {
+				state_id: "d86c0bbc-1509-4f67-aa9d-1951149c9a1b",
+				state_name: "Gujarat"
 			},
-			{
-				time: "10:00 AM - 11:00 AM",
-				eventName: "Introduction to IND Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Offline Exam"
+			city: {
+				city_id: "3bedc864-872a-45da-bd78-7fbb33df8811",
+				city_name: "Ahmedabad",
+				state_id: "d86c0bbc-1509-4f67-aa9d-1951149c9a1b"
 			},
-			{
-				time: "9:00 AM - 11:00 AM",
-				eventName: "Introduction to IND Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Lecture"
+			area: {
+				area_id: "65d16c89-0688-4a4e-9fa8-a67c59f9223a",
+				area_name: "Vastrapur",
+				city_id: "3bedc864-872a-45da-bd78-7fbb33df8811"
 			}
-		]
+		},
+		faculty: {
+			facultyId: "b1034460-45cd-451a-b832-3c24cb0b7600",
+			user: {
+				facultyName: "anisha"
+			}
+		},
+		courseModule: {
+			moduleId: "bc3f0fa1-49a2-487d-b327-8f8672d93eff",
+			moduleName: "communication",
+			courseDetails: {
+				courseName: "Arts",
+				courseId: "94a1d7de-9bc2-44c8-ab9e-ba3c6b7b5a29"
+			}
+		},
+		branch_classroom: {
+			branchClassroomId: "0b2ebb16-9265-448a-9e20-478c293c9028",
+			classNo: 4,
+			className: "test2"
+		},
+		batch: {
+			batchId: "fe713ec5-b0cb-4bf1-bd08-ef5a9e8d6887",
+			batchNo: "1"
+		}
 	},
 	{
-		name: "May",
-		date: 18,
-		day: "WED",
-		data: [
-			{
-				time: "8:00 AM - 11:00 AM",
-				eventName: "Introduction to ID Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Lecture"
+		lectureTimeTableId: "89aa5850-5152-4d7b-9c83-3838ee301b51",
+		type: "lecture",
+		startTime: "09:00",
+		endTime: "10:00",
+		date: "2024-06-20T00:00:00.000Z",
+		branch: {
+			branchId: "934a8668-8b89-4783-809f-91502b698d5a",
+			branchName: "paldi",
+			state: {
+				state_id: "d86c0bbc-1509-4f67-aa9d-1951149c9a1b",
+				state_name: "Gujarat"
 			},
-			{
-				time: "10:00 AM - 11:00 AM",
-				eventName: "Introduction to ID Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Offline Exam"
+			city: {
+				city_id: "3bedc864-872a-45da-bd78-7fbb33df8811",
+				city_name: "Ahmedabad",
+				state_id: "d86c0bbc-1509-4f67-aa9d-1951149c9a1b"
 			},
-			{
-				time: "9:00 AM - 11:00 AM",
-				eventName: "Introduction to ID Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Offline Exam"
+			area: {
+				area_id: "65d16c89-0688-4a4e-9fa8-a67c59f9223a",
+				area_name: "Vastrapur",
+				city_id: "3bedc864-872a-45da-bd78-7fbb33df8811"
 			}
-		]
+		},
+		faculty: {
+			facultyId: "b1034460-45cd-451a-b832-3c24cb0b7600",
+			user: {
+				facultyName: "anisha"
+			}
+		},
+		courseModule: {
+			moduleId: "bc3f0fa1-49a2-487d-b327-8f8672d93eff",
+			moduleName: "communication",
+			courseDetails: {
+				courseName: "Arts",
+				courseId: "94a1d7de-9bc2-44c8-ab9e-ba3c6b7b5a29"
+			}
+		},
+		branch_classroom: {
+			branchClassroomId: "0b2ebb16-9265-448a-9e20-478c293c9028",
+			classNo: 4,
+			className: "test2"
+		},
+		batch: {
+			batchId: "fe713ec5-b0cb-4bf1-bd08-ef5a9e8d6887",
+			batchNo: "1"
+		}
 	},
 	{
-		name: "May",
-		date: 19,
-		day: "THU",
-		data: [
-			{
-				time: "8:00 AM - 11:00 AM",
-				eventName: "Introduction to PAK Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Online Exam"
+		lectureTimeTableId: "b9b60b77-ae32-470d-b890-ee84903304e9",
+		type: "lecture",
+		startTime: "09:00",
+		endTime: "10:00",
+		date: "2024-06-24T00:00:00.000Z",
+		branch: {
+			branchId: "5b75d082-a4fc-45aa-8481-e75bef6c1d1f",
+			branchName: "shiverangini",
+			state: {
+				state_id: "22fa5f5e-4530-4b1a-99d9-892922f8a2d4",
+				state_name: "Uttranchal"
 			},
-			{
-				time: "10:00 AM - 11:00 AM",
-				eventName: "Introduction to PAK Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Offline Exam"
+			city: {
+				city_id: "08eb6886-6304-4e3f-bfee-bac262f21d19",
+				city_name: "Surat",
+				state_id: "d86c0bbc-1509-4f67-aa9d-1951149c9a1b"
 			},
-			{
-				time: "9:00 AM - 11:00 AM",
-				eventName: "Introduction to PAK Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Lecture"
+			area: {
+				area_id: "546c79c7-125f-4710-90ae-85c1eb35ab78",
+				area_name: "Maninagar",
+				city_id: "3bedc864-872a-45da-bd78-7fbb33df8811"
 			}
-		]
+		},
+		faculty: {
+			facultyId: "b1034460-45cd-451a-b832-3c24cb0b7600",
+			user: {
+				facultyName: "anisha"
+			}
+		},
+		courseModule: {
+			moduleId: "bd3c0596-b212-4d3f-b17d-df8766dc2f0c",
+			moduleName: "Physics",
+			courseDetails: {
+				courseName: "Science",
+				courseId: "ea95db65-1252-4257-b86a-ece18e0c58e3"
+			}
+		},
+		branch_classroom: {
+			branchClassroomId: "80503173-ecb8-4a55-89e7-4dbeb417da77",
+			classNo: 1,
+			className: "abc"
+		},
+		batch: {
+			batchId: "77136d75-3465-4ba3-91ad-4862e0b0dac5",
+			batchNo: "2"
+		}
 	},
 	{
-		name: "May",
-		date: 20,
-		day: "FRI",
-		data: [
-			{
-				time: "8:00 AM - 11:00 AM",
-				eventName: "Introduction to PH Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Lecture"
+		lectureTimeTableId: "ce7f0de7-69d9-44cc-9cba-a67522e099e5",
+		type: "lecture",
+		startTime: "09:00",
+		endTime: "10:00",
+		date: "2024-06-23T00:00:00.000Z",
+		branch: {
+			branchId: "5b75d082-a4fc-45aa-8481-e75bef6c1d1f",
+			branchName: "shiverangini",
+			state: {
+				state_id: "22fa5f5e-4530-4b1a-99d9-892922f8a2d4",
+				state_name: "Uttranchal"
 			},
-			{
-				time: "10:00 AM - 11:00 AM",
-				eventName: "Introduction to PH Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Offline Exam"
+			city: {
+				city_id: "08eb6886-6304-4e3f-bfee-bac262f21d19",
+				city_name: "Surat",
+				state_id: "d86c0bbc-1509-4f67-aa9d-1951149c9a1b"
 			},
-			{
-				time: "9:00 AM - 11:00 AM",
-				eventName: "Introduction to PH Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Online Exam"
+			area: {
+				area_id: "546c79c7-125f-4710-90ae-85c1eb35ab78",
+				area_name: "Maninagar",
+				city_id: "3bedc864-872a-45da-bd78-7fbb33df8811"
 			}
-		]
-	},
-	{
-		name: "May",
-		date: 21,
-		day: "SAT",
-		data: [
-			{
-				time: "8:00 AM - 11:00 AM",
-				eventName: "Introduction to KR Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Offline Exam"
-			},
-			{
-				time: "10:00 AM - 11:00 AM",
-				eventName: "Introduction to KR Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Lecture"
-			},
-			{
-				time: "9:00 AM - 11:00 AM",
-				eventName: "Introduction to KR Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON,
-				type: "Online Exam"
+		},
+		faculty: {
+			facultyId: "b1034460-45cd-451a-b832-3c24cb0b7600",
+			user: {
+				facultyName: "anisha"
 			}
-		]
-	},
-	{
-		name: "May",
-		date: 22,
-		day: "SUN",
-		data: [
-			{
-				time: "8:00 AM - 11:00 AM",
-				eventName: "Introduction to BAN Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON
-			},
-			{
-				time: "10:00 AM - 11:00 AM",
-				eventName: "Introduction to BAN Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON
-			},
-			{
-				time: "9:00 AM - 11:00 AM",
-				eventName: "Introduction to BAN Accounting",
-				areaName: "Maninagar",
-				cityName: "Ahmedabad",
-				icon: Asset.BRANCH_ICON
+		},
+		courseModule: {
+			moduleId: "bd3c0596-b212-4d3f-b17d-df8766dc2f0c",
+			moduleName: "Physics",
+			courseDetails: {
+				courseName: "Science",
+				courseId: "ea95db65-1252-4257-b86a-ece18e0c58e3"
 			}
-		]
+		},
+		branch_classroom: {
+			branchClassroomId: "80503173-ecb8-4a55-89e7-4dbeb417da77",
+			classNo: 1,
+			className: "abc"
+		},
+		batch: {
+			batchId: "77136d75-3465-4ba3-91ad-4862e0b0dac5",
+			batchNo: "2"
+		}
 	}
 ];
 export const eventData = [

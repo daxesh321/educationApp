@@ -71,7 +71,9 @@
 		"dashboard": "Dashboard",
 		"takeAttendance":"Take Attendance",
 		"todaySchedule":"Today’s Schedule",
-		"startExam":"Start Exam"
+		"startExam":"Start Exam",
+		"noEventsareAvailable":"No Events are Available",
+		"looksLikeYouDon'tHaveAnyEvents":"Looks like you don't have any events"
 	},
 	"errorModel":{
 		"somethingWentWrong":"Something Went Wrong"
@@ -89,6 +91,7 @@
 	},
 	"profile":{
 		"profile":"Profile"
+		
 	},
 	"studentMcq":{
 		"selectModule":"Select Module",

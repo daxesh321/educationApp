@@ -71,7 +71,9 @@
 		"dashboard": "Gösterge Paneli",
 		"takeAttendance":"Yoklama Al",
 		"todaySchedule":"Bugünün Programı",
-		"startExam":"sınava başla"		
+		"startExam":"sınava başla"	,
+		"noEventsareAvailable":"noEventsareMevcut",
+		"looksLikeYouDon'tHaveAnyEvents":"Görünüşe göreHiçbir Etkinliğiniz Yok"	
 	},
 	"errorModel":{
 		"somethingWentWrong":"bir şeyler yanlış gitti"

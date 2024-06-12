@@ -17,8 +17,10 @@ interface Styles {
 	userDetailsSubContainer: ViewStyle;
 	userMainTxt: TextStyle;
 	userDetailTxt: TextStyle;
-	userEmailDetailsContainer:ViewStyle;
-	aboutMeTxt:TextStyle
+	userEmailDetailsContainer: ViewStyle;
+	aboutMeTxt: TextStyle;
+	scrollContainer: ViewStyle;
+	editIconContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -29,6 +31,10 @@ const styles = StyleSheet.create<Styles>({
 	subContainer: {
 		paddingHorizontal: normalize(10)
 	},
+	scrollContainer: {
+		paddingBottom: normalize(80),
+		paddingHorizontal: normalize(10)
+	},
 	titleTxt: {
 		fontSize: normalize(34),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
@@ -37,7 +43,7 @@ const styles = StyleSheet.create<Styles>({
 	profileContainer: {
 		flexDirection: "row",
 		alignItems: "center",
-		marginTop: 40
+		marginTop: normalize(40)
 	},
 	profileIcon: {
 		height: normalize(77),
@@ -56,7 +62,7 @@ const styles = StyleSheet.create<Styles>({
 		color: COLORS.GRAY20
 	},
 	userDetailsContainer: {
-		marginTop: 20
+		marginTop: normalize(20)
 	},
 	userPersonalDetailsContainer: {
 		justifyContent: "space-between",
@@ -65,16 +71,16 @@ const styles = StyleSheet.create<Styles>({
 		width: "100%"
 	},
 	userDetailsSubContainer: {
-		height: 76,
+		height: normalize(76),
 		width: "48%",
 		backgroundColor: COLORS.WHITE,
-		borderRadius: 10,
+		borderRadius: normalize(10),
 		justifyContent: "center",
-		padding: 10
+		padding: normalize(10)
 	},
 	userMainTxt: {
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		fontSize: 16,
+		fontSize: normalize(16),
 		color: COLORS.BLACK
 	},
 	userDetailTxt: {
@@ -85,15 +91,20 @@ const styles = StyleSheet.create<Styles>({
 	},
 	userEmailDetailsContainer: {
 		backgroundColor: COLORS.WHITE,
-		marginTop: 10,
-		padding: 20,
-		borderRadius: 10
+		marginTop: normalize(10),
+		padding: normalize(20),
+		borderRadius: normalize(10)
 	},
-	aboutMeTxt:{
+	aboutMeTxt: {
 		fontSize: normalize(16),
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
 		color: COLORS.BLACK,
 		marginTop: normalize(5)
+	},
+	editIconContainer: {
+		position: "absolute",
+		right: normalize(10),
+		bottom: normalize(60)
 	}
 });
 export default styles;

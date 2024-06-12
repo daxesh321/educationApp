@@ -25,6 +25,8 @@ import CourseListIcon from "@assets/svg/courseListIcon.svg"
 import BackIcon from "@assets/svg/backIcon.svg"
 import FeesIcon from "@assets/svg/feesIcon.svg"
 import McqIcon  from "@assets/svg/mcqIcon.svg"
+import EditIcon  from "@assets/svg/editIcon.svg"
+import AppNewLogo from "@assets/svg/appNewLogo.svg"
 
 export const SvgIcons = {
 	EMAIL: Email,
@@ -53,5 +55,7 @@ export const SvgIcons = {
 	COURSE_LIST_ICON:CourseListIcon,
 	BACK_ICON:BackIcon,
 	FEES_ICON	:FeesIcon,
-	MCQ_ICON:McqIcon
+	MCQ_ICON:McqIcon,
+	EDIT_ICON:EditIcon,
+	APP_NEW_LOGO:AppNewLogo
 };

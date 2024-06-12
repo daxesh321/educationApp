@@ -1,22 +1,31 @@
-import React, { memo, useEffect } from "react";
-import { Image, Text, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { useDispatch, useSelector } from "react-redux";
-import { Asset } from "@assets/images";
-import { getFacultyDetailsRequest } from "@redux/appState/faculty/slice";
-import { RootState } from "@redux/configureStore";
+import React, {memo, useState} from "react";
+import {Image, ScrollView, Text, TouchableOpacity, View} from "react-native";
+import {SafeAreaView} from "react-native-safe-area-context";
+import {Asset} from "@assets/images";
 import styles from "./styles";
+import {SvgIcons} from "@assets/svg/svgIcons";
+import {normalize} from "@utils/ResponsiveDimension";
+import EditBankDetailsModel from "@shared/components/customModel";
+import localStrings from "@shared/localization";
 
 const FacultyProfile = () => {
-	// const dispatch = useDispatch();
-	// const FacultyDetailsData=useSelector((state:RootState)=> state.facultySlice.facultyDetailsData)
-	// useEffect(() => {
-	// 	dispatch(getFacultyDetailsRequest({facultyId: "b1034460-45cd-451a-b832-3c24cb0b7600"}));
-	// }, []);
+	const [visible, setVisible] = useState(false);
+	const [bankInfo, setBankInfo] = useState({
+		bankName: "ICICI Bank",
+		accountNumber: "123456789100202",
+		branchCode: "B000123",
+		branchAddress: "Navrangpura, Ahmedabad"
+	});
+
+	const handleSaveBankInfo = (newBankInfo: any) => {
+		setBankInfo(prevInfo => ({...prevInfo, ...newBankInfo}));
+		setVisible(false);
+	};
+
 	return (
 		<SafeAreaView style={styles.conatiner}>
 			<View style={styles.subContainer}>
-				<Text style={styles.titleTxt}>Profile</Text>
+				<Text style={styles.titleTxt}>{localStrings.profile.profile}</Text>
 				<View style={styles.profileContainer}>
 					<Image source={Asset.AVATAR} style={styles.profileIcon} />
 					<View style={styles.userContainer}>
@@ -24,30 +33,56 @@ const FacultyProfile = () => {
 						<Text style={styles.userRoleTxt}>Faculty</Text>
 					</View>
 				</View>
-				<View style={styles.userDetailsContainer}>
-					<View style={styles.userPersonalDetailsContainer}>
-						<View style={styles.userDetailsSubContainer}>
-							<Text style={styles.userMainTxt}>+91-9033056422</Text>
-							<Text style={styles.userDetailTxt}>Phone</Text>
-						</View>
-						<View style={styles.userDetailsSubContainer}>
-							<Text style={styles.userMainTxt}>₹ 25,000.00</Text>
-							<Text style={styles.userDetailTxt}>Total Earnings</Text>
-						</View>
+			</View>
+			<ScrollView
+				contentContainerStyle={styles.scrollContainer}
+				style={styles.userDetailsContainer}
+				showsVerticalScrollIndicator={false}>
+				<View style={styles.userPersonalDetailsContainer}>
+					<View style={styles.userDetailsSubContainer}>
+						<Text style={styles.userMainTxt}>+91-9033056422</Text>
+						<Text style={styles.userDetailTxt}>Phone</Text>
 					</View>
-					<View style={styles.userEmailDetailsContainer}>
-						<Text style={styles.userMainTxt}>pratik@gmail.com</Text>
-						<Text style={styles.userDetailTxt}>Email</Text>
-					</View>
-					<View style={styles.userEmailDetailsContainer}>
-						<Text style={styles.aboutMeTxt}>
-							Lorem ipsum dolor sit amet consectetur. In id nulla non
-							suspendisse nulla volutpat tristique. Id felis quam odio aliquam.{" "}
-						</Text>
-						<Text style={styles.userDetailTxt}>About Me</Text>
+					<View style={styles.userDetailsSubContainer}>
+						<Text style={styles.userMainTxt}>₹ 25,000.00</Text>
+						<Text style={styles.userDetailTxt}>Total Earnings</Text>
 					</View>
 				</View>
-			</View>
+				<View style={styles.userEmailDetailsContainer}>
+					<Text style={styles.userMainTxt}>pratik@gmail.com</Text>
+					<Text style={styles.userDetailTxt}>Email</Text>
+				</View>
+				<View style={styles.userEmailDetailsContainer}>
+					<Text style={styles.aboutMeTxt}>
+						Lorem ipsum dolor sit amet consectetur. In id nulla non suspendisse
+						nulla volutpat tristique. Id felis quam odio aliquam.
+					</Text>
+					<Text style={styles.userDetailTxt}>About Me</Text>
+				</View>
+				<View style={styles.userEmailDetailsContainer}>
+					<Text style={styles.userMainTxt}>Billing Information</Text>
+					<Text style={styles.userDetailTxt}>₹500.00/hour</Text>
+					<Text style={styles.userDetailTxt}>Applicable from 12/05/2024</Text>
+				</View>
+				<View style={styles.userEmailDetailsContainer}>
+					<Text style={styles.userMainTxt}>Bank Information</Text>
+					<Text style={styles.userDetailTxt}>{bankInfo.bankName}</Text>
+					<Text style={styles.userDetailTxt}>{bankInfo.accountNumber}</Text>
+					<Text style={styles.userDetailTxt}>{bankInfo.branchCode}</Text>
+					<Text style={styles.userDetailTxt}>{bankInfo.branchAddress}</Text>
+					<TouchableOpacity
+						style={styles.editIconContainer}
+						onPress={() => setVisible(true)}>
+						<SvgIcons.EDIT_ICON height={normalize(20)} width={normalize(19)} />
+					</TouchableOpacity>
+				</View>
+				<EditBankDetailsModel
+					visible={visible}
+					bankInfo={bankInfo}
+					onSave={handleSaveBankInfo}
+					onClose={() => setVisible(false)}
+				/>
+			</ScrollView>
 		</SafeAreaView>
 	);
 };

@@ -5,6 +5,7 @@ import { SvgIcons } from "@assets/svg/svgIcons";
 import styles from "./styles";
 import { topics } from "@utils/mockdata";
 import CustomCheckBox from "@shared/components/customCheckBox";
+import { normalize } from "@utils/ResponsiveDimension";
 
 interface CheckedSubtopicsType {
   [key: string]: { [key: string]: boolean } & { allChecked?: boolean };
@@ -73,7 +74,7 @@ const Course: React.FC = () => {
     <View key={topic}>
       <View style={styles.topicHeader}>
         <TouchableOpacity onPress={() => handleTopicPress(topic)} style={styles.topicContainer}>
-          <SvgIcons.COURSE_LIST_ICON height={10} width={20} />
+          <SvgIcons.COURSE_LIST_ICON height={normalize(10)} width={normalize(20)} />
           <Text style={styles.topicText}>{topic}</Text>
         </TouchableOpacity>
         <CustomCheckBox
@@ -94,7 +95,7 @@ const Course: React.FC = () => {
 
   return (
     <SafeAreaView style={styles.conatiner}>
-      <SvgIcons.BACK_ICON height={22} width={41} />
+      <SvgIcons.BACK_ICON height={normalize(22)} width={normalize(41)} />
       <Text style={styles.headerText}>Select Module</Text>
       <View style={styles.moduleContainer}>
         <Text style={styles.allModulesText}>All Modules</Text>
