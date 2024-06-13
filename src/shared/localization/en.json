@@ -98,6 +98,13 @@
 		"allModule":"All Modules"
 	},
 	"stundentProfile":{
-		"editProfile":"Edit Profile"
+		"editProfile":"Edit Profile",
+		
+	},
+	"studentFees":{
+		"payFees":"Pay Fees",
+		"transectionHistory":"Transection History",
+		"payNow":"Şimdi öde"
 	}
+	
 }

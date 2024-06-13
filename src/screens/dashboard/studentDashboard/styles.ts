@@ -152,12 +152,14 @@ const styles = StyleSheet.create<Styles>({
 	monthConatiner: {
 		margin: normalize(12),
 		justifyContent: "center",
-		alignItems: "center"
+		alignItems: "center",
+		
 	},
 	monthNameTxt: {
 		fontSize: normalize(13),
 		fontFamily: FONT_FAMILY.MONTSERRAT_MEDIUM,
-		color: COLORS.GRAY20
+		color: COLORS.GRAY20,
+		textTransform:'uppercase'
 	},
 	monthDateTxt: {
 		fontSize: normalize(22),
@@ -194,8 +196,8 @@ const styles = StyleSheet.create<Styles>({
 
 	},
 	selectedContainer: {
-		width: normalize(6),
-		height: normalize(6),
+		width: normalize(30),
+		height: normalize(3),
 		borderRadius: normalize(3),
 		backgroundColor: COLORS.PRIMARY_COLOR,
 		marginTop: normalize(5)
@@ -264,8 +266,8 @@ const styles = StyleSheet.create<Styles>({
 		alignSelf: "flex-end"
 	},
 	profileIcon: {
-		height: normalize(70),
-		width: normalize(70)
+		height: normalize(31),
+		width: normalize(32)
 	}
 });
 export default styles;

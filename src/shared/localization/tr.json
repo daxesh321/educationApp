@@ -98,5 +98,10 @@
 	},
 	"stundentProfile":{
 		"editProfile":"Edit Profile"
+	},
+	"studentFees":{
+		"payFees":"ücret öde",
+		"transectionHistory":"transeksiyonTarihi",
+		"payNow":"Pay Now"
 	}
 }

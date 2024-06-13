@@ -47,15 +47,13 @@ const LectureItem = ({item}: any) => {
 						styles.eventAreaTxt
 					}>{`${item.branch.area.area_name}, ${item.branch.city.city_name}`}</Text>
 			</View>
-			{item.type &&
-				item.type !== EVENT_TYPE.LECTURE &&
-				(
-					<TouchableOpacity style={styles.attendanceConatiner}>
-						<Text style={styles.attendanceTxt}>
-							{localStrings.dashBoard.startExam}
-						</Text>
-					</TouchableOpacity>
-				)}
+			{item.type && item.type !== EVENT_TYPE.LECTURE && (
+				<TouchableOpacity style={styles.attendanceConatiner}>
+					<Text style={styles.attendanceTxt}>
+						{localStrings.dashBoard.startExam}
+					</Text>
+				</TouchableOpacity>
+			)}
 		</View>
 	);
 };
@@ -107,20 +105,25 @@ const Dashboard = () => {
 					setSelectedItem(item);
 				}}
 				style={styles.monthConatiner}>
-				<Text style={styles.monthNameTxt}>{day}</Text>
+				<Text style={styles.monthDayTxt}>{day}</Text>
+
 				<View
 					style={
 						isSelected
 							? styles.selectedEventContainer
 							: styles.unSelectedEventContainer
 					}>
+					
 					<Text
 						style={
 							isSelected ? styles.seletdMonthDateTxt : styles.monthDateTxt
 						}>
 						{date}
 					</Text>
+					
 				</View>
+			
+			{isSelected&&	<View style={styles.selectedContainer}></View>}
 				<View />
 			</TouchableOpacity>
 		);
