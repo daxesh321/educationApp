@@ -11,7 +11,6 @@ interface Styles {
 
 const styles = StyleSheet.create<Styles>({
 	container: {
-		width: "100%",
 		padding: normalize(10),
 		justifyContent: "center",
 		alignItems: "center",

@@ -43,6 +43,9 @@ interface Styles {
 	unSelectedEventContainer: ViewStyle;
 	profileIconContainer: ViewStyle;
 	profileIcon: ImageStyle;
+	classroomTxt: TextStyle;
+	headerIconContainer: ViewStyle;
+	iconContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -100,12 +103,11 @@ const styles = StyleSheet.create<Styles>({
 		alignItems: "center"
 	},
 	eventIcon: {
-		height: normalize(20),
-		width: normalize(20),
-		marginRight: normalize(5)
+		height: normalize(14),
+		width: normalize(14),
 	},
 	eventAreaTxt: {
-		marginLeft: normalize(5),
+		marginLeft: normalize(10),
 		color: COLORS.GRAY20,
 		fontSize: normalize(13),
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD
@@ -153,13 +155,12 @@ const styles = StyleSheet.create<Styles>({
 		margin: normalize(12),
 		justifyContent: "center",
 		alignItems: "center",
-		
 	},
 	monthNameTxt: {
 		fontSize: normalize(13),
 		fontFamily: FONT_FAMILY.MONTSERRAT_MEDIUM,
 		color: COLORS.GRAY20,
-		textTransform:'uppercase'
+		textTransform: "uppercase"
 	},
 	monthDateTxt: {
 		fontSize: normalize(22),
@@ -188,12 +189,10 @@ const styles = StyleSheet.create<Styles>({
 
 	unSelectedEventContainer: {
 		padding: normalize(5),
-		borderRadius: normalize(20),
 		height: normalize(40),
 		width: normalize(40),
 		justifyContent: "center",
-	alignItems: "center"
-
+		alignItems: "center"
 	},
 	selectedContainer: {
 		width: normalize(30),
@@ -268,6 +267,26 @@ const styles = StyleSheet.create<Styles>({
 	profileIcon: {
 		height: normalize(31),
 		width: normalize(32)
+	},
+	classroomTxt: {
+		fontSize: normalize(13),
+		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
+		color: COLORS.GRAY20,
+		marginLeft: normalize(10)
+	},
+	headerIconContainer: {
+		flexDirection: "row",
+		justifyContent: "space-between",
+		width: "100%",
+		alignItems: "center",
+		marginTop: normalize(10)
+	},
+	iconContainer: {
+		flexDirection: "row",
+		justifyContent: "space-between",
+		width: "100%",
+		alignItems: "center",
+		marginTop: normalize(10)
 	}
 });
 export default styles;

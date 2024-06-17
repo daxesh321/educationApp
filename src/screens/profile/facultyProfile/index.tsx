@@ -7,6 +7,7 @@ import {SvgIcons} from "@assets/svg/svgIcons";
 import {normalize} from "@utils/ResponsiveDimension";
 import EditBankDetailsModel from "@shared/components/customModel";
 import localStrings from "@shared/localization";
+import NavigatorService from "@navigation/navigationService";
 
 const FacultyProfile = () => {
 	const [visible, setVisible] = useState(false);
@@ -25,7 +26,13 @@ const FacultyProfile = () => {
 	return (
 		<SafeAreaView style={styles.conatiner}>
 			<View style={styles.subContainer}>
-				<Text style={styles.titleTxt}>{localStrings.profile.profile}</Text>
+				<View style={styles.headerContainer}>
+					<TouchableOpacity onPress={()=>NavigatorService.back()} style={{padding:normalize(10)}}>
+						<SvgIcons.BACK_ICON height={30} width={30} />
+					</TouchableOpacity>
+					<Text style={styles.titleTxt}>{localStrings.profile.profile}</Text>
+				</View>
+
 				<View style={styles.profileContainer}>
 					<Image source={Asset.AVATAR} style={styles.profileIcon} />
 					<View style={styles.userContainer}>

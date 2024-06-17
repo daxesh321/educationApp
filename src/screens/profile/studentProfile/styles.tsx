@@ -121,7 +121,8 @@ const styles = StyleSheet.create<Styles>({
 	editBtnContainer: {
 		width: "100%",
 		backgroundColor: COLORS.PRIMARY_COLOR,
-		padding: normalize(20)
+		padding: normalize(20),
+		marginTop:normalize(20)
 	},
 	buttonTxt: {
 		color: COLORS.WHITE,

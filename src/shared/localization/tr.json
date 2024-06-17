@@ -62,46 +62,68 @@
 		"report": "Rapor",
 		"paymnet": "Ödeme",
 		"profile": "Profil",
-		"attendance":"Katılım",
-		"myCourse":"Kursum",
-		"fees":"ücretler",
-		"mcq":"mcq"
+		"attendance": "Katılım",
+		"myCourse": "Kursum",
+		"fees": "ücretler",
+		"mcq": "mcq"
 	},
 	"dashBoard": {
 		"dashboard": "Gösterge Paneli",
-		"takeAttendance":"Yoklama Al",
-		"todaySchedule":"Bugünün Programı",
-		"startExam":"sınava başla"	,
-		"noEventsareAvailable":"noEventsareMevcut",
-		"looksLikeYouDon'tHaveAnyEvents":"Görünüşe göreHiçbir Etkinliğiniz Yok"	
+		"takeAttendance": "Yoklama Al",
+		"todaySchedule": "Bugünün Programı",
+		"startExam": "sınava başla",
+		"noEventsareAvailable": "noEventsareMevcut",
+		"looksLikeYouDon'tHaveAnyEvents": "Görünüşe göreHiçbir Etkinliğiniz Yok"
 	},
-	"errorModel":{
-		"somethingWentWrong":"bir şeyler yanlış gitti"
+	"errorModel": {
+		"somethingWentWrong": "bir şeyler yanlış gitti"
 	},
-	"dropDownComponet":{
-		"serch":"Aramak...",
-		"batch":"grup",
-		"date":"Tarih"
+	"dropDownComponet": {
+		"serch": "Aramak...",
+		"batch": "grup",
+		"date": "Tarih"
 	},
-	"course":{
-		"course":"kurs"
+	"course": {
+		"course": "kurs"
 	},
-	"attendance":{
-		"attendance":"katılım"
+	"attendance": {
+		"attendance": "katılım"
 	},
-	"profile":{
-		"profile":"profil"
+	"profile": {
+		"profile": "profil"
 	},
-	"studentMcq":{
-		"selectModule":"Modül Seç",
-		"allModule":"tümModül"
+	"studentMcq": {
+		"selectModule": "Modül Seç",
+		"allModule": "tümModül"
 	},
-	"stundentProfile":{
-		"editProfile":"Edit Profile"
+	"stundentProfile": {
+		"editProfile": "Edit Profile"
 	},
-	"studentFees":{
-		"payFees":"ücret öde",
-		"transectionHistory":"transeksiyonTarihi",
-		"payNow":"Pay Now"
+	"studentFees": {
+		"payFees": "ücret öde",
+		"transectionHistory": "transeksiyonTarihi",
+		"payNow": "Şimdi öde"
+	},
+	"mcqs": {
+		"selectModule": "Select Module",
+		"allModules": "tümModüller",
+		"startPractice": "Alıştırmaya başla"
+	},
+	"onlineExam": {
+		"usAccounting": "ABD Muhasebesi",
+		"previous": "Öncesi",
+		"next": "Sonraki",
+		"endExam": "sınav sonu"
+	},
+	"practiceExam": {
+		"usAccounting": "ABD Muhasebesi",
+		"previous": "Öncesi",
+		"next": "Sonraki",
+		"endExam": "sınav sonu"
+	},
+	"examModule":{
+		"yourExamIsOver":"SınavınızBitti",
+		"backToDashboard":"Kontrol Paneline Geri Dön"
 	}
+	
 }

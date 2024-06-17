@@ -112,7 +112,7 @@ export const getTabScreens = (userRole:string) => {
                             tabBarIcon: ({ focused }) => (
                                 <TabBarIcon
                                     focused={focused}
-                                    icon={TAB_BAR_ICON.Attendance}
+                                    icon={TAB_BAR_ICON.COURSE}
                                     label={localStrings.bottomTabBar.myCourse}
                                 />
                             )

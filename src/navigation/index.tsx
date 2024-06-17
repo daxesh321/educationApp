@@ -20,6 +20,10 @@ import FacultyDashboard from "@screens/dashboard/facultyDashboard";
 import StudentProfile from "@screens/profile/studentProfile";
 import FacultyProfile from "@screens/profile/facultyProfile";
 import Course from "@screens/course";
+import SelectModule from "@screens/selectModule";
+import McqExam from "@screens/mcqsExam";
+import OnlineMcqExam from "@screens/onlineExam";
+import Attendance from "@screens/attendance";
 
 export type RootStackParamList = {
 	LoginOtp: undefined;
@@ -34,7 +38,11 @@ export type RootStackParamList = {
 	StudentDashboard: undefined;
 	StudentProfile:undefined;
 	FacultyProfile:undefined;
-	Course:undefined
+	Course:undefined;
+	SelectModule:undefined
+	McqExam:undefined;
+	OnlineMcqExam:undefined;
+	Attendance:undefined
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -46,7 +54,6 @@ const Navigation = () => {
 	const verifyEmailToken = useSelector(
 		(state: RootState) => state.authSlice?.verifyEmailData?.result?.accessToken
 	);
-	const roleName = useSelector((state: RootState) => state.authSlice?.roleName);
 	const initialRouteName: keyof RootStackParamList =
 		verifyOtpToken || verifyEmailToken
 			? SCREENS.DASHBOARD
@@ -91,6 +98,22 @@ const Navigation = () => {
 				<Stack.Screen
 					name={SCREENS.COURSE}
 					component={Course}
+				/>
+				<Stack.Screen
+					name={SCREENS.SELECT_MODULE}
+					component={SelectModule}
+				/>
+				<Stack.Screen
+					name={SCREENS.MCQ_EXAM}
+					component={McqExam}
+				/>
+				<Stack.Screen
+					name={SCREENS.ONLINE_MCQ_EXAM}
+					component={OnlineMcqExam}
+				/>
+					<Stack.Screen
+					name={SCREENS.ATTENDANCE_SCREEN}
+					component={Attendance}
 				/>
 			</Stack.Navigator>
 		</NavigationContainer>

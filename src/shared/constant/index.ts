@@ -19,7 +19,10 @@ export enum SCREENS {
 	FACULTY_PROFILE="FacultyProfile",
 	COURSE="Course",
 	MCQS="Mcqs",
-	STUDENT_FEES="StudentFees"
+	STUDENT_FEES="StudentFees",
+	SELECT_MODULE="SelectModule",
+	MCQ_EXAM="McqExam",
+	ONLINE_MCQ_EXAM="OnlineMcqExam"
 }
 
 export const TAB_BAR_ICON = {
@@ -39,12 +42,12 @@ export const TAB_BAR_ICON = {
 		active: SvgIcons.PROFILE_ACTIVE_ICON,
 		inactive: SvgIcons.PROFILE_DEACTIVE_ICON
 	},
-	Attendance: {
-		active: SvgIcons.ATTENDANCE_ACTIVE_ICON,
-		inactive: SvgIcons.ATTENDANCE_DEACTIVE_ICON
+	COURSE: {
+		active: SvgIcons.COURSE_DEACTIVE_ICON,
+		inactive: SvgIcons.COURSE_DEACTIVE_ICON
 	},
 	FEES:{
-		active: SvgIcons.FEES_ICON,
+		active: SvgIcons.FEES_ACTIVE_ICON,
 		inactive: SvgIcons.FEES_ICON
 	},
 	MCQ:{
@@ -55,6 +58,6 @@ export const TAB_BAR_ICON = {
 
 export enum EVENT_TYPE {
 	LECTURE = "lecture",
-	ONLINE_EXAM="online_exam",
-	OFFLINE_EXAM="OFFLINE EXAM",
+	ONLINE_EXAM="online_exa",
+	OFFLINE_EXAM="online_exam",
 }

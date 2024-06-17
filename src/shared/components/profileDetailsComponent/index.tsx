@@ -16,6 +16,9 @@ interface ProfileDetailsComponentProps {
 	isTitle?: boolean;
 	isExtraDetails?: boolean;
 	isDescription?: boolean;
+	key5?:string,
+	value5?:string,
+	additionalKey?:boolean
 }
 
 const ProfileDetailsComponent: React.FC<ProfileDetailsComponentProps> = ({
@@ -30,7 +33,10 @@ const ProfileDetailsComponent: React.FC<ProfileDetailsComponentProps> = ({
 	value4,
 	isTitle,
 	isExtraDetails,
-	isDescription
+	isDescription,
+	key5,
+	value5,
+	additionalKey
 }) => {
 	return (
 		<View style={styles.conatiner}>
@@ -48,12 +54,17 @@ const ProfileDetailsComponent: React.FC<ProfileDetailsComponentProps> = ({
 				<Text style={styles.nameTxt}>{key3}</Text>
 				<Text style={styles.valueTxt}>{value3}</Text>
 			</View>
+			
 			{isExtraDetails && (
 				<View style={styles.detailsContainer}>
 					<Text style={styles.nameTxt}>{key4}</Text>
 					<Text style={styles.valueTxt}>{value4}</Text>
 				</View>
 			)}
+		{additionalKey&&	<View style={styles.detailsContainer}>
+				<Text style={styles.nameTxt}>{key5}</Text>
+				<Text style={styles.valueTxt}>{value5}</Text>
+			</View>}
 		</View>
 	);
 };

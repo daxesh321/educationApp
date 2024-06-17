@@ -11,7 +11,7 @@ interface CustomCheckBoxProps {
 
 const CustomCheckBox: React.FC<CustomCheckBoxProps>=({onPress, isChecked })=>{
     return (
-        <TouchableOpacity onPress={onPress} style={styles.checkboxContainer}>
+        <TouchableOpacity onPress={onPress}>
           <View style={[styles.checkbox, isChecked && styles.checked]}>
             {isChecked && <SvgIcons.CHECK_BOX_ICON height={normalize(10)} width={normalize(13)} />}
           </View>

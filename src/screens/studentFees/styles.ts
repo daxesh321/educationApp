@@ -18,7 +18,8 @@ interface Styles {
 	payNowDisableBtn: ViewStyle;
 	payNowTxt: TextStyle;
 	listSepretor:ViewStyle;
-	feesContainer:ViewStyle
+	feesContainer:ViewStyle;
+	rightIcon:ViewStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -35,12 +36,14 @@ const styles = StyleSheet.create<Styles>({
 	renderContainer: {
 		padding: normalize(10),
 		marginTop: normalize(40),
-		backgroundColor: COLORS.WHITE
+		backgroundColor: COLORS.WHITE,
+		borderRadius:normalize(10)
 	},
 	trasectionTxt: {
 		fontSize: normalize(13),
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
-		color: COLORS.GRAY20
+		color: COLORS.GRAY20,
+		margin:normalize(10)
 	},
 	priceTxt: {
 		fontSize: normalize(18),
@@ -51,7 +54,8 @@ const styles = StyleSheet.create<Styles>({
 		width: "100%",
 		justifyContent: "space-between",
 		flexDirection: "row",
-		alignItems: "center"
+		alignItems: "center",
+		marginTop:normalize(10)
 	},
 	instalmentTxt: {
 		fontSize: normalize(20),
@@ -67,13 +71,12 @@ const styles = StyleSheet.create<Styles>({
 	paidContainer: {
 		flexDirection: "row",
 		alignItems: "center",
-		marginTop: normalize(10)
+		marginTop: normalize(5)
 	},
 	paidDetailsTxt: {
 		fontSize: normalize(13),
 		color: COLORS.GRAY20,
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
-		marginLeft: normalize(10)
 	},
 	payNowBtn: {
 		width: "35%",
@@ -94,10 +97,14 @@ const styles = StyleSheet.create<Styles>({
 	},
 	listSepretor: {
 		backgroundColor: COLORS.GRAY_30,
-		height: normalize(2)
+		height: normalize(1),
+		margin:normalize(10)
 	},
 	feesContainer:{
-		padding: normalize(10)
+		padding: normalize(10),
+	},
+	rightIcon:{
+		marginRight:normalize(10)
 	}
 });
 

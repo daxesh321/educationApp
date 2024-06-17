@@ -1,14 +1,15 @@
 import {StyleSheet, ViewStyle} from "react-native";
 
 interface Styles {
-	conatiner: ViewStyle;
+	container: ViewStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
-	conatiner: {
+	container: {
+		flex: 1,
 		justifyContent: "center",
-		alignItems: "center",
-		flex: 1
+		alignItems: "center"
 	}
 });
+
 export default styles;

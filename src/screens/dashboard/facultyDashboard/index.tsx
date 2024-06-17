@@ -6,7 +6,6 @@ import {useDispatch} from "react-redux";
 import {EVENT_TYPE, SCREENS} from "@shared/constant";
 import localStrings from "@shared/localization";
 import {Asset} from "@assets/images";
-import {COLORS} from "@shared/theme/colors";
 import {
 	getCurrentDate,
 	getDateMonthYear,
@@ -15,7 +14,8 @@ import {
 } from "@utils/dateManager";
 import {
 	DATE_FORMAT,
-	DATE_MONTH_YEAR_FORMAT_TYPE
+	DATE_MONTH_YEAR_FORMAT_TYPE,
+	REG_X
 } from "@shared/constant/appConfig";
 import moment from "moment";
 import {SvgIcons} from "@assets/svg/svgIcons";
@@ -34,11 +34,13 @@ const LectureItem = ({item}: any) => {
 					}>{`${item.startTime} - ${item.endTime}`}</Text>
 				{item.type && (
 					<View style={styles.lectureContainer}>
-						<Text style={styles.lectureTxt}>{item.type}</Text>
+						<Text style={styles.lectureTxt}>
+							{item.type.replace(REG_X.REG_X_REMOVE_UNDERSCORE, " ")}
+						</Text>
 					</View>
 				)}
 			</View>
-			<Text style={styles.eventTitle}>{item.courseModule.moduleName}</Text>
+			<Text style={styles.eventTitle}>{item.courseModule?.moduleName}</Text>
 			<View style={styles.eventLocationContainer}>
 				<Image source={Asset.BRANCH_ICON} style={styles.eventIcon} />
 				<Text
@@ -47,7 +49,13 @@ const LectureItem = ({item}: any) => {
 					}>{`${item.branch.area.area_name}, ${item.branch.city.city_name}`}</Text>
 			</View>
 			{item.type && item.type === EVENT_TYPE.LECTURE && (
-				<TouchableOpacity style={styles.attendanceConatiner}>
+				<TouchableOpacity
+					style={styles.attendanceConatiner}
+					onPress={() =>
+						NavigatorService.navigate(SCREENS.ATTENDANCE_SCREEN, {
+							attendanceDetails: item.attendanceDetails
+						})
+					}>
 					<Text style={styles.attendanceTxt}>
 						{localStrings.dashBoard.takeAttendance}
 					</Text>
@@ -104,12 +112,13 @@ const Dashboard = () => {
 					setSelectedItem(item);
 				}}
 				style={styles.monthConatiner}>
-				<Text style={styles.monthNameTxt}>{day}</Text>
+				<Text style={styles.monthDayTxt}>{day}</Text>
+
 				<View
 					style={
 						isSelected
 							? styles.selectedEventContainer
-							: styles.unSelectedContainer
+							: styles.unSelectedEventContainer
 					}>
 					<Text
 						style={
@@ -118,11 +127,9 @@ const Dashboard = () => {
 						{date}
 					</Text>
 				</View>
-				<View
-					style={
-						isSelected ? styles.selectedContainer : styles.unSelectedContainer
-					}
-				/>
+
+				{isSelected && <View style={styles.selectedContainer}></View>}
+				<View />
 			</TouchableOpacity>
 		);
 	};
@@ -136,11 +143,13 @@ const Dashboard = () => {
 	return (
 		<View style={styles.conatiner}>
 			<SafeAreaView style={styles.headerContainer}>
-				<TouchableOpacity
-					style={styles.profileIconContainer}
-					onPress={() => NavigatorService.navigate(SCREENS.STUDENT_PROFILE)}>
-					<Image source={Asset.AVATAR} style={styles.profileIcon} />
-				</TouchableOpacity>
+				<View style={styles.IconConatiner}>
+					<SvgIcons.APP_NEW_LOGO
+						height={normalize(51)}
+						width={normalize(183)}
+					/>
+				</View>
+
 				<View style={styles.monthMainConatiner}>
 					<TouchableOpacity
 						style={styles.currentMonthContainer}
@@ -186,9 +195,11 @@ const Dashboard = () => {
 									height={normalize(113)}
 									width={normalize(342)}
 								/>
-								<Text style={styles.emtyTxt}>{localStrings.dashBoard.noEventsareAvailable}</Text>
+								<Text style={styles.emtyTxt}>
+									{localStrings.dashBoard.noEventsareAvailable}
+								</Text>
 								<Text style={styles.ematyLooKTxt}>
-								{localStrings.dashBoard.noEventsareAvailable}
+									{localStrings.dashBoard.noEventsareAvailable}
 								</Text>
 							</View>
 						);

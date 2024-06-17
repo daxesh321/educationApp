@@ -34,21 +34,23 @@ export interface VerifyOtpState {
  * Represents the state structure for verifying email.
  */
 export interface VerifyEmailState {
-    code: number;
-  message: string;
-  result: {
-    accessToken: string;
-    refreshToken: string;
-    userData: {
-      mobileAccess: boolean;
-      roleName: string;
-      userId: string;
-      userPermission: any[]; // Adjust based on the actual structure of userPermission
-      userRole: string;
-    }
-  };
-  status: boolean;
-}
+	code: number;
+	message: string;
+	result: {
+	  accessToken: string;
+	  refreshToken: string;
+	  permissions:any[]
+	  userData: {
+		mobileAccess: boolean;
+		roleName: string;
+		userId: string;
+		userRole: string;
+		userEmail:string
+	  }
+	};
+	status: boolean;
+	};
+
 
 /**
  * Represents the state structure for handling forgot password functionality.

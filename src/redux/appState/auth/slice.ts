@@ -25,7 +25,7 @@ export interface AuthInitialState {
 	forgotPasswordLoading: boolean;
 	forgotPasswordErrors: ErrorsState;
 
-	roleName:string
+	roleName: string;
 }
 
 const authInitialState: AuthInitialState = {
@@ -48,15 +48,15 @@ const authInitialState: AuthInitialState = {
 		code: 0,
 		message: "",
 		result: {
-		  accessToken: "",
-		  refreshToken: "",
-		  userData: {
-			mobileAccess: false,
-			roleName:"",
-			userId: "",
-			userPermission: [], // Adjust based on the actual structure of userPermission
-			userRole:"",
-		  }
+			accessToken: "",
+			refreshToken: "",
+			userData: {
+				mobileAccess: false,
+				roleName: "",
+				userId: "",
+				userPermission: [],
+				userRole: ""
+			}
 		},
 		status: false
 	},
@@ -71,15 +71,16 @@ const authInitialState: AuthInitialState = {
 		code: 0,
 		message: "",
 		result: {
-		  accessToken: "",
-		  refreshToken: "",
-		  userData: {
-			mobileAccess: false,
-			roleName:"",
-			userId: "",
-			userPermission: [],
-			userRole:"",
-		  }
+			permissions: [],
+			accessToken: "",
+			refreshToken: "",
+			userData: {
+				mobileAccess: false,
+				roleName: "",
+				userId: "",
+				userRole: "",
+				userEmail: ""
+			}
 		},
 		status: false
 	},
@@ -102,7 +103,7 @@ const authInitialState: AuthInitialState = {
 		code: 0,
 		errorData: {}
 	},
-	roleName:''
+	roleName: ""
 };
 
 export const authSlice = createSlice({
@@ -151,17 +152,17 @@ export const authSlice = createSlice({
 		},
 
 		forgotPasswordRequest: (state, action) => {
-			state.verifyEmailLoading = true;
-			state.verifyEmailErrors = authInitialState.forgotPasswordErrors;
+			state.forgotPasswordLoading = true;
+			state.forgotPasswordErrors = authInitialState.forgotPasswordErrors;
 		},
 		setForgotPasswordResponse: (state, action) => {
-			state.verifyEmailLoading = false;
-			state.verifyEmailData = action.payload;
-			state.verifyEmailErrors = authInitialState.forgotPasswordErrors;
+			state.forgotPasswordLoading = false;
+			state.forgotPasswordData = action.payload;
+			state.forgotPasswordErrors = authInitialState.forgotPasswordErrors;
 		},
 		setForgotPasswordError: (state, action) => {
-			state.verifyEmailLoading = false;
-			state.verifyEmailErrors = action.payload;
+			state.forgotPasswordLoading = false;
+			state.forgotPasswordErrors = action.payload;
 		},
 		setRoleName: (state, action) => {
 			state.roleName = action.payload;

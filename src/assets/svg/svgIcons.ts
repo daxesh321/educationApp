@@ -14,19 +14,23 @@ import ProfileActiveIcon from "@assets/svg/profileActiveIcon.svg";
 import ReportIcon from "@assets/svg/reportIcon.svg";
 import ReportRedIcon from "@assets/svg/reportRedIcon.svg";
 import CalenderIcon from "@assets/svg/calenderIcon.svg";
-import AttendanceActiveIcon from "@assets/svg/attendanceActiveIcon.svg"
-import AttendanceDeactiveIcon from "@assets/svg/attendanceDeactiveIcon.svg"
-import EmptyEvent from "@assets/svg/ematyEvent.svg"
-import DropDownIcon from "@assets/svg/dropDownIcon.svg"
-import RightIcon from "@assets/svg/rightIcon.svg"
-import WrongIcon from "@assets/svg/wrongIcon.svg"
-import CheckBoxIcon from "@assets/svg/checkboxIcon.svg"
-import CourseListIcon from "@assets/svg/courseListIcon.svg"
-import BackIcon from "@assets/svg/backIcon.svg"
-import FeesIcon from "@assets/svg/feesIcon.svg"
-import McqIcon  from "@assets/svg/mcqIcon.svg"
-import EditIcon  from "@assets/svg/editIcon.svg"
-import AppNewLogo from "@assets/svg/appNewLogo.svg"
+import AttendanceActiveIcon from "@assets/svg/attendanceActiveIcon.svg";
+import AttendanceDeactiveIcon from "@assets/svg/attendanceDeactiveIcon.svg";
+import EmptyEvent from "@assets/svg/ematyEvent.svg";
+import DropDownIcon from "@assets/svg/dropDownIcon.svg";
+import RightIcon from "@assets/svg/rightIcon.svg";
+import WrongIcon from "@assets/svg/wrongIcon.svg";
+import CheckBoxIcon from "@assets/svg/checkboxIcon.svg";
+import CourseListIcon from "@assets/svg/courseListIcon.svg";
+import BackIcon from "@assets/svg/backIcon.svg";
+import FeesIcon from "@assets/svg/feesIcon.svg";
+import FeedActiveIcon from "@assets/svg/feesActiveIcon.svg"
+import McqIcon from "@assets/svg/mcqIcon.svg";
+import EditIcon from "@assets/svg/editIcon.svg";
+import AppNewLogo from "@assets/svg/appNewLogo.svg";
+import ClassRoom from "@assets/svg/classroom.svg"
+import DownIcon from "@assets/svg/downArrow.svg";
+import CourseDeActiveIcon from "@assets/svg/CourseDeactiveIcon.svg"
 
 export const SvgIcons = {
 	EMAIL: Email,
@@ -36,26 +40,31 @@ export const SvgIcons = {
 	MOBILE: Mobile,
 	EYE_OPEN: EyeOpen,
 	EYE_CLOSE: EyeClose,
-	DASHBOARD_ACTIVE_ICON:DashboardIcon,
-	DASHBOARD_DEACTIVE_ICON:DashboardDeactiveIcon,
-	PAYMENT_ACTIVE_ICON:PaymentActiveIcon,
-	PAYMENT_DEACTIVE_ICON:PaymentIcon,
-	PROFILE_ACTIVE_ICON:ProfileActiveIcon,
-	PROFILE_DEACTIVE_ICON:ProfileIcon,
-	REPORT_ACTIVE_ICON:ReportRedIcon,
-	REPORT_DEACTIVE_ICON:ReportIcon,
-	CalenderIcon:CalenderIcon,
-	ATTENDANCE_ACTIVE_ICON:AttendanceActiveIcon,
-	ATTENDANCE_DEACTIVE_ICON:AttendanceDeactiveIcon,
-	EMPTY_EVENT:EmptyEvent,
-	DROP_DOWN_ICOM:DropDownIcon,
-	RIGHT_ICON:RightIcon,
-	WRONG_ICON:WrongIcon,
-	CHECK_BOX_ICON:CheckBoxIcon,
-	COURSE_LIST_ICON:CourseListIcon,
-	BACK_ICON:BackIcon,
-	FEES_ICON	:FeesIcon,
-	MCQ_ICON:McqIcon,
-	EDIT_ICON:EditIcon,
-	APP_NEW_LOGO:AppNewLogo
+	DASHBOARD_ACTIVE_ICON: DashboardIcon,
+	DASHBOARD_DEACTIVE_ICON: DashboardDeactiveIcon,
+	PAYMENT_ACTIVE_ICON: PaymentActiveIcon,
+	PAYMENT_DEACTIVE_ICON: PaymentIcon,
+	PROFILE_ACTIVE_ICON: ProfileActiveIcon,
+	PROFILE_DEACTIVE_ICON: ProfileIcon,
+	REPORT_ACTIVE_ICON: ReportRedIcon,
+	REPORT_DEACTIVE_ICON: ReportIcon,
+	CalenderIcon: CalenderIcon,
+	ATTENDANCE_ACTIVE_ICON: AttendanceActiveIcon,
+	ATTENDANCE_DEACTIVE_ICON: AttendanceDeactiveIcon,
+	EMPTY_EVENT: EmptyEvent,
+	DROP_DOWN_ICOM: DropDownIcon,
+	RIGHT_ICON: RightIcon,
+	WRONG_ICON: WrongIcon,
+	CHECK_BOX_ICON: CheckBoxIcon,
+	COURSE_LIST_ICON: CourseListIcon,
+	BACK_ICON: BackIcon,
+	FEES_ICON: FeesIcon,
+	MCQ_ICON: McqIcon,
+
+	EDIT_ICON: EditIcon,
+	APP_NEW_LOGO: AppNewLogo,
+	CLASSROOM:ClassRoom,
+	DOWN_ARROW:DownIcon,
+	COURSE_DEACTIVE_ICON:CourseDeActiveIcon,
+	FEES_ACTIVE_ICON:FeedActiveIcon
 };

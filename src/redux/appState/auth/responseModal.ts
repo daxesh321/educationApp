@@ -39,12 +39,13 @@ export interface RequestEmailPasswordResponse {
 	result: {
 	  accessToken: string;
 	  refreshToken: string;
+	  permissions:any[]
 	  userData: {
 		mobileAccess: boolean;
 		roleName: string;
 		userId: string;
-		userPermission: any[];
 		userRole: string;
+		userEmail:string
 	  }
 	};
 	status: boolean;

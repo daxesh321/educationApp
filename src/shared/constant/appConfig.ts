@@ -7,9 +7,11 @@ export const REG_X = {
 	EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,
 	PASSWORD:
 		/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/,
-	ACCEPT_TEN_DIGIT_NUMBER: /^\d{10}$/
-};
+	ACCEPT_TEN_DIGIT_NUMBER: /^\d{10}$/,
+	REG_X_REMOVE_UNDERSCORE:/_/g
 
+};
+export const  INITIAL_TIME = 15 * 60; 
 export const OTP_CELL_COUNT = 4;
 
 export const NOTIFICATION_TYPE = {
@@ -27,6 +29,10 @@ export const enum DATE_FORMAT {
 	DDMMM = "DD MMM",
 	DDDD_DD_MMM_YYYY = "dddd, DD MMM YYYY",
 	MMM_YYYY = "MMM YYYY"
+}
+
+export const enum FEES_INSTAMENT_TYPE{
+	FIRST_INSTALMENT="1st Instalment"
 }
 
 export const enum DATE_MONTH_YEAR_FORMAT_TYPE {

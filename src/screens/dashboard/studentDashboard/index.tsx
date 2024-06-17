@@ -14,7 +14,8 @@ import {
 } from "@utils/dateManager";
 import {
 	DATE_FORMAT,
-	DATE_MONTH_YEAR_FORMAT_TYPE
+	DATE_MONTH_YEAR_FORMAT_TYPE,
+	REG_X
 } from "@shared/constant/appConfig";
 import moment from "moment";
 import {SvgIcons} from "@assets/svg/svgIcons";
@@ -33,7 +34,7 @@ const LectureItem = ({item}: any) => {
 					}>{`${item.startTime} - ${item.endTime}`}</Text>
 				{item.type && (
 					<View style={styles.lectureContainer}>
-						<Text style={styles.lectureTxt}>{item.type}</Text>
+					<Text style={styles.lectureTxt}>{item.type.replace(REG_X.REG_X_REMOVE_UNDERSCORE, ' ')}</Text>
 					</View>
 				)}
 			</View>
@@ -47,8 +48,15 @@ const LectureItem = ({item}: any) => {
 						styles.eventAreaTxt
 					}>{`${item.branch.area.area_name}, ${item.branch.city.city_name}`}</Text>
 			</View>
+			<View style={styles.eventLocationContainer}>
+				<SvgIcons.CLASSROOM height={normalize(14)} width={normalize(14)} />
+				<Text style={styles.classroomTxt}>Class Room</Text>
+			</View>
+
 			{item.type && item.type !== EVENT_TYPE.LECTURE && (
-				<TouchableOpacity style={styles.attendanceConatiner}>
+				<TouchableOpacity
+					style={styles.attendanceConatiner}
+					onPress={() => NavigatorService.navigate(SCREENS.ONLINE_MCQ_EXAM)}>
 					<Text style={styles.attendanceTxt}>
 						{localStrings.dashBoard.startExam}
 					</Text>
@@ -113,17 +121,15 @@ const Dashboard = () => {
 							? styles.selectedEventContainer
 							: styles.unSelectedEventContainer
 					}>
-					
 					<Text
 						style={
 							isSelected ? styles.seletdMonthDateTxt : styles.monthDateTxt
 						}>
 						{date}
 					</Text>
-					
 				</View>
-			
-			{isSelected&&	<View style={styles.selectedContainer}></View>}
+
+				{isSelected && <View style={styles.selectedContainer} />}
 				<View />
 			</TouchableOpacity>
 		);
@@ -138,11 +144,17 @@ const Dashboard = () => {
 	return (
 		<View style={styles.conatiner}>
 			<SafeAreaView style={styles.headerContainer}>
-				<TouchableOpacity
-					style={styles.profileIconContainer}
-					onPress={() => NavigatorService.navigate(SCREENS.STUDENT_PROFILE)}>
-					<Image source={Asset.AVATAR} style={styles.profileIcon} />
-				</TouchableOpacity>
+				<View style={styles.iconContainer}>
+					<SvgIcons.APP_NEW_LOGO
+						height={normalize(51)}
+						width={normalize(183)}
+					/>
+					<TouchableOpacity
+						style={styles.profileIconContainer}
+						onPress={() => NavigatorService.navigate(SCREENS.STUDENT_PROFILE)}>
+						<Image source={Asset.AVATAR} style={styles.profileIcon} />
+					</TouchableOpacity>
+				</View>
 				<View style={styles.monthMainConatiner}>
 					<TouchableOpacity
 						style={styles.currentMonthContainer}

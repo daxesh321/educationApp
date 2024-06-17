@@ -7,6 +7,7 @@ import {SvgIcons} from "@assets/svg/svgIcons";
 import {payFeesData} from "@utils/mockdata";
 import CustomButton from "@shared/components/customButton";
 import localStrings from "@shared/localization";
+import {FEES_INSTAMENT_TYPE} from "@shared/constant/appConfig";
 
 const StudentFees = () => {
 	const renderItem = ({item}: any) => {
@@ -16,7 +17,7 @@ const StudentFees = () => {
 				<Text style={styles.priceTxt}>{item.feesAmount}</Text>
 				<View style={styles.instalmentContainer}>
 					<Text style={styles.instalmentTxt}>{item.InstalmentId}</Text>
-					{item.InstalmentId === "1st Instalment" ? (
+					{item.InstalmentId === FEES_INSTAMENT_TYPE.FIRST_INSTALMENT ? (
 						<Text style={styles.receiptTxt}>Download Receipt</Text>
 					) : (
 						<CustomButton
@@ -28,7 +29,13 @@ const StudentFees = () => {
 					)}
 				</View>
 				<View style={styles.paidContainer}>
-					<SvgIcons.RIGHT_ICON height={normalize(18)} width={normalize(18)} />
+					{item.InstalmentId === FEES_INSTAMENT_TYPE.FIRST_INSTALMENT && (
+						<SvgIcons.RIGHT_ICON
+							height={normalize(18)}
+							width={normalize(18)}
+							style={styles.rightIcon}
+						/>
+					)}
 					<Text style={styles.paidDetailsTxt}>{item.paidDetails}</Text>
 				</View>
 			</View>

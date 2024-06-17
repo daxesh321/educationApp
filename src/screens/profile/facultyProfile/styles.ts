@@ -21,6 +21,8 @@ interface Styles {
 	aboutMeTxt: TextStyle;
 	scrollContainer: ViewStyle;
 	editIconContainer: ViewStyle;
+	headerContainer: ViewStyle;
+	backIconContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -30,6 +32,12 @@ const styles = StyleSheet.create<Styles>({
 	},
 	subContainer: {
 		paddingHorizontal: normalize(10)
+	},
+	headerContainer: {
+		flexDirection: "row",
+		width: "65%",
+		justifyContent: "space-between",
+		alignItems: "center"
 	},
 	scrollContainer: {
 		paddingBottom: normalize(80),
@@ -105,6 +113,9 @@ const styles = StyleSheet.create<Styles>({
 		position: "absolute",
 		right: normalize(10),
 		bottom: normalize(60)
+	},
+	backIconContainer: {
+		padding:normalize(10)
 	}
 });
 export default styles;

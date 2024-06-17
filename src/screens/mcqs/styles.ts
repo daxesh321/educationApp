@@ -15,13 +15,16 @@ interface Styles {
 	subTopicList: ViewStyle;
 	subTopicContainer: ViewStyle;
 	subTopicText: TextStyle;
-	backIcon:ImageStyle
+	backIcon:ImageStyle;
+	listIcon:ImageStyle;
+	selectedIcon:ImageStyle;
+	startBtn:ViewStyle;
+	startTxt:TextStyle
 }
 const styles = StyleSheet.create<Styles>({
 	conatiner: {
 		flex: 1,
 		backgroundColor: COLORS.WHITE20,
-		paddingHorizontal: normalize(20)
 	},
 	headerText: {
 		fontSize: normalize(34),
@@ -44,7 +47,6 @@ const styles = StyleSheet.create<Styles>({
 		flexDirection: "row",
 		justifyContent: "space-between",
 		alignItems: "center",
-		width: "90%",
 	},
 	topicContainer: {
 		flexDirection: "row",
@@ -67,7 +69,7 @@ const styles = StyleSheet.create<Styles>({
 		justifyContent: "space-between",
 		marginBottom: normalize(5),
 		marginLeft: normalize(20),
-		width:'85%'
+		width:'93%',
 	},
 	subTopicText: {
 		fontSize: normalize(16),
@@ -81,7 +83,25 @@ const styles = StyleSheet.create<Styles>({
 		paddingHorizontal: normalize(15)
 	},
 	backIcon:{
-		padding:normalize(10)
-	}
+		padding:normalize(10),
+		marginLeft:normalize(10)
+	},
+	listIcon: {
+		transform: [{ rotate: "0deg" }],
+	  },
+	  selectedIcon: {
+		transform: [{ rotate: "180deg" }],
+	  },
+	  startBtn:{
+		width: "100%",
+		backgroundColor: COLORS.PRIMARY_COLOR,
+		borderRadius: 5,
+		marginTop: normalize(20)
+	  },
+	  startTxt:{
+		fontSize: normalize(16),
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		color: COLORS.WHITE
+	  }
 });
 export default styles;

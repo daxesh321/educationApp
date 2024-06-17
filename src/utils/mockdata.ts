@@ -47,7 +47,13 @@ export const FacultyeventMothData = [
 		batch: {
 			batchId: "77136d75-3465-4ba3-91ad-4862e0b0dac5",
 			batchNo: "2"
-		}
+		},
+		attendanceDetails: [
+			{id: "1", name: "Charlie Dokidis"},
+			{id: "2", name: "John Doe"},
+			{id: "3", name: "Jane Smith"},
+			{id: "4", name: "Alex Johnson"}
+		]
 	},
 	{
 		lectureTimeTableId: "560d9d6c-4fcf-4a9c-9746-62118649e813",
@@ -95,7 +101,13 @@ export const FacultyeventMothData = [
 		batch: {
 			batchId: "fe713ec5-b0cb-4bf1-bd08-ef5a9e8d6887",
 			batchNo: "1"
-		}
+		},
+		attendanceDetails: [
+			{id: "1", name: "Drashti Gajjar"},
+			{id: "2", name: "John Doe"},
+			{id: "3", name: "Jane Smith"},
+			{id: "4", name: "Alex Johnson"}
+		]
 	},
 	{
 		lectureTimeTableId: "89aa5850-5152-4d7b-9c83-3838ee301b51",
@@ -143,7 +155,13 @@ export const FacultyeventMothData = [
 		batch: {
 			batchId: "fe713ec5-b0cb-4bf1-bd08-ef5a9e8d6887",
 			batchNo: "1"
-		}
+		},
+		attendanceDetails: [
+			{id: "1", name: "Daxesh Panchal"},
+			{id: "2", name: "John Doe"},
+			{id: "3", name: "Jane Smith"},
+			{id: "4", name: "Alex Johnson"}
+		]
 	},
 	{
 		lectureTimeTableId: "b9b60b77-ae32-470d-b890-ee84903304e9",
@@ -191,7 +209,13 @@ export const FacultyeventMothData = [
 		batch: {
 			batchId: "77136d75-3465-4ba3-91ad-4862e0b0dac5",
 			batchNo: "2"
-		}
+		},
+		attendanceDetails: [
+			{id: "1", name: "Alex Johnson"},
+			{id: "2", name: "John Doe"},
+			{id: "3", name: "Jane Smith"},
+			{id: "4", name: "Charlie Dokidis"}
+		]
 	},
 	{
 		lectureTimeTableId: "ce7f0de7-69d9-44cc-9cba-a67522e099e5",
@@ -239,7 +263,13 @@ export const FacultyeventMothData = [
 		batch: {
 			batchId: "77136d75-3465-4ba3-91ad-4862e0b0dac5",
 			batchNo: "2"
-		}
+		},
+		attendanceDetails: [
+			{id: "1", name: "Jane Smith"},
+			{id: "2", name: "Charlie Dokidis"},
+			{id: "3", name: "Alex Johnson"},
+			{id: "4", name: "John Doe"}
+		]
 	}
 ];
 
@@ -248,8 +278,8 @@ export const StudentTimeTableData = [
 		lectureTimeTableId: "7025fb4f-a6cd-4c6b-9890-710506b10999",
 		type: "lecture",
 		facultyId: "6fd3adc9-3529-41b4-ac0c-b691cadc436e",
-		startTime: "09:00",
-		endTime: "10:00",
+		startTime: "09:00 AM",
+		endTime: "10:00 AM",
 		date: "2024-05-23T00:00:00.000Z",
 		branch: {
 			branchId: "0d9d8ab2-7343-4c72-814b-367d64a57860",
@@ -292,6 +322,12 @@ export const StudentTimeTableData = [
 			batchId: "9deb201c-22c0-41b0-ba08-f304381852b0",
 			batchNo: "3"
 		},
+		attendanceData: [
+			{id: "1", name: "Charlie Dokidis"},
+			{id: "2", name: "John Doe"},
+			{id: "3", name: "Jane Smith"},
+			{id: "4", name: "Alex Johnson"}
+		],
 		courseModulesCount: 0,
 		courseModuleTopicsCount: 0,
 		documentUrlsCount: 0,
@@ -301,8 +337,8 @@ export const StudentTimeTableData = [
 		lectureTimeTableId: "a11dc601-f9b2-4741-b7a6-4d516ee5a5d8",
 		type: "online_exam",
 		facultyId: "6fd3adc9-3529-41b4-ac0c-b691cadc436e",
-		startTime: "09:00",
-		endTime: "10:00",
+		startTime: "09:00 AM",
+		endTime: "10:00 AM",
 		date: "2024-05-18T00:00:00.000Z",
 		branch: {
 			branchId: "0d9d8ab2-7343-4c72-814b-367d64a57860",
@@ -345,6 +381,12 @@ export const StudentTimeTableData = [
 			batchId: "9deb201c-22c0-41b0-ba08-f304381852b0",
 			batchNo: "3"
 		},
+		attendanceData: [
+			{id: "1", name: "Charlie Dokidis"},
+			{id: "2", name: "John Doe"},
+			{id: "3", name: "Jane Smith"},
+			{id: "4", name: "Alex Johnson"}
+		],
 		courseModulesCount: 0,
 		courseModuleTopicsCount: 0,
 		documentUrlsCount: 0,
@@ -354,8 +396,8 @@ export const StudentTimeTableData = [
 		lectureTimeTableId: "bf64f986-0f98-457e-8d46-d6d7b2aa42df",
 		type: "online_exam",
 		facultyId: "6fd3adc9-3529-41b4-ac0c-b691cadc436e",
-		startTime: "09:00",
-		endTime: "10:00",
+		startTime: "09:00 AM",
+		endTime: "10:00 AM",
 		date: "2024-05-19T00:00:00.000Z",
 		branch: {
 			branchId: "0d9d8ab2-7343-4c72-814b-367d64a57860",
@@ -398,6 +440,13 @@ export const StudentTimeTableData = [
 			batchId: "9deb201c-22c0-41b0-ba08-f304381852b0",
 			batchNo: "3"
 		},
+		attendanceData: [
+			{id: "1", name: "Charlie Dokidis"},
+			{id: "2", name: "John Doe"},
+			{id: "3", name: "Jane Smith"},
+			{id: "4", name: "Alex Johnson"}
+		],
+
 		courseModulesCount: 1,
 		courseModuleTopicsCount: 1,
 		documentUrlsCount: 0,
@@ -407,8 +456,8 @@ export const StudentTimeTableData = [
 		lectureTimeTableId: "d6a3cd6f-c93d-4ca2-a3a6-a3a51e45b941",
 		type: "lecture",
 		facultyId: "6fd3adc9-3529-41b4-ac0c-b691cadc436e",
-		startTime: "09:00",
-		endTime: "10:00",
+		startTime: "09:00 AM",
+		endTime: "10:00 AM",
 		date: "2024-06-26T00:00:00.000Z",
 		branch: {
 			branchId: "0d9d8ab2-7343-4c72-814b-367d64a57860",
@@ -451,6 +500,12 @@ export const StudentTimeTableData = [
 			batchId: "9deb201c-22c0-41b0-ba08-f304381852b0",
 			batchNo: "3"
 		},
+		attendanceData: [
+			{id: "1", name: "Charlie Dokidis"},
+			{id: "2", name: "John Doe"},
+			{id: "3", name: "Jane Smith"},
+			{id: "4", name: "Alex Johnson"}
+		],
 		courseModulesCount: 0,
 		courseModuleTopicsCount: 0,
 		documentUrlsCount: 0,
@@ -460,8 +515,8 @@ export const StudentTimeTableData = [
 		lectureTimeTableId: "d6a3cd6f-c93d-4ca2-a3a6-a3a51e45b941",
 		type: "offline_exam",
 		facultyId: "6fd3adc9-3529-41b4-ac0c-b691cadc436e",
-		startTime: "09:00",
-		endTime: "10:00",
+		startTime: "09:00 AM",
+		endTime: "10:00 AM",
 		date: "2024-06-26T00:00:00.000Z",
 		branch: {
 			branchId: "0d9d8ab2-7343-4c72-814b-367d64a57860",
@@ -504,6 +559,12 @@ export const StudentTimeTableData = [
 			batchId: "9deb201c-22c0-41b0-ba08-f304381852b0",
 			batchNo: "3"
 		},
+		attendanceData: [
+			{id: "1", name: "Charlie Dokidis"},
+			{id: "2", name: "John Doe"},
+			{id: "3", name: "Jane Smith"},
+			{id: "4", name: "Alex Johnson"}
+		],
 		courseModulesCount: 0,
 		courseModuleTopicsCount: 0,
 		documentUrlsCount: 0,
@@ -621,24 +682,199 @@ export const topics = {
 		"Employment Law"
 	]
 };
+export const caQuestions = [
+	{
+		question:
+			"Which of the following financial statements reports a company’s financial position at a specific point in time?",
+		options: [
+			{option: "Income Statement", correct: false},
+			{option: "Statement of Cash Flows", correct: false},
+			{option: "Balance Sheet", correct: true},
+			{option: "Statement of Retained Earnings", correct: false}
+		]
+	},
+	{
+		question: "What is the primary purpose of an income statement?",
+		options: [
+			{
+				option:
+					"To show the financial position of a company at a specific point in time",
+				correct: false
+			},
+			{
+				option:
+					"To provide a summary of a company’s revenues and expenses over a period of time",
+				correct: true
+			},
+			{
+				option: "To list a company’s assets, liabilities, and equity",
+				correct: false
+			},
+			{
+				option: "To calculate the return on investment for shareholders",
+				correct: false
+			}
+		]
+	},
+	{
+		question: "What does ROI stand for?",
+		options: [
+			{option: "Return on Interest", correct: false},
+			{option: "Rate of Interest", correct: false},
+			{option: "Return on Investment", correct: true},
+			{option: "Rate of Investment", correct: false}
+		]
+	},
+	{
+		question:
+			"Which accounting principle states that revenue should be recognized when it is earned, regardless of when payment is received?",
+		options: [
+			{option: "Matching Principle", correct: false},
+			{option: "Conservatism Principle", correct: false},
+			{option: "Revenue Recognition Principle", correct: true},
+			{option: "Materiality Principle", correct: false}
+		]
+	},
+	{
+		question: "What is the formula for calculating Return on Assets (ROA)?",
+		options: [
+			{option: "Net Income / Total Equity", correct: false},
+			{option: "Net Income / Total Liabilities", correct: false},
+			{option: "Net Income / Total Assets", correct: true},
+			{option: "Total Equity / Total Assets", correct: false}
+		]
+	},
+	{
+		question: "Which of the following is a current asset?",
+		options: [
+			{option: "Land", correct: false},
+			{option: "Equipment", correct: false},
+			{option: "Accounts Receivable", correct: true},
+			{option: "Buildings", correct: false}
+		]
+	},
+	{
+		question: "What does GAAP stand for?",
+		options: [
+			{option: "Generally Accepted Accounting Principles", correct: true},
+			{option: "Generally Acknowledged Accounting Procedures", correct: false},
+			{option: "General Accounting Assessment Principles", correct: false},
+			{option: "General Accounting and Auditing Practices", correct: false}
+		]
+	},
+	{
+		question:
+			"Which financial statement shows the changes in a company’s cash and cash equivalents over a period of time?",
+		options: [
+			{option: "Income Statement", correct: false},
+			{option: "Balance Sheet", correct: false},
+			{option: "Statement of Cash Flows", correct: true},
+			{option: "Statement of Retained Earnings", correct: false}
+		]
+	},
+	{
+		question: "What is the purpose of the Sarbanes-Oxley Act?",
+		options: [
+			{option: "To regulate taxation laws", correct: false},
+			{option: "To regulate financial institutions", correct: false},
+			{
+				option: "To prevent accounting fraud and improve corporate governance",
+				correct: true
+			},
+			{option: "To regulate international trade agreements", correct: false}
+		]
+	},
+	{
+		question:
+			"Which financial statement summarizes a company’s revenues and expenses over a period of time?",
+		options: [
+			{option: "Balance Sheet", correct: false},
+			{option: "Income Statement", correct: true},
+			{option: "Statement of Cash Flows", correct: false},
+			{option: "Statement of Retained Earnings", correct: false}
+		]
+	},
+	{
+		question: "What is depreciation?",
+		options: [
+			{option: "An increase in the value of an asset", correct: false},
+			{option: "A decrease in the value of an asset", correct: true},
+			{option: "A method of calculating profit", correct: false},
+			{option: "A method of calculating revenue", correct: false}
+		]
+	},
+	{
+		question: "Which of the following is a long-term liability?",
+		options: [
+			{option: "Accounts Payable", correct: false},
+			{option: "Short-term Loan", correct: false},
+			{option: "Bonds Payable", correct: true},
+			{option: "Accrued Expenses", correct: false}
+		]
+	},
+	{
+		question: "What is the purpose of an audit?",
+		options: [
+			{option: "To prepare financial statements", correct: false},
+			{option: "To verify the accuracy of financial statements", correct: true},
+			{option: "To calculate taxes owed", correct: false},
+			{option: "To calculate return on investment", correct: false}
+		]
+	},
+	{
+		question:
+			"Which accounting principle states that expenses should be recorded in the same period as the revenues they generate?",
+		options: [
+			{option: "Revenue Recognition Principle", correct: false},
+			{option: "Matching Principle", correct: true},
+			{option: "Conservatism Principle", correct: false},
+			{option: "Materiality Principle", correct: false}
+		]
+	},
+	{
+		question: "What is the purpose of the Statement of Cash Flows?",
+		options: [
+			{
+				option:
+					"To report a company’s financial position at a specific point in time",
+				correct: false
+			},
+			{
+				option:
+					"To summarize a company’s revenues and expenses over a period of time",
+				correct: false
+			},
+			{
+				option:
+					"To show the changes in a company’s cash and cash equivalents over a period of time",
+				correct: true
+			},
+			{
+				option:
+					"To provide a summary of a company’s shareholders’ equity over a period of time",
+				correct: false
+			}
+		]
+	}
+];
 
 export const payFeesData = [
 	{
 		feesAmount: "₹ 1000.00",
 		InstalmentId: "1st Instalment",
 		paidDetails: "Paid on 20 Jan 2024",
-		receipt:true,
+		receipt: true
 	},
 	{
 		feesAmount: "₹ 1000.00",
 		InstalmentId: "2nd Instalment",
 		paidDetails: "Today, 20 Feb 2024",
-		receipt:false,
+		receipt: false
 	},
 	{
 		feesAmount: "₹ 1000.00",
 		InstalmentId: "3rd Instalment",
-		paidDetails: "Due at 20 MAr 2024",
-		receipt:false,
+		paidDetails: "Due at 20 Mar 2024",
+		receipt: false
 	}
 ];

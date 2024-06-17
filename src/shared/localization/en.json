@@ -19,7 +19,7 @@
 		"otpMessage": "A 4 digit OTP has been sent to the below number",
 		"change": "Change",
 		"verifyOtp": "Verify OTP",
-		"newOtpSent":"New OTP is sent"
+		"newOtpSent": "New OTP is sent"
 	},
 	"forgotPassword": {
 		"forgotPassword": "Forgot Password",
@@ -62,49 +62,68 @@
 		"report": "Report",
 		"paymnet": "Payment",
 		"profile": "Profile",
-		"attendance":"Attendance",
-		"myCourse":"My Course",
-		"fees":"Fees",
-		"mcq":"MCQ"
+		"attendance": "Attendance",
+		"myCourse": "My Course",
+		"fees": "Fees",
+		"mcq": "MCQ"
 	},
 	"dashBoard": {
 		"dashboard": "Dashboard",
-		"takeAttendance":"Take Attendance",
-		"todaySchedule":"Today’s Schedule",
-		"startExam":"Start Exam",
-		"noEventsareAvailable":"No Events are Available",
-		"looksLikeYouDon'tHaveAnyEvents":"Looks like you don't have any events"
+		"takeAttendance": "Take Attendance",
+		"todaySchedule": "Today’s Schedule",
+		"startExam": "Start Exam",
+		"noEventsareAvailable": "No Events are Available",
+		"looksLikeYouDon'tHaveAnyEvents": "Looks like you don't have any events"
 	},
-	"errorModel":{
-		"somethingWentWrong":"Something Went Wrong"
+	"errorModel": {
+		"somethingWentWrong": "Something Went Wrong"
 	},
-	"dropDownComponet":{
-		"serch":"Search...",
-		"batch":"Batch",
-		"date":"Date"
+	"dropDownComponet": {
+		"serch": "Search...",
+		"batch": "Batch",
+		"date": "Date"
 	},
-	"course":{
-		"course":"Course"
+	"course": {
+		"course": "Course"
 	},
-	"attendance":{
-		"attendance":"Attendance"
+	"attendance": {
+		"attendance": "Attendance"
 	},
-	"profile":{
-		"profile":"Profile"
-		
+	"profile": {
+		"profile": "Profile"
 	},
-	"studentMcq":{
-		"selectModule":"Select Module",
-		"allModule":"All Modules"
+	"studentMcq": {
+		"selectModule": "Select Module",
+		"allModule": "All Modules"
 	},
-	"stundentProfile":{
-		"editProfile":"Edit Profile",
-		
+	"stundentProfile": {
+		"editProfile": "Edit Profile"
 	},
-	"studentFees":{
-		"payFees":"Pay Fees",
-		"transectionHistory":"Transection History",
-		"payNow":"Şimdi öde"
+	"studentFees": {
+		"payFees": "Pay Fees",
+		"transectionHistory": "Transection History",
+		"payNow": "Pay Now"
+	},
+	"mcqs": {
+		"selectModule": "Select Module",
+		"allModules": "All Modules",
+		"startPractice": "Start Practice"
+	},
+	"onlineExam": {
+		"usAccounting": "US Accounting",
+		"previous": "Previous",
+		"next": "Next",
+		"endExam": "End Exam"
+	},
+	"practiceExam": {
+		"usAccounting": "US Accounting",
+		"previous": "Previous",
+		"next": "Next",
+		"endExam": "End Exam"
+	},
+	"examModule":{
+		"yourExamIsOver":"Your Exam is Over",
+		"backToDashboard":"Back to Dashboard"
 	}
 	
 }

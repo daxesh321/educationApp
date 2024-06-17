@@ -43,6 +43,7 @@ interface Styles {
 	unSelectedEventContainer: ViewStyle;
 	profileIconContainer: ViewStyle;
 	profileIcon: ImageStyle;
+	IconConatiner:ViewStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -157,7 +158,8 @@ const styles = StyleSheet.create<Styles>({
 	monthNameTxt: {
 		fontSize: normalize(13),
 		fontFamily: FONT_FAMILY.MONTSERRAT_MEDIUM,
-		color: COLORS.GRAY20
+		color: COLORS.GRAY20,
+		textTransform: "uppercase"
 	},
 	monthDateTxt: {
 		fontSize: normalize(22),
@@ -183,8 +185,8 @@ const styles = StyleSheet.create<Styles>({
 		justifyContent: "center",
 		alignItems: "center"
 	},
+
 	unSelectedEventContainer: {
-		backgroundColor: COLORS.WHITE,
 		padding: normalize(5),
 		borderRadius: normalize(20),
 		height: normalize(40),
@@ -193,8 +195,8 @@ const styles = StyleSheet.create<Styles>({
 		alignItems: "center"
 	},
 	selectedContainer: {
-		width: normalize(6),
-		height: normalize(6),
+		width: normalize(30),
+		height: normalize(3),
 		borderRadius: normalize(3),
 		backgroundColor: COLORS.PRIMARY_COLOR,
 		marginTop: normalize(5)
@@ -263,8 +265,11 @@ const styles = StyleSheet.create<Styles>({
 		alignSelf: "flex-end"
 	},
 	profileIcon: {
-		height: normalize(70),
-		width: normalize(70)
+		height: normalize(31),
+		width: normalize(32)
+	},
+	IconConatiner: {
+		marginTop: normalize(10)
 	}
 });
 export default styles;
