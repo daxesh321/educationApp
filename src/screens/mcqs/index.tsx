@@ -130,12 +130,6 @@ const Mcqs: React.FC = () => {
 
 	return (
 		<SafeAreaView style={styles.conatiner}>
-			<TouchableOpacity
-				onPress={() => NavigatorService.back()}
-				style={styles.backIcon}>
-				<SvgIcons.BACK_ICON height={normalize(22)} width={normalize(41)} />
-			</TouchableOpacity>
-			<View style={{paddingHorizontal: normalize(20)}}>
 				<Text style={styles.headerText}>{localStrings.mcqs.selectModule}</Text>
 				<View style={styles.moduleContainer}>
 					<Text style={styles.allModulesText}>
@@ -153,7 +147,6 @@ const Mcqs: React.FC = () => {
 					onPress={() => NavigatorService.navigate(SCREENS.MCQ_EXAM)}
 					txtStyle={styles.startTxt}
 				/>
-			</View>
 		</SafeAreaView>
 	);
 };

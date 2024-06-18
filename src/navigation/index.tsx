@@ -20,7 +20,6 @@ import FacultyDashboard from "@screens/dashboard/facultyDashboard";
 import StudentProfile from "@screens/profile/studentProfile";
 import FacultyProfile from "@screens/profile/facultyProfile";
 import Course from "@screens/course";
-import SelectModule from "@screens/selectModule";
 import McqExam from "@screens/mcqsExam";
 import OnlineMcqExam from "@screens/onlineExam";
 import Attendance from "@screens/attendance";
@@ -39,7 +38,6 @@ export type RootStackParamList = {
 	StudentProfile:undefined;
 	FacultyProfile:undefined;
 	Course:undefined;
-	SelectModule:undefined
 	McqExam:undefined;
 	OnlineMcqExam:undefined;
 	Attendance:undefined
@@ -99,10 +97,7 @@ const Navigation = () => {
 					name={SCREENS.COURSE}
 					component={Course}
 				/>
-				<Stack.Screen
-					name={SCREENS.SELECT_MODULE}
-					component={SelectModule}
-				/>
+
 				<Stack.Screen
 					name={SCREENS.MCQ_EXAM}
 					component={McqExam}

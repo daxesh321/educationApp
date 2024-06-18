@@ -19,12 +19,13 @@ interface Styles {
 	listIcon:ImageStyle;
 	selectedIcon:ImageStyle;
 	startBtn:ViewStyle;
-	startTxt:TextStyle
+	startTxt:TextStyle;
 }
 const styles = StyleSheet.create<Styles>({
 	conatiner: {
 		flex: 1,
 		backgroundColor: COLORS.WHITE20,
+		paddingHorizontal: normalize(20)
 	},
 	headerText: {
 		fontSize: normalize(34),

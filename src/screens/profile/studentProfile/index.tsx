@@ -1,16 +1,37 @@
-import React, {memo} from "react";
+import React, {memo, useState} from "react";
 import {Image, ScrollView, Text, TouchableOpacity, View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import styles from "./styles";
 import {Asset} from "@assets/images";
-import CustomButton from "@shared/components/customButton";
 import ProfileDetailsComponent from "@shared/components/profileDetailsComponent";
 import {normalize} from "@utils/ResponsiveDimension";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import NavigatorService from "@navigation/navigationService";
 import localStrings from "@shared/localization";
+import StudentEditDetailsModel from "@shared/components/studentEditDetailsModel";
 
+interface AcademicDetails {
+	degree: string;
+	schoolName: string;
+	stream: string;
+	completionYear: string;
+	percentage: string;
+}
 const StudentProfile = () => {
+	const [visible, setVisible] = useState(false);
+	const [academicInfo, setAcademicInfo] = useState({
+		degree: "S.S.C",
+		schoolName: "Adani Vidya Mandir, Makarba.",
+		stream: "Science",
+		completionYear: "2011",
+		percentage: "86%"
+	});
+
+	const handleAcademicInfo = (newAcademicInfo: AcademicDetails) => {
+		setAcademicInfo(newAcademicInfo);
+		setVisible(false);
+	};
+
 	return (
 		<SafeAreaView style={styles.conatiner}>
 			<View style={styles.subContainer}>
@@ -29,13 +50,6 @@ const StudentProfile = () => {
 						<Text style={styles.userRoleTxt}>Faculty</Text>
 					</View>
 				</View>
-
-				<CustomButton
-					title={localStrings.stundentProfile.editProfile}
-					btnStyle={styles.editBtnContainer}
-					onPress={() => {}}
-					txtStyle={styles.buttonTxt}
-				/>
 			</View>
 			<ScrollView
 				contentContainerStyle={styles.scrollContainer}
@@ -62,20 +76,22 @@ const StudentProfile = () => {
 					value4="+91 - 9033056422"
 				/>
 				<ProfileDetailsComponent
+					EditIcon
 					isTitle
 					title="Academic Details"
 					key1="Degree"
-					value1="S.S.C"
+					value1={academicInfo.degree}
 					key2="School Name"
-					value2="Adani Vidya Mandir, Makarba."
+					value2={academicInfo.schoolName}
 					key3="Stream"
-					value3="Science"
+					value3={academicInfo.stream}
 					isExtraDetails
 					key4="Completion Year"
-					value4="2011"
+					value4={academicInfo.completionYear}
 					additionalKey
 					key5="Percentage"
-					value5="86%"
+					value5={academicInfo.percentage}
+					onPress={() => setVisible(true)}
 				/>
 				<ProfileDetailsComponent
 					isTitle
@@ -104,8 +120,16 @@ const StudentProfile = () => {
 					key4="Student Code"
 					value4="US_AT_C01_01"
 				/>
+				<StudentEditDetailsModel
+					onSave={handleAcademicInfo}
+					onClose={() => setVisible(false)}
+					visible={visible}
+					academicInfo={academicInfo}
+					onPressOutside={()=>setVisible(false)}
+				/>
 			</ScrollView>
 		</SafeAreaView>
 	);
 };
+
 export default memo(StudentProfile);

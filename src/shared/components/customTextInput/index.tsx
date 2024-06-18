@@ -4,7 +4,8 @@ import {
 	Text,
 	TextInput,
 	TouchableOpacity,
-	View
+	View,
+	ViewStyle
 } from "react-native";
 import styles from "./styles";
 import {COLORS} from "@shared/theme/colors";
@@ -22,6 +23,9 @@ interface CustomTextInputProps {
 	isCountryCode?: boolean;
 	isEyeIconVisible?: boolean;
 	onBlur?:(str:string|undefined|unknown)=>void;
+	inputMainContainerStyle?:ViewStyle;
+	inputContainer?:ViewStyle;
+	textInputContainer?:ViewStyle;
 }
 
 const CustomTextInput: FC<CustomTextInputProps> = ({
@@ -34,7 +38,10 @@ const CustomTextInput: FC<CustomTextInputProps> = ({
 	svgIcon,
 	isCountryCode,
 	isEyeIconVisible = false,
-	onBlur
+	onBlur,
+	inputMainContainerStyle,
+	inputContainer,
+	textInputContainer
 }: CustomTextInputProps) => {
 	const [isPasswordSecure, setIsPasswordSecure] = useState<boolean>(
 		isEyeIconVisible ? true : false
@@ -43,7 +50,7 @@ const CustomTextInput: FC<CustomTextInputProps> = ({
 
 	return (
 		<>
-			<View style={isError ? styles.errorMainContainer : styles.mainContainer}>
+			<View style={isError ? styles.errorMainContainer : [styles.mainContainer,inputMainContainerStyle]}>
 				<View style={styles.iconContainer}>{svgIcon}</View>
 				{isCountryCode && (
 					<View style={styles.countryCodeContainer}>
@@ -52,7 +59,7 @@ const CustomTextInput: FC<CustomTextInputProps> = ({
 						</Text>
 					</View>
 				)}
-				<View style={styles.inputContainer}>
+				<View style={[styles.inputContainer,inputContainer]}>
 					<TextInput
 						onBlur={onBlur}
 					    autoCorrect={false}
@@ -60,7 +67,7 @@ const CustomTextInput: FC<CustomTextInputProps> = ({
 						onChangeText={onChangeText}
 						placeholder={placeholder}
 						placeholderTextColor={COLORS.INPUT_COLOR}
-						style={styles.textInputContainer}
+						style={[styles.textInputContainer,textInputContainer]}
 						keyboardType={keyboardType}
 						maxLength={maxLength}
 						secureTextEntry={isPasswordSecure ? true : false}

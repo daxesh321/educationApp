@@ -43,7 +43,7 @@ export const TAB_BAR_ICON = {
 		inactive: SvgIcons.PROFILE_DEACTIVE_ICON
 	},
 	COURSE: {
-		active: SvgIcons.COURSE_DEACTIVE_ICON,
+		active: SvgIcons.COURSE_ACTIVE_ICON,
 		inactive: SvgIcons.COURSE_DEACTIVE_ICON
 	},
 	FEES:{
@@ -51,7 +51,7 @@ export const TAB_BAR_ICON = {
 		inactive: SvgIcons.FEES_ICON
 	},
 	MCQ:{
-		active: SvgIcons.MCQ_ICON,
+		active: SvgIcons.MCQ_ACTIVE_ICON,
 		inactive: SvgIcons.MCQ_ICON
 	}
 };

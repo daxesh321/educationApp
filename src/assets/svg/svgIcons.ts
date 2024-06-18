@@ -30,7 +30,9 @@ import EditIcon from "@assets/svg/editIcon.svg";
 import AppNewLogo from "@assets/svg/appNewLogo.svg";
 import ClassRoom from "@assets/svg/classroom.svg"
 import DownIcon from "@assets/svg/downArrow.svg";
-import CourseDeActiveIcon from "@assets/svg/CourseDeactiveIcon.svg"
+import CourseDeActiveIcon from "@assets/svg/courseDeactiveIcon.svg"
+import CourseActiveIcon from "@assets/svg/courseActiveIcon.svg"
+import McqActiveIcon from "@assets/svg/mcqActiveIcon.svg"
 
 export const SvgIcons = {
 	EMAIL: Email,
@@ -60,11 +62,12 @@ export const SvgIcons = {
 	BACK_ICON: BackIcon,
 	FEES_ICON: FeesIcon,
 	MCQ_ICON: McqIcon,
-
 	EDIT_ICON: EditIcon,
 	APP_NEW_LOGO: AppNewLogo,
 	CLASSROOM:ClassRoom,
 	DOWN_ARROW:DownIcon,
 	COURSE_DEACTIVE_ICON:CourseDeActiveIcon,
-	FEES_ACTIVE_ICON:FeedActiveIcon
+	FEES_ACTIVE_ICON:FeedActiveIcon,
+	COURSE_ACTIVE_ICON:CourseActiveIcon,
+	MCQ_ACTIVE_ICON:McqActiveIcon
 };

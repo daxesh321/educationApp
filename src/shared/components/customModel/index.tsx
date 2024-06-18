@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Alert, Modal, Text, TextInput, TouchableOpacity, View } from "react-native";
+import { Alert, Modal, Text, TextInput, TouchableOpacity, TouchableWithoutFeedback, View } from "react-native";
 import styles from "./styles";
 import { COLORS } from "@shared/theme/colors";
 import CustomButton from "../customButton";
@@ -16,9 +16,10 @@ interface Props {
   bankInfo: BankDetails;
   onSave: (bankDetails: BankDetails) => void;
   onClose: () => void;
+  onPressOutside :()=>void
 }
 
-const EditBankDetailsModel: React.FC<Props> = ({ visible, bankInfo, onSave, onClose }) => {
+const EditBankDetailsModel: React.FC<Props> = ({ visible, bankInfo, onSave, onClose ,onPressOutside}) => {
   const [bankName, setBankName] = useState(bankInfo.bankName);
   const [accountNumber, setAccountNumber] = useState(bankInfo.accountNumber);
   const [branchCode, setBranchCode] = useState(bankInfo.branchCode);
@@ -50,7 +51,9 @@ const EditBankDetailsModel: React.FC<Props> = ({ visible, bankInfo, onSave, onCl
 
   return (
     <Modal animationType="slide" visible={visible} transparent>
+       <TouchableWithoutFeedback onPress={onPressOutside}>
       <View style={styles.modalContainer}>
+      <TouchableWithoutFeedback>
         <View style={styles.modalContent}>
           <Text style={styles.modalTitle}>Edit Bank Details</Text>
           <View>
@@ -110,7 +113,9 @@ const EditBankDetailsModel: React.FC<Props> = ({ visible, bankInfo, onSave, onCl
             title="Close"
           />
         </View>
+        </TouchableWithoutFeedback>
       </View>
+      </TouchableWithoutFeedback>
     </Modal>
   );
 };

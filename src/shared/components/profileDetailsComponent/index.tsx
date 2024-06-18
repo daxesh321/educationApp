@@ -1,7 +1,8 @@
 import React, {memo} from "react";
-import {Text, View} from "react-native";
+import {Text, TouchableOpacity, View} from "react-native";
 import styles from "./styles";
 import { normalize } from "@utils/ResponsiveDimension";
+import { SvgIcons } from "@assets/svg/svgIcons";
 
 interface ProfileDetailsComponentProps {
 	title?: string;
@@ -18,7 +19,9 @@ interface ProfileDetailsComponentProps {
 	isDescription?: boolean;
 	key5?:string,
 	value5?:string,
-	additionalKey?:boolean
+	additionalKey?:boolean;
+	EditIcon?:boolean;
+	onPress?: ()=>void
 }
 
 const ProfileDetailsComponent: React.FC<ProfileDetailsComponentProps> = ({
@@ -36,11 +39,18 @@ const ProfileDetailsComponent: React.FC<ProfileDetailsComponentProps> = ({
 	isDescription,
 	key5,
 	value5,
-	additionalKey
+	EditIcon,
+	additionalKey,
+	onPress
 }) => {
 	return (
 		<View style={styles.conatiner}>
 			{isTitle && <Text style={styles.titleTxt}>{title}</Text>}
+			{EditIcon&&
+			<TouchableOpacity onPress={onPress} style={styles.editIcon}>
+	<SvgIcons.EDIT_ICON height={normalize(16)} width={normalize(15)} />
+			</TouchableOpacity>}
+		
 			<View
 				style={isDescription?styles.detailContainer:styles.detailsContainer}>
 				<Text style={[styles.nameTxt,{marginBottom:isDescription?normalize(10):normalize(0)}]}>{key1}</Text>

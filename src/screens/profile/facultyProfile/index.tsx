@@ -88,6 +88,7 @@ const FacultyProfile = () => {
 					bankInfo={bankInfo}
 					onSave={handleSaveBankInfo}
 					onClose={() => setVisible(false)}
+					onPressOutside={()=> setVisible(false)}
 				/>
 			</ScrollView>
 		</SafeAreaView>
