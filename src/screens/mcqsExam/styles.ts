@@ -36,7 +36,8 @@ interface Styles {
 	timeContainer: ViewStyle;
 	scrollContainer: ViewStyle;
 	nextButton:ViewStyle;
-	btnContiner:ViewStyle
+	btnContiner:ViewStyle;
+	IconContainer:ViewStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -231,6 +232,9 @@ const styles = StyleSheet.create<Styles>({
 	scrollContainer: {
 		flex: 1,
 		paddingBottom: normalize(100)
+	},
+	IconContainer:{
+		alignSelf:'center'
 	}
 });
 export default styles;

@@ -4,19 +4,20 @@ import GlobalStyles from "@shared/theme/globalStyle";
 import {normalize} from "@utils/ResponsiveDimension";
 import {StyleSheet, TextStyle, ViewStyle} from "react-native";
 
-interface Styles{
-	modalContainer:ViewStyle;
-	modalContent:ViewStyle;
-	modalTitle:TextStyle;
-	input:ViewStyle;
-	saveButton:ViewStyle;
-	saveButtonText:TextStyle;
-	closeButton:ViewStyle;
-	textInputContainer:ViewStyle
-	titleTxt:TextStyle;
-	inputContainer:ViewStyle
+interface Styles {
+	modalContainer: ViewStyle;
+	modalContent: ViewStyle;
+	modalTitle: TextStyle;
+	input: ViewStyle;
+	saveButton: ViewStyle;
+	saveButtonText: TextStyle;
+	closeButton: ViewStyle;
+	textInputContainer: ViewStyle;
+	titleTxt: TextStyle;
+	inputContainer: ViewStyle;
+	scrollContainer: ViewStyle;
+	headerContainer:ViewStyle
 }
-
 
 const styles = StyleSheet.create<Styles>({
 	modalContainer: {
@@ -27,7 +28,6 @@ const styles = StyleSheet.create<Styles>({
 	},
 	modalContent: {
 		backgroundColor: COLORS.WHITE,
-		padding: normalize(20),
 		borderRadius: normalize(10),
 		width: "100%",
 		maxHeight: "80%"
@@ -35,7 +35,6 @@ const styles = StyleSheet.create<Styles>({
 	modalTitle: {
 		fontSize: normalize(18),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		marginBottom: normalize(30),
 		color: COLORS.BLACK
 	},
 	input: {
@@ -69,7 +68,8 @@ const styles = StyleSheet.create<Styles>({
 	},
 	titleTxt: {
 		color: COLORS.BLACK20,
-		paddingVertical: normalize(5)
+		paddingVertical: normalize(5),
+		marginTop: normalize(10)
 	},
 	inputContainer: {
 		borderWidth: normalize(1),
@@ -77,12 +77,24 @@ const styles = StyleSheet.create<Styles>({
 		borderColor: COLORS.BORDER_COLOR,
 		borderRadius: normalize(5),
 		height: normalize(40),
-		marginTop: 0,
+		marginTop: normalize(0),
 		backgroundColor: COLORS.WHITE,
 		...GlobalStyles.shadow
 	},
 	textInputContainer: {
 		width: "95%"
+	},
+	scrollContainer: {
+		flexGrow: 1,
+		padding: normalize(20)
+	},
+	headerContainer: {
+		justifyContent: "space-between",
+		width: "100%",
+		flexDirection: "row",
+		paddingTop: normalize(20),
+		paddingHorizontal: normalize(20),
+		alignItems: "center"
 	}
 });
 

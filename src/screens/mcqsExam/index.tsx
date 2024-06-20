@@ -7,11 +7,10 @@ import {caQuestions} from "@utils/mockdata";
 import NavigatorService from "@navigation/navigationService";
 import ExamModel from "@shared/components/examModel";
 import {useRoute} from "@react-navigation/native";
-import {SvgIcons} from "@assets/svg/svgIcons";
-import {INITIAL_TIME} from "@shared/constant/appConfig";
-import moment from "moment";
 import localStrings from "@shared/localization";
 import { formatTime } from "@utils/index";
+import { INITIAL_TIME } from "@shared/constant/appConfig";
+import { SvgIcons } from "@assets/svg/svgIcons";
 
 // Define types
 type Option = {
@@ -64,13 +63,6 @@ const OnlineMcqExam = () => {
 			}
 		}; // Cleanup function clears the interval on unmount
 	}, [startTimer]); // Re-run effect only if startTimer changes
-
-	useEffect(() => {
-		if (totalTime === 0 || currentQuestionIndex === TOTAL_QUESTIONS - 1) {
-			clearInterval(intervalRef.current!); // Use ! to assert non-null
-			setShowModal(true);
-		}
-	}, [totalTime, currentQuestionIndex]);
 
 	const handleNext = () => {
 		if (selectedOption?.correct !== undefined) {
@@ -135,7 +127,7 @@ const OnlineMcqExam = () => {
 										: styles.OptionsContainer
 								]}>
 								<Text style={styles.optionsTxt}>{option.option}</Text>
-								<TouchableOpacity>
+								<TouchableOpacity style={styles.IconContainer}>
 									{selectedOption &&
 										option.option === selectedOption.option &&
 										(option.correct ? (
@@ -157,6 +149,7 @@ const OnlineMcqExam = () => {
 		(acc: number, time: number | null) => acc + (time ?? 0),
 		0
 	);
+
 	return (
 		<SafeAreaView style={styles.conatiner}>
 			<View style={styles.headerContainer}>
@@ -173,7 +166,7 @@ const OnlineMcqExam = () => {
 			<ScrollView style={styles.scrollContainer}>
 				<View style={styles.detailsContainer}>
 					<Text style={styles.headerTxt}>
-						{localStrings.practiceExam.usAccounting}
+						{localStrings.onlineExam.usAccounting}
 					</Text>
 					<View style={styles.questionContainer}>
 						<View style={styles.questionRoundContainer}>
@@ -204,7 +197,7 @@ const OnlineMcqExam = () => {
 				}>
 				{currentQuestionIndex > 0 && (
 					<CustomButton
-						title={localStrings.practiceExam.previous}
+						title={localStrings.onlineExam.previous}
 						shadow={false}
 						txtStyle={styles.previousBtnTxt}
 						onPress={handlePrevious}
@@ -214,11 +207,15 @@ const OnlineMcqExam = () => {
 				<CustomButton
 					title={
 						currentQuestionIndex < TOTAL_QUESTIONS - 1
-							? localStrings.practiceExam.next
-							: localStrings.practiceExam.endExam
+							? localStrings.onlineExam.next
+							: localStrings.practiceExam.endPractice
 					}
 					txtStyle={styles.nextBtnTxt}
-					onPress={handleNext}
+					onPress={
+						currentQuestionIndex < TOTAL_QUESTIONS - 1
+							? handleNext
+							: handleEndExam
+					}
 					btnStyle={[
 						styles.nextBtn,
 						currentQuestionIndex === 0 ? styles.nextButton : null

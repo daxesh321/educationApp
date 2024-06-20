@@ -23,6 +23,8 @@ interface Styles {
 	editIconContainer: ViewStyle;
 	headerContainer: ViewStyle;
 	backIconContainer: ViewStyle;
+	logoutContainer:ViewStyle;
+	logoutTxt:TextStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -116,6 +118,20 @@ const styles = StyleSheet.create<Styles>({
 	},
 	backIconContainer: {
 		padding:normalize(10)
+	},
+	logoutContainer: {
+		flexDirection: "row",
+		backgroundColor: COLORS.LIGHT_PINK_20,
+		padding: normalize(10),
+		justifyContent: "center",
+		alignItems: "center",
+		borderRadius: normalize(5)
+	},
+	logoutTxt: {
+		fontSize: normalize(20),
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		color: COLORS.PRIMARY_COLOR,
+		marginLeft: normalize(20)
 	}
 });
 export default styles;

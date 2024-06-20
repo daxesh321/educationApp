@@ -23,6 +23,8 @@ import {normalize} from "@utils/ResponsiveDimension";
 import CalenderComponet from "@shared/components/calenderComponent";
 import {StudentTimeTableData} from "@utils/mockdata";
 import NavigatorService from "@navigation/navigationService";
+import ListEmptyContainer from "@shared/components/listEmptyContainer";
+import ListSeparatorContainer from "@shared/components/listSeparator";
 
 const LectureItem = ({item}: any) => {
 	return (
@@ -34,7 +36,9 @@ const LectureItem = ({item}: any) => {
 					}>{`${item.startTime} - ${item.endTime}`}</Text>
 				{item.type && (
 					<View style={styles.lectureContainer}>
-					<Text style={styles.lectureTxt}>{item.type.replace(REG_X.REG_X_REMOVE_UNDERSCORE, ' ')}</Text>
+						<Text style={styles.lectureTxt}>
+							{item.type.replace(REG_X.REG_X_REMOVE_UNDERSCORE, " ")}
+						</Text>
 					</View>
 				)}
 			</View>
@@ -66,7 +70,7 @@ const LectureItem = ({item}: any) => {
 	);
 };
 
-const Dashboard = () => {
+const StudentDashboard = () => {
 	const [selectedItem, setSelectedItem] = useState<string>("");
 	const [isDatePickerVisible, setIsDatePickerVisible] =
 		useState<boolean>(false);
@@ -193,28 +197,11 @@ const Dashboard = () => {
 					{localStrings.dashBoard.todaySchedule}
 				</Text>
 				<FlatList
-					ListEmptyComponent={() => {
-						return (
-							<View style={styles.emtyContainer}>
-								<SvgIcons.EMPTY_EVENT
-									height={normalize(113)}
-									width={normalize(342)}
-								/>
-								<Text style={styles.emtyTxt}>
-									{localStrings.dashBoard.noEventsareAvailable}
-								</Text>
-								<Text style={styles.ematyLooKTxt}>
-									{localStrings.dashBoard.noEventsareAvailable}
-								</Text>
-							</View>
-						);
-					}}
+					ListEmptyComponent={() => <ListEmptyContainer/>}
 					contentContainerStyle={styles.contentContainer}
 					showsVerticalScrollIndicator={false}
 					data={list}
-					ItemSeparatorComponent={() => {
-						return <View style={styles.listSperetorContainer} />;
-					}}
+					ItemSeparatorComponent={() => <ListSeparatorContainer/>}
 					keyExtractor={(item, index) => index.toString()}
 					renderItem={({item}) => <LectureItem item={item} />}
 				/>
@@ -232,4 +219,4 @@ const Dashboard = () => {
 	);
 };
 
-export default memo(Dashboard);
+export default memo(StudentDashboard);

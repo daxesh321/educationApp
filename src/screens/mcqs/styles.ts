@@ -56,9 +56,10 @@ const styles = StyleSheet.create<Styles>({
 	},
 	topicText: {
 		fontSize: normalize(18),
-		fontWeight: "bold",
+		fontFamily:FONT_FAMILY.MONTSERRAT_BOLD,
 		marginLeft: normalize(20),
-		width: "80%"
+		width: "80%",
+		color:COLORS.BLACK
 	},
 	subTopicList: {
 		paddingLeft: normalize(30),

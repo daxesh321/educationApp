@@ -878,3 +878,154 @@ export const payFeesData = [
 		receipt: false
 	}
 ];
+
+export const courseData = [
+	{
+		studentCourseId: "2edc6bf0-0a1a-4425-9aff-2579d60694ae",
+		courseFees: "10000",
+		courseName: "science",
+		courseId: "b64680e3-a24f-4dc2-b43f-4f30c51eb635",
+		area: "Maninagar",
+		city: "Ahmedabad",
+		totalModuleCount: 1,
+		totalTopicCount: 2,
+		totalDocumentCount: 0,
+		totalVideoCount: 0,
+		totalMcqCount: 5,
+		modules: [
+			{
+				courseModuleId: "c7e621a0-1dec-449b-86d3-d8f4b342acd8",
+				courseModuleName: "force",
+				topics: [
+					{
+						courseModuleTopicId: "78e68c5d-e481-4ad9-9ae3-afaab397d47f",
+						courseModuleTopicName: "force_1",
+						courseDocumentUrls: [],
+						courseVideoUrls: []
+					},
+					{
+						courseModuleTopicId: "86bbd539-c2e9-4294-8542-675786e02dcb",
+						courseModuleTopicName: "force_2",
+						courseDocumentUrls: [],
+						courseVideoUrls: []
+					}
+				],
+				topicCount: 2,
+				documentCount: 0,
+				videoCount: 0,
+				mcqCount: 5
+			}
+		]
+	},
+	{
+		studentCourseId: "2edc6bf0-0a1a-4425-9aff-2579d60694ae",
+		courseFees: "10000",
+		courseName: "science",
+		courseId: "b64680e3-a24f-4dc2-b43f-4f30c51eb635",
+		area: "Maninagar",
+		city: "Ahmedabad",
+		totalModuleCount: 1,
+		totalTopicCount: 2,
+		totalDocumentCount: 0,
+		totalVideoCount: 0,
+		totalMcqCount: 5,
+		modules: [
+			{
+				courseModuleId: "c7e621a0-1dec-449b-86d3-d8f4b342acd8",
+				courseModuleName: "force",
+				topics: [
+					{
+						courseModuleTopicId: "78e68c5d-e481-4ad9-9ae3-afaab397d47f",
+						courseModuleTopicName: "force_1",
+						courseDocumentUrls: [],
+						courseVideoUrls: []
+					},
+					{
+						courseModuleTopicId: "86bbd539-c2e9-4294-8542-675786e02dcb",
+						courseModuleTopicName: "force_2",
+						courseDocumentUrls: [],
+						courseVideoUrls: []
+					}
+				],
+				topicCount: 2,
+				documentCount: 0,
+				videoCount: 0,
+				mcqCount: 5
+			}
+		]
+	},
+	{
+		studentCourseId: "2edc6bf0-0a1a-4425-9aff-2579d60694ae",
+		courseFees: "10000",
+		courseName: "Maths",
+		courseId: "b64680e3-a24f-4dc2-b43f-4f30c51eb635",
+		area: "Ranip",
+		city: "Ahmedabad",
+		totalModuleCount: 1,
+		totalTopicCount: 2,
+		totalDocumentCount: 0,
+		totalVideoCount: 0,
+		totalMcqCount: 5,
+		modules: [
+			{
+				courseModuleId: "c7e621a0-1dec-449b-86d3-d8f4b342acd8",
+				courseModuleName: "force",
+				topics: [
+					{
+						courseModuleTopicId: "78e68c5d-e481-4ad9-9ae3-afaab397d47f",
+						courseModuleTopicName: "force_1",
+						courseDocumentUrls: [],
+						courseVideoUrls: []
+					},
+					{
+						courseModuleTopicId: "86bbd539-c2e9-4294-8542-675786e02dcb",
+						courseModuleTopicName: "force_2",
+						courseDocumentUrls: [],
+						courseVideoUrls: []
+					},
+					{
+						courseModuleTopicId: "86bbd539-c2e9-4294-8542-675786e02dcb",
+						courseModuleTopicName: "force_2",
+						courseDocumentUrls: [],
+						courseVideoUrls: []
+					}
+				],
+				topicCount: 2,
+				documentCount: 0,
+				videoCount: 0,
+				mcqCount: 5
+			}
+		]
+	},
+	{
+		studentCourseId: "2edc6bf0-0a1a-4425-9aff-2579d60694ae",
+		courseFees: "10000",
+		courseName: "Physics",
+		courseId: "b64680e3-a24f-4dc2-b43f-4f30c51eb635",
+		area: "Nikol",
+		city: "Ahmedabad",
+		totalModuleCount: 1,
+		totalTopicCount: 2,
+		totalDocumentCount: 0,
+		totalVideoCount: 0,
+		totalMcqCount: 5,
+		modules: [
+			{
+				courseModuleId: "c7e621a0-1dec-449b-86d3-d8f4b342acd8",
+				courseModuleName: "force",
+				topics: [
+					{
+						courseModuleTopicId: "78e68c5d-e481-4ad9-9ae3-afaab397d47f",
+						courseModuleTopicName: "force_1",
+						courseDocumentUrls: [],
+						courseVideoUrls: []
+					}
+				],
+				topicCount: 2,
+				documentCount: 0,
+				videoCount: 0,
+				mcqCount: 5
+			}
+		]
+	}
+];

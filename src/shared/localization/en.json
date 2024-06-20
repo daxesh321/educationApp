@@ -119,6 +119,7 @@
 		"usAccounting": "US Accounting",
 		"previous": "Previous",
 		"next": "Next",
+		"endPractice": "End Practice",
 		"endExam": "End Exam"
 	},
 	"examModule":{

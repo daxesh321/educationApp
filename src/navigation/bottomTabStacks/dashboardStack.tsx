@@ -14,7 +14,7 @@ const DashboardStack = ()=>{
         <Stack.Navigator screenOptions={{headerShown:false}}>
             <Stack.Screen component={Dashboard} name={SCREENS.DASHBOARD}/>
             <Stack.Screen component={AdminDashboard} name={SCREENS.ADMIN_DASHBOARD}/>
-            <Stack.Screen component={FacultyDashboard} name={SCREENS.FACULTY_PROFILE}/>
+            <Stack.Screen component={FacultyDashboard} name={SCREENS.FAULATY_DASHBOARD}/>
             <Stack.Screen component={StudentDashboard} name={SCREENS.STUDENT_DASHBOARD}/>
             <Stack.Screen component={Attendance} name={SCREENS.ATTENDANCE_SCREEN}/>
         </Stack.Navigator>

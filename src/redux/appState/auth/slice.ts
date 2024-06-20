@@ -166,7 +166,8 @@ export const authSlice = createSlice({
 		},
 		setRoleName: (state, action) => {
 			state.roleName = action.payload;
-		}
+		},
+		requestLogout: () => {}
 	}
 });
 export const {
@@ -182,6 +183,7 @@ export const {
 	forgotPasswordRequest,
 	setForgotPasswordError,
 	setForgotPasswordResponse,
-	setRoleName
+	setRoleName,
+	requestLogout
 } = authSlice.actions;
 export default authSlice.reducer;

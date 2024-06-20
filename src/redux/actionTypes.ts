@@ -13,7 +13,9 @@ enum AuthActionTypes {
 
 	FORGOT_PASSWORD_REQUEST = "auth/forgotPasswordRequest",
 	SET_FORGOT_PASSWORD_RESPONSE = "auth/setForgotPasswordResponse",
-	SET_FORGOT_PASSWORD_ERROR = "auth/setForgotPasswordError"
+	SET_FORGOT_PASSWORD_ERROR = "auth/setForgotPasswordError",
+
+	RRQUEST_LOGOUT = "auth/requestLogout"
 }
 
 enum FacultyActionTypes {
@@ -21,16 +23,16 @@ enum FacultyActionTypes {
 	SET_FACULTY_TIMETABLE_DATA_RESPONSE = "faculty/setFacultyTimeTableDataResponse",
 	SET_FACULTY_TIMETABLE_ERROR = "faculty/setFacultyTimeTableError",
 
-	GET_FACULTY_ATTENDANCE_LIST_DATA_REQUEST="faculty/getFacultyAttendanceListRequest",
-	SET_FACULTY_ATTENDANCE_LIST_DATA_RESPONSE="faculty/setFacultyAttendanceListResponse",
-	SET_FACULTY_ATTENDANCE_LIST_ERROR="faculty/setFacultyAttendanceListError",
+	GET_FACULTY_ATTENDANCE_LIST_DATA_REQUEST = "faculty/getFacultyAttendanceListRequest",
+	SET_FACULTY_ATTENDANCE_LIST_DATA_RESPONSE = "faculty/setFacultyAttendanceListResponse",
+	SET_FACULTY_ATTENDANCE_LIST_ERROR = "faculty/setFacultyAttendanceListError",
 
-	GET_FACULTY_DETAILS_DATA_REQUEST="faculty/getFacultyDetailsRequest",
-	SET_FACULTY_DETAILS_DATA_RESPONSE="faculty/setFacultyDetailsResponse",
-	SET_FACULTY_DETAILS_DATA_ERROR="faculty/setFacultyTDetailsError"
+	GET_FACULTY_DETAILS_DATA_REQUEST = "faculty/getFacultyDetailsRequest",
+	SET_FACULTY_DETAILS_DATA_RESPONSE = "faculty/setFacultyDetailsResponse",
+	SET_FACULTY_DETAILS_DATA_ERROR = "faculty/setFacultyTDetailsError"
 }
 
-enum UserDataByIdActionTypes{
+enum UserDataByIdActionTypes {
 	GET_USER_DATA_BY_ID_REQUEST = "user/getUserDataById",
 	SET_USER_DATA_BY_ID_RESPONSE = "user/setUserDataByIdResponse",
 	SET_USER_DATA_BY_ID_ERROR = "user/setUserDataByIdError"

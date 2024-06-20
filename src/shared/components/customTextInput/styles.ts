@@ -1,7 +1,7 @@
 import {COLORS} from "@shared/theme/colors";
 import {FONT_FAMILY} from "@shared/theme/fontFamily";
 import {normalize} from "@utils/ResponsiveDimension";
-import {getPlatform} from "@utils/deviceInfo";
+import {getPlatform, isAndroid} from "@utils/deviceInfo";
 import {StyleSheet, TextStyle, ViewStyle} from "react-native";
 import GlobalStyles from "@shared/theme/globalStyle";
 
@@ -38,7 +38,9 @@ const styles = StyleSheet.create<Style>({
 		backgroundColor:COLORS.WHITE,
 		...GlobalStyles.shadow
 	},
-	iconContainer: {padding: normalize(10)},
+	iconContainer: {
+		padding: normalize(10)
+	},
 	countryCodeContainer: {
 		padding: normalize(10),
 		justifyContent: "center",
@@ -49,17 +51,16 @@ const styles = StyleSheet.create<Style>({
 	},
 	countryCodeTxt: {
 		color: COLORS.BLACK10,
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		fontSize: normalize(14)
+		fontSize: normalize(14),
+		
 	},
 	inputContainer: {
-		padding: getPlatform() === "android" ? normalize(0) : normalize(10),
+		padding:isAndroid() ? normalize(0) : normalize(10),
 		justifyContent: "center",
-		width: "80%"
+		width: "80%",
 	},
 	textInputContainer: {
 		width: "80%",
-		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR,
 		fontSize: normalize(12),
 		color: COLORS.BLACK
 	},

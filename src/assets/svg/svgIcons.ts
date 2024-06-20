@@ -33,6 +33,10 @@ import DownIcon from "@assets/svg/downArrow.svg";
 import CourseDeActiveIcon from "@assets/svg/courseDeactiveIcon.svg"
 import CourseActiveIcon from "@assets/svg/courseActiveIcon.svg"
 import McqActiveIcon from "@assets/svg/mcqActiveIcon.svg"
+import CrossIcon from "@assets/svg/crossIcon.svg"
+import BranchIcon from "@assets/svg/branchIcon.svg"
+import DateIcon from "@assets/svg/dateIcon.svg"
+import LogoutIcon from "@assets/svg/logoutIcon.svg"
 
 export const SvgIcons = {
 	EMAIL: Email,
@@ -69,5 +73,9 @@ export const SvgIcons = {
 	COURSE_DEACTIVE_ICON:CourseDeActiveIcon,
 	FEES_ACTIVE_ICON:FeedActiveIcon,
 	COURSE_ACTIVE_ICON:CourseActiveIcon,
-	MCQ_ACTIVE_ICON:McqActiveIcon
+	MCQ_ACTIVE_ICON:McqActiveIcon,
+	CROSS_ICON:CrossIcon,
+	BRACN_ICON:BranchIcon,
+	DATE_ICON:DateIcon,
+	LOGOUT_ICON:LogoutIcon
 };

@@ -9,6 +9,8 @@ import {SvgIcons} from "@assets/svg/svgIcons";
 import NavigatorService from "@navigation/navigationService";
 import localStrings from "@shared/localization";
 import StudentEditDetailsModel from "@shared/components/studentEditDetailsModel";
+import {useDispatch} from "react-redux";
+import {requestLogout} from "@redux/appState/auth/slice";
 
 interface AcademicDetails {
 	degree: string;
@@ -26,6 +28,7 @@ const StudentProfile = () => {
 		completionYear: "2011",
 		percentage: "86%"
 	});
+	const dispatch = useDispatch();
 
 	const handleAcademicInfo = (newAcademicInfo: AcademicDetails) => {
 		setAcademicInfo(newAcademicInfo);
@@ -50,6 +53,12 @@ const StudentProfile = () => {
 						<Text style={styles.userRoleTxt}>Faculty</Text>
 					</View>
 				</View>
+				<TouchableOpacity
+					onPress={() => dispatch(requestLogout())}
+					style={styles.logoutContainer}>
+					<SvgIcons.LOGOUT_ICON height={normalize(22)} width={normalize(22)} />
+					<Text style={styles.logoutTxt}>Log out</Text>
+				</TouchableOpacity>
 			</View>
 			<ScrollView
 				contentContainerStyle={styles.scrollContainer}
@@ -125,7 +134,7 @@ const StudentProfile = () => {
 					onClose={() => setVisible(false)}
 					visible={visible}
 					academicInfo={academicInfo}
-					onPressOutside={()=>setVisible(false)}
+					onPressOutside={() => setVisible(false)}
 				/>
 			</ScrollView>
 		</SafeAreaView>

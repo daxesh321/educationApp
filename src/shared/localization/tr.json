@@ -119,7 +119,8 @@
 		"usAccounting": "ABD Muhasebesi",
 		"previous": "Öncesi",
 		"next": "Sonraki",
-		"endExam": "sınav sonu"
+		"endExam": "sınav sonu",
+			"endPractice": "End Practice"
 	},
 	"examModule":{
 		"yourExamIsOver":"SınavınızBitti",

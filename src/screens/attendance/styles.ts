@@ -58,7 +58,8 @@ const styles = StyleSheet.create<Styles>({
 	headerTxt: {
 		fontSize: normalize(34),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		marginVertical: normalize(20)
+		marginVertical: normalize(20),
+		color:COLORS.BLACK
 	},
 	rightIconContainer: {
 		marginRight: normalize(10),

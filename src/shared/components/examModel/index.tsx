@@ -1,5 +1,5 @@
 import React from "react";
-import {Modal, Text, View} from "react-native";
+import {Modal, Text, TouchableWithoutFeedback, View} from "react-native";
 import styles from "./styles";
 import CustomButton from "../customButton";
 import localStrings from "@shared/localization";
@@ -10,22 +10,30 @@ interface Props {
 	onPress: () => void;
 }
 
-const ExamModel: React.FC<Props> = ({visible, onPress}) => {
+const ExamModel: React.FC<Props> = ({visible, onPress, onClose}) => {
 	return (
-		<Modal animationType="slide" visible={visible} transparent>
-			<View style={styles.modalContainer}>
-				<View style={styles.modalContent}>
-					<Text style={styles.modalTitle}>
-						{localStrings.examModule.yourExamIsOver}
-					</Text>
-					<CustomButton
-						onPress={onPress}
-						txtStyle={styles.saveButtonText}
-						btnStyle={styles.saveButton}
-						title={localStrings.examModule.backToDashboard}
-					/>
+		<Modal
+			onRequestClose={onClose}
+			animationType="slide"
+			visible={visible}
+			transparent>
+			<TouchableWithoutFeedback onPress={onClose}>
+				<View style={styles.modalContainer}>
+					<TouchableWithoutFeedback>
+						<View style={styles.modalContent}>
+							<Text style={styles.modalTitle}>
+								{localStrings.examModule.yourExamIsOver}
+							</Text>
+							<CustomButton
+								onPress={onPress}
+								txtStyle={styles.saveButtonText}
+								btnStyle={styles.saveButton}
+								title={localStrings.examModule.backToDashboard}
+							/>
+						</View>
+					</TouchableWithoutFeedback>
 				</View>
-			</View>
+			</TouchableWithoutFeedback>
 		</Modal>
 	);
 };

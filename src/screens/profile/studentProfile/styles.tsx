@@ -26,6 +26,8 @@ interface Styles {
 	buttonTxt: TextStyle;
 	payBtnContainer: ViewStyle;
 	scrollContainer: ViewStyle;
+	logoutContainer: ViewStyle;
+	logoutTxt: TextStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -37,10 +39,10 @@ const styles = StyleSheet.create<Styles>({
 		flexDirection: "row",
 		justifyContent: "space-between",
 		alignItems: "center",
-		width:'65%'
+		width: "65%"
 	},
 	backIconContainer: {
-		padding:normalize(10),
+		padding: normalize(10)
 	},
 	subContainer: {
 		paddingHorizontal: normalize(10)
@@ -122,7 +124,7 @@ const styles = StyleSheet.create<Styles>({
 		width: "100%",
 		backgroundColor: COLORS.PRIMARY_COLOR,
 		padding: normalize(20),
-		marginTop:normalize(20)
+		marginTop: normalize(20)
 	},
 	buttonTxt: {
 		color: COLORS.WHITE,
@@ -138,6 +140,20 @@ const styles = StyleSheet.create<Styles>({
 	scrollContainer: {
 		paddingHorizontal: normalize(10),
 		paddingBottom: normalize(100)
+	},
+	logoutContainer: {
+		flexDirection: "row",
+		backgroundColor: COLORS.LIGHT_PINK_20,
+		padding: normalize(10),
+		justifyContent: "center",
+		alignItems: "center",
+		borderRadius: normalize(5)
+	},
+	logoutTxt: {
+		fontSize: normalize(20),
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		color: COLORS.PRIMARY_COLOR,
+		marginLeft: normalize(20)
 	}
 });
 export default styles;

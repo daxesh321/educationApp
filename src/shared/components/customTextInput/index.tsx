@@ -22,10 +22,10 @@ interface CustomTextInputProps {
 	svgIcon?: React.ReactNode;
 	isCountryCode?: boolean;
 	isEyeIconVisible?: boolean;
-	onBlur?:(str:string|undefined|unknown)=>void;
-	inputMainContainerStyle?:ViewStyle;
-	inputContainer?:ViewStyle;
-	textInputContainer?:ViewStyle;
+	onBlur?: (str: string | undefined | unknown) => void;
+	inputMainContainerStyle?: ViewStyle;
+	inputContainer?: ViewStyle;
+	textInputContainer?: ViewStyle;
 }
 
 const CustomTextInput: FC<CustomTextInputProps> = ({
@@ -50,7 +50,12 @@ const CustomTextInput: FC<CustomTextInputProps> = ({
 
 	return (
 		<>
-			<View style={isError ? styles.errorMainContainer : [styles.mainContainer,inputMainContainerStyle]}>
+			<View
+				style={
+					isError
+						? styles.errorMainContainer
+						: [styles.mainContainer, inputMainContainerStyle]
+				}>
 				<View style={styles.iconContainer}>{svgIcon}</View>
 				{isCountryCode && (
 					<View style={styles.countryCodeContainer}>
@@ -59,15 +64,15 @@ const CustomTextInput: FC<CustomTextInputProps> = ({
 						</Text>
 					</View>
 				)}
-				<View style={[styles.inputContainer,inputContainer]}>
+				<View style={[styles.inputContainer, inputContainer]}>
 					<TextInput
 						onBlur={onBlur}
-					    autoCorrect={false}
+						autoCorrect={false}
 						value={value}
 						onChangeText={onChangeText}
 						placeholder={placeholder}
 						placeholderTextColor={COLORS.INPUT_COLOR}
-						style={[styles.textInputContainer,textInputContainer]}
+						style={[styles.textInputContainer, textInputContainer]}
 						keyboardType={keyboardType}
 						maxLength={maxLength}
 						secureTextEntry={isPasswordSecure ? true : false}

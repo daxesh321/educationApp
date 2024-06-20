@@ -30,15 +30,11 @@ interface Styles {
 	selectedEventContainer: ViewStyle;
 	selectedContainer: ViewStyle;
 	unSelectedContainer: ViewStyle;
-	listSperetorContainer: ViewStyle;
 	monthMainConatiner: ViewStyle;
 	currentMonthContainer: ViewStyle;
 	monthTxt: TextStyle;
 	yearTxt: TextStyle;
 	itemSeparatorContainer: ViewStyle;
-	emtyContainer: ViewStyle;
-	emtyTxt: TextStyle;
-	ematyLooKTxt: TextStyle;
 	contentContainer: ViewStyle;
 	unSelectedEventContainer: ViewStyle;
 	profileIconContainer: ViewStyle;
@@ -151,7 +147,7 @@ const styles = StyleSheet.create<Styles>({
 		color: COLORS.PRIMARY_COLOR
 	},
 	monthConatiner: {
-		margin: normalize(12),
+		margin: normalize(10),
 		justifyContent: "center",
 		alignItems: "center"
 	},
@@ -188,7 +184,6 @@ const styles = StyleSheet.create<Styles>({
 
 	unSelectedEventContainer: {
 		padding: normalize(5),
-		borderRadius: normalize(20),
 		height: normalize(40),
 		width: normalize(40),
 		justifyContent: "center",
@@ -207,10 +202,6 @@ const styles = StyleSheet.create<Styles>({
 		borderRadius: normalize(3),
 		backgroundColor: COLORS.WHITE,
 		marginTop: normalize(5)
-	},
-	listSperetorContainer: {
-		height: normalize(20),
-		width: "100%"
 	},
 	monthMainConatiner: {
 		flexDirection: "row",
@@ -240,22 +231,6 @@ const styles = StyleSheet.create<Styles>({
 		backgroundColor: COLORS.PRIMARY_COLOR,
 		width: normalize(1),
 		alignSelf: "center"
-	},
-	emtyContainer: {
-		justifyContent: "center",
-		alignItems: "center",
-		flex: 1
-	},
-	emtyTxt: {
-		color: COLORS.BLACK,
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		fontSize: normalize(20)
-	},
-	ematyLooKTxt: {
-		color: COLORS.BLACK20,
-		marginTop: normalize(10),
-		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR,
-		fontSize: normalize(14)
 	},
 	contentContainer: {
 		paddingBottom: normalize(120),

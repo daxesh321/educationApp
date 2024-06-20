@@ -5,11 +5,15 @@ import {Asset} from "@assets/images";
 import styles from "./styles";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import {normalize} from "@utils/ResponsiveDimension";
-import EditBankDetailsModel from "@shared/components/customModel";
+import EditBankDetailsModel from "@shared/components/bankEditDetailsModel";
 import localStrings from "@shared/localization";
 import NavigatorService from "@navigation/navigationService";
+import { useDispatch } from "react-redux";
+import { requestLogout } from "@redux/appState/auth/slice";
 
 const FacultyProfile = () => {
+	const dispatch = useDispatch();
+
 	const [visible, setVisible] = useState(false);
 	const [bankInfo, setBankInfo] = useState({
 		bankName: "ICICI Bank",
@@ -40,6 +44,12 @@ const FacultyProfile = () => {
 						<Text style={styles.userRoleTxt}>Faculty</Text>
 					</View>
 				</View>
+				<TouchableOpacity
+					onPress={() => dispatch(requestLogout())}
+					style={styles.logoutContainer}>
+					<SvgIcons.LOGOUT_ICON height={normalize(22)} width={normalize(22)} />
+					<Text style={styles.logoutTxt}>Log out</Text>
+				</TouchableOpacity>
 			</View>
 			<ScrollView
 				contentContainerStyle={styles.scrollContainer}
