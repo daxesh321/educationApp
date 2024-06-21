@@ -105,7 +105,7 @@
 		"payNow": "Pay Now"
 	},
 	"mcqs": {
-		"selectModule": "Select Module",
+		"mcq": "MCQ",
 		"allModules": "All Modules",
 		"startPractice": "Start Practice"
 	},

@@ -8,8 +8,9 @@ import {normalize} from "@utils/ResponsiveDimension";
 import EditBankDetailsModel from "@shared/components/bankEditDetailsModel";
 import localStrings from "@shared/localization";
 import NavigatorService from "@navigation/navigationService";
-import { useDispatch } from "react-redux";
-import { requestLogout } from "@redux/appState/auth/slice";
+import {useDispatch} from "react-redux";
+import {requestLogout} from "@redux/appState/auth/slice";
+import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 
 const FacultyProfile = () => {
 	const dispatch = useDispatch();
@@ -29,27 +30,25 @@ const FacultyProfile = () => {
 
 	return (
 		<SafeAreaView style={styles.conatiner}>
+			<AppPlaceholderIcon />
 			<View style={styles.subContainer}>
 				<View style={styles.headerContainer}>
-					<TouchableOpacity onPress={()=>NavigatorService.back()} style={{padding:normalize(10)}}>
-						<SvgIcons.BACK_ICON height={30} width={30} />
-					</TouchableOpacity>
 					<Text style={styles.titleTxt}>{localStrings.profile.profile}</Text>
 				</View>
 
 				<View style={styles.profileContainer}>
-					<Image source={Asset.AVATAR} style={styles.profileIcon} />
+					<View style={styles.profileContainer}>
+					<SvgIcons.PROFILE_USER_ICON height={normalize(76)} width={normalize(76)}/>
 					<View style={styles.userContainer}>
 						<Text style={styles.userNameTxt}>John Doe</Text>
 						<Text style={styles.userRoleTxt}>Faculty</Text>
 					</View>
-				</View>
-				<TouchableOpacity
-					onPress={() => dispatch(requestLogout())}
-					style={styles.logoutContainer}>
-					<SvgIcons.LOGOUT_ICON height={normalize(22)} width={normalize(22)} />
-					<Text style={styles.logoutTxt}>Log out</Text>
+					</View>
+					<TouchableOpacity onPress={() => dispatch(requestLogout())}>
+					<SvgIcons.LOGOUT_ICON height={normalize(27)} width={normalize(27)} />
 				</TouchableOpacity>
+				</View>
+				
 			</View>
 			<ScrollView
 				contentContainerStyle={styles.scrollContainer}
@@ -98,7 +97,7 @@ const FacultyProfile = () => {
 					bankInfo={bankInfo}
 					onSave={handleSaveBankInfo}
 					onClose={() => setVisible(false)}
-					onPressOutside={()=> setVisible(false)}
+					onPressOutside={() => setVisible(false)}
 				/>
 			</ScrollView>
 		</SafeAreaView>

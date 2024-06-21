@@ -6,6 +6,7 @@ import {SvgIcons} from "@assets/svg/svgIcons";
 import localStrings from "@shared/localization";
 import {normalize} from "@utils/ResponsiveDimension";
 import NavigatorService from "@navigation/navigationService";
+import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 
 const Attendance = ({route}: any) => {
 	const {attendanceDetails} = route.params;
@@ -61,6 +62,7 @@ const Attendance = ({route}: any) => {
 
 	return (
 		<SafeAreaView style={styles.conatiner}>
+			<AppPlaceholderIcon/>
 			<View style={styles.headerContainer}>
 				<TouchableOpacity
 					style={styles.backIconContainer}

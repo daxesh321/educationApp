@@ -43,15 +43,15 @@ interface Styles {
 const styles = StyleSheet.create<Styles>({
 	conatiner: {
 		flex: 1,
-		backgroundColor: COLORS.WHITE
+		backgroundColor: COLORS.WHITE_40
 	},
 	headerContainer: {
 		alignItems: "center",
-		justifyContent: "center",
-		paddingHorizontal: 15,
-		alignSelf:'center',
+		justifyContent: "space-between",
+		paddingHorizontal: normalize(15),
 		width:'100%',
 		padding:normalize(10),
+		flexDirection:'row'
 	},
 	backIconContainer: {
 		padding: normalize(10)
@@ -74,8 +74,7 @@ const styles = StyleSheet.create<Styles>({
 	editBtn: {
 		marginLeft: normalize(20),
 		backgroundColor: COLORS.BLACK,
-		borderRadius: normalize(20),position:'absolute',
-		right:normalize(10)
+		borderRadius: normalize(20),
 	},
 	detailsContainer: {
 		paddingHorizontal:normalize(20),

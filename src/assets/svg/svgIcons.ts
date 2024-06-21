@@ -37,7 +37,8 @@ import CrossIcon from "@assets/svg/crossIcon.svg"
 import BranchIcon from "@assets/svg/branchIcon.svg"
 import DateIcon from "@assets/svg/dateIcon.svg"
 import LogoutIcon from "@assets/svg/logoutIcon.svg"
-
+import AppPlaceholderIcon from "@assets/svg/appPlaceholderIcon.svg"
+import ProfileUserIcon from "@assets/svg/profileUserIcon.svg"
 export const SvgIcons = {
 	EMAIL: Email,
 	PASSWORD: Password,
@@ -77,5 +78,7 @@ export const SvgIcons = {
 	CROSS_ICON:CrossIcon,
 	BRACN_ICON:BranchIcon,
 	DATE_ICON:DateIcon,
-	LOGOUT_ICON:LogoutIcon
+	LOGOUT_ICON:LogoutIcon,
+	APP_PLACEHOLDER_ICON:AppPlaceholderIcon,
+	PROFILE_USER_ICON:ProfileUserIcon
 };

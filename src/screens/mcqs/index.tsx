@@ -16,6 +16,7 @@ import NavigatorService from "@navigation/navigationService";
 import CustomButton from "@shared/components/customButton";
 import {SCREENS} from "@shared/constant";
 import localStrings from "@shared/localization";
+import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 
 interface CheckedSubtopicsType {
 	[key: string]: {[key: string]: boolean} & {allChecked?: boolean};
@@ -130,7 +131,8 @@ const Mcqs: React.FC = () => {
 
 	return (
 		<SafeAreaView style={styles.conatiner}>
-				<Text style={styles.headerText}>{localStrings.mcqs.selectModule}</Text>
+			<AppPlaceholderIcon/>
+				<Text style={styles.headerText}>{localStrings.mcqs.mcq}</Text>
 				<View style={styles.moduleContainer}>
 					<Text style={styles.allModulesText}>
 						{localStrings.mcqs.allModules}

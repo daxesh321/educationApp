@@ -8,6 +8,7 @@ import {payFeesData} from "@utils/mockdata";
 import CustomButton from "@shared/components/customButton";
 import localStrings from "@shared/localization";
 import {FEES_INSTAMENT_TYPE} from "@shared/constant/appConfig";
+import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 
 const StudentFees = () => {
 	const renderItem = ({item}: any) => {
@@ -44,6 +45,7 @@ const StudentFees = () => {
 
 	return (
 		<SafeAreaView style={styles.conatiner}>
+			<AppPlaceholderIcon/>
 			<Text style={styles.headerTxt}>{localStrings.studentFees.payFees}</Text>
 			<View style={styles.renderContainer}>
 				<Text style={styles.trasectionTxt}>

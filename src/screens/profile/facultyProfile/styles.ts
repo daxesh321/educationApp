@@ -23,22 +23,21 @@ interface Styles {
 	editIconContainer: ViewStyle;
 	headerContainer: ViewStyle;
 	backIconContainer: ViewStyle;
-	logoutContainer:ViewStyle;
-	logoutTxt:TextStyle
+	logoutContainer: ViewStyle;
+	logoutTxt: TextStyle;
+	profileIconContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
 	conatiner: {
 		flex: 1,
-		backgroundColor: COLORS.WHITE20
+		backgroundColor: COLORS.WHITE_40
 	},
 	subContainer: {
 		paddingHorizontal: normalize(10)
 	},
 	headerContainer: {
 		flexDirection: "row",
-		width: "65%",
-		justifyContent: "space-between",
 		alignItems: "center"
 	},
 	scrollContainer: {
@@ -46,14 +45,16 @@ const styles = StyleSheet.create<Styles>({
 		paddingHorizontal: normalize(10)
 	},
 	titleTxt: {
-		fontSize: normalize(34),
+		fontSize: normalize(20),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		color: COLORS.BLACK
 	},
 	profileContainer: {
 		flexDirection: "row",
 		alignItems: "center",
-		marginTop: normalize(40)
+		marginTop: normalize(10),
+		justifyContent: "space-between",
+		width: "100%"
 	},
 	profileIcon: {
 		height: normalize(77),
@@ -86,7 +87,7 @@ const styles = StyleSheet.create<Styles>({
 		backgroundColor: COLORS.WHITE,
 		borderRadius: normalize(10),
 		justifyContent: "center",
-		padding: normalize(10)
+		padding: normalize(20)
 	},
 	userMainTxt: {
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
@@ -117,7 +118,7 @@ const styles = StyleSheet.create<Styles>({
 		bottom: normalize(60)
 	},
 	backIconContainer: {
-		padding:normalize(10)
+		padding: normalize(10)
 	},
 	logoutContainer: {
 		flexDirection: "row",
@@ -132,6 +133,11 @@ const styles = StyleSheet.create<Styles>({
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		color: COLORS.PRIMARY_COLOR,
 		marginLeft: normalize(20)
+	},
+	profileIconContainer: {
+		flexDirection: "row",
+		justifyContent: "center",
+		alignItems: "center"
 	}
 });
 export default styles;

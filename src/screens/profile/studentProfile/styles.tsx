@@ -33,7 +33,7 @@ interface Styles {
 const styles = StyleSheet.create<Styles>({
 	conatiner: {
 		flex: 1,
-		backgroundColor: COLORS.WHITE20
+		backgroundColor: COLORS.WHITE_40
 	},
 	headerContainer: {
 		flexDirection: "row",
@@ -45,7 +45,7 @@ const styles = StyleSheet.create<Styles>({
 		padding: normalize(10)
 	},
 	subContainer: {
-		paddingHorizontal: normalize(10)
+		paddingHorizontal: normalize(10),
 	},
 	titleTxt: {
 		fontSize: normalize(34),

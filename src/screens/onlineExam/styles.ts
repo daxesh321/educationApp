@@ -43,7 +43,7 @@ interface Styles {
 const styles = StyleSheet.create<Styles>({
 	conatiner: {
 		flex: 1,
-		backgroundColor: COLORS.WHITE
+		backgroundColor: COLORS.WHITE_40
 	},
 	headerContainer: {
 		alignItems: "center",

@@ -21,18 +21,18 @@ interface Styles {
 const styles = StyleSheet.create<Styles>({
 	conatiner: {
 		flex: 1,
-		backgroundColor: COLORS.WHITE20
+		backgroundColor: COLORS.WHITE_40
 	},
 	headerContainer: {
 		flexDirection: "row",
 		justifyContent: "space-between",
 		alignItems: "center",
-		width: "80%",
+		width: "65%",
 		paddingHorizontal: normalize(5)
 	},
   backIconContainer:{
     padding:normalize(10)
-  },
+  },	
 	attendanceaContainer: {
 		backgroundColor: COLORS.WHITE,
 		marginVertical: normalize(10),
@@ -56,7 +56,7 @@ const styles = StyleSheet.create<Styles>({
 		paddingHorizontal: normalize(15)
 	},
 	headerTxt: {
-		fontSize: normalize(34),
+		fontSize: normalize(20),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		marginVertical: normalize(20),
 		color:COLORS.BLACK

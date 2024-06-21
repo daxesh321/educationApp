@@ -66,7 +66,7 @@ const styles = StyleSheet.create<Styles>({
 	},
 	scheduleContainer: {
 		paddingHorizontal: normalize(15),
-		backgroundColor: COLORS.WHITE20,
+		backgroundColor: COLORS.WHITE_40,
 		flex: 1
 	},
 	scheduleTxt: {
@@ -237,11 +237,12 @@ const styles = StyleSheet.create<Styles>({
 		flexGrow: normalize(1)
 	},
 	profileIconContainer: {
-		alignSelf: "flex-end"
+		alignSelf:'center'	
 	},
 	profileIcon: {
-		height: normalize(31),
-		width: normalize(32)
+		height: normalize(37),
+		width: normalize(38),
+	
 	},
 	classroomTxt: {
 		fontSize: normalize(13),
@@ -261,7 +262,8 @@ const styles = StyleSheet.create<Styles>({
 		justifyContent: "space-between",
 		width: "100%",
 		alignItems: "center",
-		marginTop: normalize(10)
+		marginTop: normalize(10),
+	
 	}
 });
 export default styles;

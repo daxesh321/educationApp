@@ -11,6 +11,7 @@ import localStrings from "@shared/localization";
 import StudentEditDetailsModel from "@shared/components/studentEditDetailsModel";
 import {useDispatch} from "react-redux";
 import {requestLogout} from "@redux/appState/auth/slice";
+import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 
 interface AcademicDetails {
 	degree: string;
@@ -37,6 +38,7 @@ const StudentProfile = () => {
 
 	return (
 		<SafeAreaView style={styles.conatiner}>
+			<AppPlaceholderIcon/>
 			<View style={styles.subContainer}>
 				<View style={styles.headerContainer}>
 					<TouchableOpacity
@@ -47,7 +49,7 @@ const StudentProfile = () => {
 					<Text style={styles.titleTxt}>{localStrings.profile.profile}</Text>
 				</View>
 				<View style={styles.profileContainer}>
-					<Image source={Asset.AVATAR} style={styles.profileIcon} />
+				<SvgIcons.PROFILE_USER_ICON height={normalize(76)} width={normalize(76)}/>
 					<View style={styles.userContainer}>
 						<Text style={styles.userNameTxt}>John Doe</Text>
 						<Text style={styles.userRoleTxt}>Faculty</Text>

@@ -24,7 +24,7 @@ interface Styles {
 const styles = StyleSheet.create<Styles>({
 	conatiner: {
 		flex: 1,
-		backgroundColor: COLORS.WHITE20,
+		backgroundColor: COLORS.WHITE_40,
 		paddingHorizontal: normalize(20)
 	},
 	headerText: {

@@ -11,8 +11,8 @@ import moment from "moment";
 import localStrings from "@shared/localization";
 import { formatTime } from "@utils/index";
 import { INITIAL_TIME } from "@shared/constant/appConfig";
+import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 
-// Define types
 type Option = {
 	option: string;
 	correct: boolean;
@@ -140,6 +140,7 @@ const OnlineMcqExam = () => {
 
 	return (
 		<SafeAreaView style={styles.conatiner}>
+			<AppPlaceholderIcon/>
 			<View style={styles.headerContainer}>
 				<View style={styles.timeContainer}>
 					<Text style={styles.timeTxt}>{formatTime(totalTime)}</Text>

@@ -49,4 +49,5 @@ export const COLORS = {
 	COLOR_RGBA_00005: 'rgba(0,0,0,0.5)',
 	LIGHT_PINK_10:"#F4F5FBFF",
 	LIGHT_PINK_20:"#EE4E561A",
+	WHITE_40:"#F6F2F1"
 };

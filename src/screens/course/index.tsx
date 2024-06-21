@@ -6,6 +6,7 @@ import {normalize} from "@utils/ResponsiveDimension";
 import {FlatList} from "react-native-gesture-handler";
 import {courseData} from "@utils/mockdata";
 import {SvgIcons} from "@assets/svg/svgIcons";
+import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 
 const Course: React.FC = () => {
 	const renderItem = ({item}: any) => {
@@ -53,6 +54,7 @@ const Course: React.FC = () => {
 	};
 	return (
 		<SafeAreaView style={styles.safeAreaContiner}>
+			<AppPlaceholderIcon/>
 			<Text style={styles.headerTxt}>My Course</Text>
 			<FlatList
 				data={courseData}

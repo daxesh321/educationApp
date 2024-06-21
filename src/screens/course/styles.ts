@@ -30,7 +30,7 @@ const styles = StyleSheet.create<Styles>({
 	},
 	safeAreaContiner: {
 		flex: 1,
-		backgroundColor: COLORS.WHITE20,
+		backgroundColor: COLORS.WHITE_40,
 		paddingHorizontal: normalize(20)
 	},
 	headerTxt: {

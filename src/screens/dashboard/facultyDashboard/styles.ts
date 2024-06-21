@@ -45,7 +45,7 @@ interface Styles {
 const styles = StyleSheet.create<Styles>({
 	conatiner: {
 		flex: 1,
-		backgroundColor: COLORS.WHITE20
+		backgroundColor: COLORS.WHITE_40
 	},
 	headerContainer: {
 		paddingHorizontal: normalize(15),
@@ -64,7 +64,7 @@ const styles = StyleSheet.create<Styles>({
 	},
 	scheduleContainer: {
 		paddingHorizontal: normalize(15),
-		backgroundColor: COLORS.WHITE20,
+		backgroundColor: COLORS.WHITE_40,
 		flex: 1
 	},
 	scheduleTxt: {

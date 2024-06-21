@@ -25,6 +25,7 @@ import {FacultyeventMothData} from "@utils/mockdata";
 import NavigatorService from "@navigation/navigationService";
 import ListEmptyContainer from "@shared/components/listEmptyContainer";
 import ListSeparatorContainer from "@shared/components/listSeparator";
+import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 
 const LectureItem = ({item}: any) => {
 	return (
@@ -145,6 +146,7 @@ const FacultyDashboard = () => {
 	return (
 		<View style={styles.conatiner}>
 			<SafeAreaView style={styles.headerContainer}>
+				<AppPlaceholderIcon/>
 				<View style={styles.IconConatiner}>
 					<SvgIcons.APP_NEW_LOGO
 						height={normalize(51)}

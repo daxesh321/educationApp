@@ -26,7 +26,7 @@ const styles = StyleSheet.create<Styles>({
 	conatiner: {
 		paddingHorizontal: normalize(20),
 		flex: 1,
-		backgroundColor: COLORS.WHITE20
+		backgroundColor: COLORS.WHITE_40
 	},
 	headerTxt: {
 		fontSize: normalize(34),
