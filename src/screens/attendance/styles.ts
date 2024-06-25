@@ -15,7 +15,10 @@ interface Styles {
 	activeWrongIconContainer: ViewStyle;
 	wrongIconContainer: ViewStyle;
 	headerContainer: ViewStyle;
-  backIconContainer:ViewStyle
+	backIconContainer: ViewStyle;
+	attendanceContainer: ViewStyle;
+	attedanceBtn: ViewStyle;
+	attedanceTxt: TextStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -30,9 +33,9 @@ const styles = StyleSheet.create<Styles>({
 		width: "65%",
 		paddingHorizontal: normalize(5)
 	},
-  backIconContainer:{
-    padding:normalize(10)
-  },	
+	backIconContainer: {
+		padding: normalize(10)
+	},
 	attendanceaContainer: {
 		backgroundColor: COLORS.WHITE,
 		marginVertical: normalize(10),
@@ -59,7 +62,7 @@ const styles = StyleSheet.create<Styles>({
 		fontSize: normalize(20),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		marginVertical: normalize(20),
-		color:COLORS.BLACK
+		color: COLORS.BLACK
 	},
 	rightIconContainer: {
 		marginRight: normalize(10),
@@ -74,6 +77,20 @@ const styles = StyleSheet.create<Styles>({
 	},
 	wrongIconContainer: {
 		opacity: 0.5
+	},
+	attendanceContainer: {
+		paddingHorizontal: normalize(20),
+		position: "absolute",
+		bottom: normalize(100),
+		width: "100%"
+	},
+	attedanceBtn: {
+		backgroundColor: COLORS.PRIMARY_COLOR
+	},
+	attedanceTxt: {
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		color: COLORS.WHITE,
+		fontSize: normalize(20)
 	}
 });
 

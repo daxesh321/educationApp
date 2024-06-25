@@ -4,6 +4,7 @@ import {
 	ErrorsState,
 	ForgotPasswordState,
 	SendOtpState,
+	UserLogoutState,
 	VerifyEmailState,
 	VerifyOtpState
 } from "./sliceModal";
@@ -26,6 +27,11 @@ export interface AuthInitialState {
 	forgotPasswordErrors: ErrorsState;
 
 	roleName: string;
+	userId: string | null;
+
+	userLogoutData: UserLogoutState;
+	userLogoutLoading: boolean;
+	userLogoutError: ErrorsState;
 }
 
 const authInitialState: AuthInitialState = {
@@ -45,20 +51,24 @@ const authInitialState: AuthInitialState = {
 	},
 
 	verifyOtpData: {
+		status: false,
 		code: 0,
 		message: "",
+		facultyId: "",
+		studentID: "",
 		result: {
-			accessToken: "",
-			refreshToken: "",
+			accessToken:
+			"",
+			refreshToken:
+				"",
 			userData: {
-				mobileAccess: false,
+				userRole: "",
 				roleName: "",
-				userId: "",
+				mobileAccess: false,
 				userPermission: [],
-				userRole: ""
-			}
-		},
-		status: false
+				userId:''
+			},
+		}
 	},
 	verifyOtpLoading: false,
 	verifyOtpErrors: {
@@ -74,6 +84,8 @@ const authInitialState: AuthInitialState = {
 			permissions: [],
 			accessToken: "",
 			refreshToken: "",
+			facultyId: "",
+			studentID: "",
 			userData: {
 				mobileAccess: false,
 				roleName: "",
@@ -103,7 +115,20 @@ const authInitialState: AuthInitialState = {
 		code: 0,
 		errorData: {}
 	},
-	roleName: ""
+	roleName: "",
+	userId: null,
+	userLogoutData: {
+		status: false,
+		code: 0,
+		message: "",
+		result: []
+	},
+	userLogoutLoading: false,
+	userLogoutError: {
+		message: "",
+		code: 0,
+		errorData: {}
+	}
 };
 
 export const authSlice = createSlice({
@@ -167,7 +192,21 @@ export const authSlice = createSlice({
 		setRoleName: (state, action) => {
 			state.roleName = action.payload;
 		},
-		requestLogout: () => {}
+		setUserId: (state, action) => {
+			state.userId = action.payload;
+		},
+		requestUserLogout: (state) => {
+			state.userLogoutError = authInitialState.userLogoutError;
+			state.userLogoutLoading = true;
+		},
+		setUserLogoutResponse: (state, action) => {
+			state.userLogoutData = action.payload;
+			state.userLogoutLoading = false;
+		},
+		setUserLogoutError: (state, action) => {
+			state.userLogoutError = action.payload;
+			state.userLogoutLoading = false;
+		}
 	}
 });
 export const {
@@ -184,6 +223,9 @@ export const {
 	setForgotPasswordError,
 	setForgotPasswordResponse,
 	setRoleName,
-	requestLogout
+	setUserId,
+	requestUserLogout,
+	setUserLogoutError,
+	setUserLogoutResponse
 } = authSlice.actions;
 export default authSlice.reducer;

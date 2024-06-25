@@ -73,22 +73,52 @@ export interface FacultyDetailsDataState {
 	code: number;
 	message: string;
 	result: {
-		facultyId:  string;
-		userId:  string;
-		facultyAbout:  string;
-		areaId:  string;
-		cityId:  string;
-		stateId:  string;
+		facultyId: string;
+		userId:string;
+		facultyAbout:string;
+		bankName:string;
+		accountNo:string;
+		ifscCode: string;
+		branchName: string;
+		faculty_billings: [
+			{
+				facultyBillingId: string;
+				billingDate: string;
+				amount:string;
+			},
+			{
+				facultyBillingId: string;
+				billingDate:string;
+				amount:string;
+			},
+			{
+				facultyBillingId: string;
+				billingDate: string;
+				amount: string;
+			}
+		];
+		areaId: string;
+		cityId: string;
+		stateId: string;
 		branchId: null;
-		userRole:  string;
-		userName:  string;
-		userEmail:  string;
-		userPhone:  string;
-		userAddress1:  string;
-		userAddress2:  string;
+		userRole: string;
+		userName: string;
+		userEmail:string;
+		userPhone: string;
+		userAddress1: string;
 		userPhoto: null;
 		userBirthDate: null;
 		userGender: null;
-		userStatus:  string;
+		userStatus: string;
+		state: {
+			stateName: string;
+		};
+		city: {
+			cityName: string;
+		};
+		area: {
+			areaName: string;
+		};
+		totalBillingAmount: number;
 	};
 }

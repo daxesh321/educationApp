@@ -5,6 +5,9 @@ import {
 	setRoleName,
 	setSendOtpError,
 	setSendOtpResponse,
+	setUserId,
+	setUserLogoutError,
+	setUserLogoutResponse,
 	setVerifyEmailError,
 	setVerifyEmailResponse,
 	setVerifyOtpError,
@@ -17,7 +20,8 @@ import {
 	RequestOtpResponse,
 	RequestForgotPasswordResponse,
 	VerifyRequestOtpResponse,
-	RequestEmailPasswordResponse
+	RequestEmailPasswordResponse,
+	RequestUserLogoutResponse
 } from "./responseModal";
 import NavigatorService from "@navigation/navigationService";
 import {SCREENS} from "@shared/constant";
@@ -90,21 +94,18 @@ function* verifyRequestEmail(
 	action: PayloadAction<VerifyRequestEmailPayload>
 ): Generator<object, void, RequestEmailPasswordResponse> {
 	try {
-		const userEmail = action.payload.userEmail;
-		const userPassword = action.payload.userPassword;
+		const {userEmail, userPassword} = action.payload;
 		const verifyRequestEmailResponse: RequestEmailPasswordResponse = yield call(
 			authService.getVerifyEmail,
-			{
-				userEmail,
-				userPassword
-			}
-		);
+			{userEmail, userPassword}
+		);	
 		if (verifyRequestEmailResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
-			yield call(NavigatorService.reset, SCREENS.DASHBOARD);
-			yield put(
-				setRoleName(verifyRequestEmailResponse.result.userData.roleName)
-			);
+			const {result} = verifyRequestEmailResponse;
+			const id = result.facultyId || result.studentId;
+			yield put(setUserId(id));
+			yield put(setRoleName(result.userData.roleName));
 			yield put(setVerifyEmailResponse(verifyRequestEmailResponse));
+			yield call(NavigatorService.reset, SCREENS.DASHBOARD);
 		}
 	} catch (error) {
 		yield put(setVerifyEmailError(error));
@@ -135,10 +136,31 @@ function* forgotPasswordRequest(
 	}
 }
 
-function* requestSignOut(): Generator<object, void, void> {
-	yield put(setVerifyEmailResponse({}));
-	yield put(setVerifyOtpResponse({}));
-	yield call(NavigatorService.reset, SCREENS.LOGIN_OTP_SCREEN);
+function* requestSignOut(): Generator<object, void, RequestUserLogoutResponse> {
+	try {
+		const verifyOtpToken = yield select(
+			(state: RootState) => state.authSlice?.verifyOtpData?.result?.accessToken
+		);
+		const verifyEmailToken = yield select(
+			(state: RootState) =>
+				state.authSlice?.verifyEmailData?.result?.accessToken
+		);
+		const loginToken = verifyOtpToken || verifyEmailToken;
+		const userLogoutResponse: RequestUserLogoutResponse = yield call(
+			authService.userlogout,
+			{
+				token: loginToken
+			}
+		);
+		if (userLogoutResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(setUserLogoutResponse(userLogoutResponse));
+			yield put(setVerifyEmailResponse({}));
+			yield put(setVerifyOtpResponse({}));
+			yield call(NavigatorService.reset, SCREENS.LOGIN_OTP_SCREEN);
+		}
+	} catch (error) {
+		yield put(setUserLogoutError(error));
+	}
 }
 
 export function* watchGetAuth(): Generator<object, void, void> {
@@ -149,5 +171,5 @@ export function* watchGetAuth(): Generator<object, void, void> {
 		AuthActionTypes.FORGOT_PASSWORD_REQUEST,
 		forgotPasswordRequest
 	);
-	yield takeLatest(AuthActionTypes.RRQUEST_LOGOUT, requestSignOut);
+	yield takeLatest(AuthActionTypes.USER_REQUEST_LOGOUT, requestSignOut);
 }

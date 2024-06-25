@@ -105,9 +105,30 @@ const getForgotPassword = async (payload: ForgotPasswordPayload) => {
 	});
 };
 
+const userlogout = async (payload:any) => {
+	return new Promise(async (resolve, reject) => {
+		const token = payload.token;
+		const request = {
+			method: REQUEST_METHOD.POST,
+			headers: requestHeader.applicationJsonWithHeader(token),
+			data: {}
+		};
+		return requestService
+			.callServiceApi(API_URL.USER_LOGOUT, request)
+			.then(response => {
+				resolve(response);
+			})
+			.catch(error => {
+				reject(error);
+			});
+	});
+};
+
 export const authService = {
 	getSendOtp,
 	getVerifyOtp,
 	getVerifyEmail,
-	getForgotPassword
+	getForgotPassword,
+	userlogout 
 };
+

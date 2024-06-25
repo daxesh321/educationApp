@@ -90,11 +90,24 @@
 		"attendance": "Attendance"
 	},
 	"profile": {
-		"profile": "Profile"
+		"profile": "Profile",
+		"Faculty":"Faculty",
+		"logOut":"Log Out",
+		"phone":"Phone",
+		"totalEarnings":"Total Earnings",
+		"email":"Email",
+		"aboutMe":"About Me",
+		"billingInformation":"Billing Information",
+		"bankInformation":"Bank Information",
+		"errorLoadingDataPleaseTryAgain":"Error loading data. Please try again.",
+		"applicableFrom":"Applicable from",
+		"indiaCode": "+91-",
+		"hour":"/hour"
 	},
 	"studentMcq": {
 		"selectModule": "Select Module",
 		"allModule": "All Modules"
+	
 	},
 	"stundentProfile": {
 		"editProfile": "Edit Profile"

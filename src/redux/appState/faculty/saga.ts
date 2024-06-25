@@ -1,5 +1,6 @@
 import {call, put, select, takeLatest} from "redux-saga/effects";
 import {
+	getFacultyAttendanceListRequest,
 	setFacultyAttendanceListError,
 	setFacultyAttendanceListResponse,
 	setFacultyDetailsResponse,
@@ -15,40 +16,38 @@ import { getUserDataByUserId } from "../user/saga";
 import { RootState } from "@redux/configureStore";
 import { PayloadAction } from "@reduxjs/toolkit";
 
-interface GetFacultyTimeTablePayload {
-	facultyId: string;
+interface GetFacultyAttendancePayload{
+	timeTableId:string
 }
 
-function* getFacultyTimeTableData(
-): Generator<object, void, FacultyTimeTableDataResponse> {
-	try {
-		yield call(getUserDataByUserId);
-		const facultyId:string|FacultyTimeTableDataResponse = yield select(
-            (state: RootState) => state.userSlice.getUserIdData.result.faculty.faculty_id
-        );
-		const facultyTimeTableResponse: FacultyTimeTableDataResponse = yield call(
-			facultyService.getfacultyTimeTable,
-			{facultyId}
-		);
-		if (facultyTimeTableResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
-			yield put(setFacultyTimeTableDataResponse(facultyTimeTableResponse));
-		}
-	} catch (error) {
-		yield put(setFacultyTimeTableError(error));
-	}
+function* getFacultyTimeTableData(): Generator<object, void, FacultyTimeTableDataResponse> {
+    try {
+        const facultyId = yield select((state: RootState) => state.authSlice.userId);
+
+        const facultyTimeTableResponse: FacultyTimeTableDataResponse = yield call(
+            facultyService.getfacultyTimeTable,
+            { facultyId }
+        );	
+        if (facultyTimeTableResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+            yield put(setFacultyTimeTableDataResponse(facultyTimeTableResponse));
+        }
+    } catch (error) {
+        yield put(setFacultyTimeTableError(error));
+    }
 }
+
 
 function* getFacultyAttendanceListData(
+	action: PayloadAction<GetFacultyAttendancePayload>
 ): Generator<object, void, FacultyAttendanceListDataResponse> {
 	try {
-		yield call(getUserDataByUserId);
-		const facultyId:string|FacultyAttendanceListDataResponse = yield select(
-            (state: RootState) => state.userSlice.getUserIdData.result.faculty.faculty_id
-        );
+		
+		const facultyId = yield select((state: RootState) => state.authSlice.userId);
+		const timeTableId = action.payload.timeTableId		
 		const facultyAttendanceListResponse: FacultyAttendanceListDataResponse = yield call(
 			facultyService.getfacultyAttendanceList,
-			{facultyId}
-		);
+			{facultyId,timeTableId}
+		);	
 		if (facultyAttendanceListResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
 			yield put(setFacultyAttendanceListResponse(facultyAttendanceListResponse));
 		}
@@ -58,15 +57,13 @@ function* getFacultyAttendanceListData(
 }
 
 function* getFacultyDetailsData(
-	action: PayloadAction<GetFacultyTimeTablePayload>
 ): Generator<object, void, FacultyDetailsDataResponse> {
-	const facultyId = action.payload.facultyId;
+	const facultyId = yield select((state: RootState) => state.authSlice.userId);
 	try {
 		const facultyDetailsResponse: FacultyDetailsDataResponse = yield call(
 			facultyService.getfacultyDetails,
 			{facultyId}
 		);
-
 		if (facultyDetailsResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
 			yield put(setFacultyDetailsResponse(facultyDetailsResponse));
 		}

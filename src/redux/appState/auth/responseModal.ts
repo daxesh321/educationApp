@@ -8,46 +8,53 @@ export interface RequestOtpResponse {
 }
 
 export interface VerifyRequestOtpResponse {
+	status: boolean;
 	code: number;
 	message: string;
+	facultyId:string;
+	studentID:string;
 	result: {
-	  accessToken: string;
-	  refreshToken: string;
-	  userData: {
-		mobileAccess: boolean;
-		roleName: string;
-		userId: string;
-		userPermission: any[];
-		userRole: string;
-	  }
+		accessToken: string;
+		refreshToken: string;
+		userData: {
+			userRole: string;
+			roleName: string;
+			mobileAccess: true;
+			userPermission: [];
+			userId: "";
+		}
 	};
-	status: boolean;
 }
 
 export interface RequestForgotPasswordResponse {
-	
-		code: number;
-		message: string;
-		result: object;
-		status: boolean;
+	code: number;
+	message: string;
+	result: object;
+	status: boolean;
+}
 
+export interface RequestUserLogoutResponse {
+	status: boolean;
+	message: string;
+	code: number;
+	result: Array<object>;
 }
 
 export interface RequestEmailPasswordResponse {
+	status: boolean;
 	code: number;
 	message: string;
 	result: {
-	  accessToken: string;
-	  refreshToken: string;
-	  permissions:any[]
-	  userData: {
-		mobileAccess: boolean;
-		roleName: string;
-		userId: string;
-		userRole: string;
-		userEmail:string
-	  }
+		accessToken: string;
+		refreshToken: string;
+		permissions: [];
+		userData: {
+			userRole: string;
+			userEmail: string;
+			roleName: string;
+			mobileAccess: true;
+		};
+		studentId: string;
+		facultyId: string;
 	};
-	status: boolean;
-	};
-
+}

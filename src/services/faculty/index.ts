@@ -24,11 +24,12 @@ const getfacultyTimeTable = async (payload: any) => {
 const getfacultyAttendanceList = async (payload: any) => {
 	return new Promise(async (resolve, reject) => {
 		const facultyId = payload.facultyId;
+		const timeTableId= payload.timeTableId
 		const request = {
 			method: REQUEST_METHOD.GET,
 			headers: requestHeader.applicationJsonWithoutToken()
 		};
-		const URL = `${API_URL.FACULTY_ATTENDANCE_LIST}${facultyId}`;
+		const URL = `${API_URL.FACULTY_ATTENDANCE_LIST}${facultyId}/${timeTableId}`;
 		return requestService
 			.callServiceApi(URL, request)
 			.then(response => {
@@ -48,6 +49,26 @@ const getfacultyDetails = async (payload: any) => {
 			headers: requestHeader.applicationJsonWithoutToken()
 		};
 		const URL = `${API_URL.FACULTY_DETAILS}${facultyId}`;
+		return requestService
+			.callServiceApi(URL, request)
+			.then(response => {
+				resolve(response);
+			})
+			.catch(error => {
+				reject(error);
+			});
+	});
+};
+
+
+const setStudentAttendanceList = async (payload: any) => {
+	return new Promise(async (resolve, reject) => {
+		const facultyId = payload.facultyId;
+		const request = {
+			method: REQUEST_METHOD.POST,
+			headers: requestHeader.applicationJsonWithoutToken()
+		};
+		const URL = `${API_URL.STUDENT_ATTDENDANCE_LIST}`;
 		return requestService
 			.callServiceApi(URL, request)
 			.then(response => {

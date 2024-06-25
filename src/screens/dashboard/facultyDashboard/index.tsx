@@ -2,7 +2,7 @@ import React, {memo, useEffect, useRef, useState} from "react";
 import {FlatList, Image, Text, TouchableOpacity, View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import styles from "./styles";
-import {useDispatch} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 import {EVENT_TYPE, SCREENS} from "@shared/constant";
 import localStrings from "@shared/localization";
 import {Asset} from "@assets/images";
@@ -21,59 +21,33 @@ import moment from "moment";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import {normalize} from "@utils/ResponsiveDimension";
 import CalenderComponet from "@shared/components/calenderComponent";
-import {FacultyeventMothData} from "@utils/mockdata";
 import NavigatorService from "@navigation/navigationService";
 import ListEmptyContainer from "@shared/components/listEmptyContainer";
 import ListSeparatorContainer from "@shared/components/listSeparator";
+import {
+	getFacultyAttendanceListRequest,
+	getFacultyTimeTableByIdRequest
+} from "@redux/appState/faculty/slice";
+import {RootState} from "@redux/configureStore";
 import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 
-const LectureItem = ({item}: any) => {
-	return (
-		<View style={styles.eventContainer}>
-			<View style={styles.eventTimeContainer}>
-				<Text
-					style={
-						styles.eventTimeTxt
-					}>{`${item.startTime} - ${item.endTime}`}</Text>
-				{item.type && (
-					<View style={styles.lectureContainer}>
-						<Text style={styles.lectureTxt}>
-							{item.type.replace(REG_X.REG_X_REMOVE_UNDERSCORE, " ")}
-						</Text>
-					</View>
-				)}
-			</View>
-			<Text style={styles.eventTitle}>{item.courseModule?.moduleName}</Text>
-			<View style={styles.eventLocationContainer}>
-				<Image source={Asset.BRANCH_ICON} style={styles.eventIcon} />
-				<Text
-					style={
-						styles.eventAreaTxt
-					}>{`${item.branch.area.area_name}, ${item.branch.city.city_name}`}</Text>
-			</View>
-			{item.type && item.type === EVENT_TYPE.LECTURE && (
-				<TouchableOpacity
-					style={styles.attendanceConatiner}
-					onPress={() =>
-						NavigatorService.navigate(SCREENS.ATTENDANCE_SCREEN, {
-							attendanceDetails: item.attendanceDetails
-						})
-					}>
-					<Text style={styles.attendanceTxt}>
-						{localStrings.dashBoard.takeAttendance}
-					</Text>
-				</TouchableOpacity>
-			)}
-		</View>
-	);
-};
-
 const FacultyDashboard = () => {
+	const dispatch = useDispatch();
+	const attendanceList = useSelector(
+		(state: RootState) => state.facultySlice.facultyAttendanceListData.result
+	);
+	const facultyTimeTableData = useSelector(
+		(state: RootState) => state.facultySlice.facultyTimeTableData.result
+	);
+
+	useEffect(() => {
+		dispatch(getFacultyTimeTableByIdRequest());
+	}, [dispatch]);
+
 	const [selectedItem, setSelectedItem] = useState<string>("");
 	const [isDatePickerVisible, setIsDatePickerVisible] =
 		useState<boolean>(false);
 	const [selectedDate, setSelectedDate] = useState<Date>(new Date());
-	const dispatch = useDispatch();
 	const eventsMonthData = getDaysArray(
 		moment(selectedDate).format(DATE_FORMAT.MMM).toUpperCase(),
 		moment(selectedDate).format(DATE_FORMAT.YYYY).toUpperCase()
@@ -84,7 +58,7 @@ const FacultyDashboard = () => {
 	);
 	const flatlistRef = useRef<FlatList>(null);
 
-	const [list, setList] = useState<Array<object>>(FacultyeventMothData);
+	const [list, setList] = useState<Array<object>>(facultyTimeTableData);
 
 	useEffect(() => {
 		if (currentDate) {
@@ -97,13 +71,27 @@ const FacultyDashboard = () => {
 	}, [currentDate]);
 
 	useEffect(() => {
-		const filteredData = FacultyeventMothData.filter(
+		const filteredData = facultyTimeTableData.filter(
 			(item: any) =>
 				moment(item.date).format(DATE_FORMAT.YYYY_MM_DD) === selectedItem
 		);
 		setList(filteredData);
 		flatlistRef.current?.scrollToItem({item: selectedItem});
 	}, [selectedItem]);
+
+	const handleDateChange = (date: Date) => {
+		setSelectedDate(date);
+		const formattedDate = moment(date).format(DATE_FORMAT.YYYY_MM_DD);
+		setSelectedItem(formattedDate);
+	};
+
+	const handleTakeAttendance = (item: any) => {
+		dispatch(getFacultyAttendanceListRequest({timeTableId: item.lectureTimeTableId}));
+		NavigatorService.navigate(SCREENS.ATTENDANCE_SCREEN, {
+			attendanceDetails: item.attendanceDetails,
+			attendanceList: attendanceList,
+		});
+	};
 
 	const renderItem = ({item}: any) => {
 		const day = getDateMonthYear(item, DATE_MONTH_YEAR_FORMAT_TYPE.DAY);
@@ -137,16 +125,47 @@ const FacultyDashboard = () => {
 		);
 	};
 
-	const handleDateChange = (date: Date) => {
-		setSelectedDate(date);
-		const formattedDate = moment(date).format(DATE_FORMAT.YYYY_MM_DD);
-		setSelectedItem(formattedDate);
+	const LectureItem = ({item}: any) => {
+		return (
+			<View style={styles.eventContainer}>
+				<View style={styles.eventTimeContainer}>
+					<Text
+						style={
+							styles.eventTimeTxt
+						}>{`${item.startTime} - ${item.endTime}`}</Text>
+					{item.type && (
+						<View style={styles.lectureContainer}>
+							<Text style={styles.lectureTxt}>
+								{item.type.replace(REG_X.REG_X_REMOVE_UNDERSCORE, " ")}
+							</Text>
+						</View>
+					)}
+				</View>
+				<Text style={styles.eventTitle}>{item.courseModule?.moduleName}</Text>
+				<View style={styles.eventLocationContainer}>
+					<Image source={Asset.BRANCH_ICON} style={styles.eventIcon} />
+					<Text
+						style={
+							styles.eventAreaTxt
+						}>{`${item.branch.area.area_name}, ${item.branch.city.city_name}`}</Text>
+				</View>
+				{item.type && item.type === EVENT_TYPE.LECTURE && (
+					<TouchableOpacity
+						style={styles.attendanceConatiner}
+						onPress={() => handleTakeAttendance(item)}>
+						<Text style={styles.attendanceTxt}>
+							{localStrings.dashBoard.takeAttendance}
+						</Text>
+					</TouchableOpacity>
+				)}
+			</View>
+		);
 	};
 
 	return (
 		<View style={styles.conatiner}>
 			<SafeAreaView style={styles.headerContainer}>
-				<AppPlaceholderIcon/>
+				<AppPlaceholderIcon />
 				<View style={styles.IconConatiner}>
 					<SvgIcons.APP_NEW_LOGO
 						height={normalize(51)}
@@ -192,13 +211,17 @@ const FacultyDashboard = () => {
 					{localStrings.dashBoard.todaySchedule}
 				</Text>
 				<FlatList
-					ListEmptyComponent={() => <ListEmptyContainer/>}
+					ListEmptyComponent={() => <ListEmptyContainer />}
 					contentContainerStyle={styles.contentContainer}
 					showsVerticalScrollIndicator={false}
 					data={list}
-					ItemSeparatorComponent={() => <ListSeparatorContainer/>}
-					keyExtractor={(item, index) => index.toString()}
-					renderItem={({item}) => <LectureItem item={item} />}
+					ItemSeparatorComponent={() => <ListSeparatorContainer />}
+					keyExtractor={(index) => index.toString()}
+					renderItem={({item}: any) => (
+						<LectureItem
+							item={item}
+						/>
+					)}
 				/>
 			</View>
 			<CalenderComponet

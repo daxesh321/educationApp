@@ -8,5 +8,7 @@ export const API_URL = {
 	FACULTY_TIME_TABLE: `${BASE_URL}faculty-timetable/`,
 	USER_ID:`${BASE_URL}user/`,
 	FACULTY_ATTENDANCE_LIST:`${BASE_URL}faculty/attendance-list/`,
-	FACULTY_DETAILS:`${BASE_URL}faculty/details/`
+	FACULTY_DETAILS:`${BASE_URL}faculty/details/`,
+	STUDENT_ATTDENDANCE_LIST:`${BASE_URL}faculty/take-attendance`,
+	USER_LOGOUT:`${BASE_URL}auth/logout`,
 };

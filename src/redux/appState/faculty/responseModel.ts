@@ -65,24 +65,67 @@ export interface FacultyAttendanceListDataResponse {
 export interface FacultyDetailsDataResponse {
 	status: boolean;
 	code: number;
-	message: string
+	message: string;
 	result: {
-		facultyId: string
-		userId: string
-		facultyAbout: string
-		areaId:string
-		cityId:string
-		stateId: string
+		facultyId: string;
+		userId: string;
+		facultyAbout: string;
+		areaId: string;
+		cityId: string;
+		stateId: string;
 		branchId: null;
-		userRole: string
-		userName:string
-		userEmail: string
-		userPhone: string
-		userAddress1: string
-		userAddress2:string
-		userPhoto:string
+		userRole: string;
+		userName: string;
+		userEmail: string;
+		userPhone: string;
+		userAddress1: string;
+		userAddress2: string;
+		userPhoto: string;
 		userBirthDate: null;
 		userGender: null;
 		userStatus: string;
 	};
+}
+
+export interface FacultyProfileBankDetailsDataResponse {
+	status: boolean;
+	code: number;
+	message: string;
+	result: {
+		facultyBankName: string;
+		facultyBankAccountNo: string;
+		facultyBankIfscCode: string;
+		facultyBankBranchName: string;
+	};
+}
+
+export interface FacultyProfileDetails {
+	status: boolean;
+	code: number;
+	message: string;
+	result: {
+		facultyId: string;
+		userId: string;
+		facultyAbout: string;
+		areaId: string;
+		cityId: string;
+		stateId: string;
+		branchId: null;
+		userRole: string;
+		userName: string;
+		userEmail: string;
+		userPhone: string;
+		userAddress1: string;
+		userPhoto: null;
+		userBirthDate: null;
+		userGender: null;
+		userStatus: string;
+	};
+}
+
+export interface FacultyProfileBillingInfo {
+	status: boolean;
+	code: number;
+	message: string;
+	result: {};
 }

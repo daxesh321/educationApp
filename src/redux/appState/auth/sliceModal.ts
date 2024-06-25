@@ -2,32 +2,34 @@
  * Represents the state structure for sending OTP.
  */
 export interface SendOtpState {
-    code: number;
-    message: string;
-    result: {
-        token: string;
-    };
-    status: boolean;
+	code: number;
+	message: string;
+	result: {
+		token: string;
+	};
+	status: boolean;
 }
 
 /**
  * Represents the state structure for verifying OTP.
  */
 export interface VerifyOtpState {
-    code: number;
-  message: string;
-  result: {
-    accessToken: string;
-    refreshToken: string;
-    userData: {
-      mobileAccess: boolean;
-      roleName: string;
-      userId: string;
-      userPermission: any[]; // Adjust based on the actual structure of userPermission
-      userRole: string;
-    }
-  };
-  status: boolean;
+	code: number;
+	message: string;
+	facultyId: "",
+	studentID: "",
+	result: {
+		accessToken: string;
+		refreshToken: string;
+		userData: {
+			mobileAccess: boolean;
+			roleName: string;
+			userId: string;
+			userPermission: any[]; // Adjust based on the actual structure of userPermission
+			userRole: string;
+		};
+	};
+	status: boolean;
 }
 
 /**
@@ -37,38 +39,44 @@ export interface VerifyEmailState {
 	code: number;
 	message: string;
 	result: {
-	  accessToken: string;
-	  refreshToken: string;
-	  permissions:any[]
-	  userData: {
-		mobileAccess: boolean;
-		roleName: string;
-		userId: string;
-		userRole: string;
-		userEmail:string
-	  }
+		accessToken: string;
+		refreshToken: string;
+		permissions: any[];
+		facultyId:"",
+			studentID:"",
+		userData: {
+			mobileAccess: boolean;
+			roleName: string;
+			userId: string;
+			userRole: string;
+			userEmail: string;
+		};
 	};
 	status: boolean;
-	};
-
+}
 
 /**
  * Represents the state structure for handling forgot password functionality.
  */
 export interface ForgotPasswordState {
-    code: number;
-    message: string;
-    result: object;
-    status: boolean;
+	code: number;
+	message: string;
+	result: object;
+	status: boolean;
 }
 
 /**
  * Represents the state structure for handling errors.
  */
 export interface ErrorsState {
-    message: string;
-    code: number;
-    errorData: object;
+	message: string;
+	code: number;
+	errorData: object;
 }
 
-
+export interface UserLogoutState {
+	status: boolean;
+	code: number;
+	message: string;
+	result: Array<object>;
+}

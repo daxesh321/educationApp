@@ -90,7 +90,19 @@
 		"attendance": "katılım"
 	},
 	"profile": {
-		"profile": "profil"
+		"profile": "Profile",
+		"Faculty":"Fakülte",
+		"logOut":"çıkış Yap",
+		"phone":"telefon",
+		"totalEarnings":"toplam kazanç",
+		"email":"e-posta",
+		"aboutMe":"benim hakkımda",
+		"billingInformation":"Fatura bilgileri",
+		"bankInformation":"banka bilgisi",
+		"errorLoadingDataPleaseTryAgain":"Veriler yüklenirken hata oluştu.Lütfen tekrar deneyin.",
+		"applicableFrom":"uygulanabilirBaşlangıç",
+		"indiaCode": "+91-",
+		"hour":"/saat"
 	},
 	"studentMcq": {
 		"selectModule": "Modül Seç",

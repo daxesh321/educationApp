@@ -1,32 +1,38 @@
-import React, {memo, useState} from "react";
-import {Image, ScrollView, Text, TouchableOpacity, View} from "react-native";
+import React, {memo, useEffect} from "react";
+import {
+	ScrollView,
+	Text,
+	TouchableOpacity,
+	View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
-import {Asset} from "@assets/images";
 import styles from "./styles";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import {normalize} from "@utils/ResponsiveDimension";
-import EditBankDetailsModel from "@shared/components/bankEditDetailsModel";
 import localStrings from "@shared/localization";
-import NavigatorService from "@navigation/navigationService";
-import {useDispatch} from "react-redux";
-import {requestLogout} from "@redux/appState/auth/slice";
+import {useDispatch, useSelector} from "react-redux";
 import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
+import {getFacultyDetailsRequest} from "@redux/appState/faculty/slice";
+import {RootState} from "@redux/configureStore";
+import moment from "moment";
+import {requestUserLogout} from "@redux/appState/auth/slice";
+
+const BankDetailsComponent = ({title}: {title: string}) => {
+	return <Text style={styles.userDetailTxt}>{title}</Text>;
+};
 
 const FacultyProfile = () => {
 	const dispatch = useDispatch();
+	const FacultyDetailsData = useSelector(
+		(state: RootState) => state?.facultySlice?.facultyDetailsData?.result
+	);
 
-	const [visible, setVisible] = useState(false);
-	const [bankInfo, setBankInfo] = useState({
-		bankName: "ICICI Bank",
-		accountNumber: "123456789100202",
-		branchCode: "B000123",
-		branchAddress: "Navrangpura, Ahmedabad"
-	});
+	useEffect(() => {
+		dispatch(getFacultyDetailsRequest());
+	}, []);
 
-	const handleSaveBankInfo = (newBankInfo: any) => {
-		setBankInfo(prevInfo => ({...prevInfo, ...newBankInfo}));
-		setVisible(false);
-	};
+	const billingDate = moment(
+		FacultyDetailsData?.faculty_billings[0]?.billingDate
+	).format("DD/MM/YYYY");
 
 	return (
 		<SafeAreaView style={styles.conatiner}>
@@ -35,20 +41,31 @@ const FacultyProfile = () => {
 				<View style={styles.headerContainer}>
 					<Text style={styles.titleTxt}>{localStrings.profile.profile}</Text>
 				</View>
-
 				<View style={styles.profileContainer}>
-					<View style={styles.profileContainer}>
-					<SvgIcons.PROFILE_USER_ICON height={normalize(76)} width={normalize(76)}/>
-					<View style={styles.userContainer}>
-						<Text style={styles.userNameTxt}>John Doe</Text>
-						<Text style={styles.userRoleTxt}>Faculty</Text>
+					<View style={styles.profileSubContainer}>
+						<SvgIcons.PROFILE_USER_ICON
+							height={normalize(76)}
+							width={normalize(76)}
+						/>
+						<View style={styles.userContainer}>
+							<Text style={styles.userNameTxt}>
+								{FacultyDetailsData?.userName}
+							</Text>
+							<Text style={styles.userRoleTxt}>
+								{localStrings.profile.Faculty}
+							</Text>
+						</View>
 					</View>
-					</View>
-					<TouchableOpacity onPress={() => dispatch(requestLogout())}>
-					<SvgIcons.LOGOUT_ICON height={normalize(27)} width={normalize(27)} />
-				</TouchableOpacity>
+					<TouchableOpacity
+						onPress={() => dispatch(requestUserLogout())}
+						style={styles.logoutContainer}>
+						<SvgIcons.LOGOUT_ICON
+							height={normalize(18)}
+							width={normalize(18)}
+						/>
+						<Text style={styles.logoutTxt}>{localStrings.profile.logOut}</Text>
+					</TouchableOpacity>
 				</View>
-				
 			</View>
 			<ScrollView
 				contentContainerStyle={styles.scrollContainer}
@@ -56,49 +73,58 @@ const FacultyProfile = () => {
 				showsVerticalScrollIndicator={false}>
 				<View style={styles.userPersonalDetailsContainer}>
 					<View style={styles.userDetailsSubContainer}>
-						<Text style={styles.userMainTxt}>+91-9033056422</Text>
-						<Text style={styles.userDetailTxt}>Phone</Text>
+						<Text style={styles.userMainTxt}>
+							{`${localStrings.profile.indiaCode}${FacultyDetailsData?.userPhone}`}
+						</Text>
+						<Text style={styles.userDetailTxt}>
+							{localStrings.profile.phone}
+						</Text>
 					</View>
 					<View style={styles.userDetailsSubContainer}>
-						<Text style={styles.userMainTxt}>₹ 25,000.00</Text>
-						<Text style={styles.userDetailTxt}>Total Earnings</Text>
+						<Text style={styles.userMainTxt}>
+							{FacultyDetailsData?.totalBillingAmount}
+						</Text>
+						<Text style={styles.userDetailTxt}>
+							{localStrings.profile.totalEarnings}
+						</Text>
 					</View>
 				</View>
 				<View style={styles.userEmailDetailsContainer}>
-					<Text style={styles.userMainTxt}>pratik@gmail.com</Text>
-					<Text style={styles.userDetailTxt}>Email</Text>
+					<Text style={styles.userMainTxt}>
+						{FacultyDetailsData?.userEmail}
+					</Text>
+					<Text style={styles.userDetailTxt}>{localStrings.profile.email}</Text>
 				</View>
 				<View style={styles.userEmailDetailsContainer}>
 					<Text style={styles.aboutMeTxt}>
-						Lorem ipsum dolor sit amet consectetur. In id nulla non suspendisse
-						nulla volutpat tristique. Id felis quam odio aliquam.
+						{FacultyDetailsData?.facultyAbout}
 					</Text>
-					<Text style={styles.userDetailTxt}>About Me</Text>
+					<Text style={styles.userDetailTxt}>
+						{localStrings.profile.aboutMe}
+					</Text>
 				</View>
 				<View style={styles.userEmailDetailsContainer}>
-					<Text style={styles.userMainTxt}>Billing Information</Text>
-					<Text style={styles.userDetailTxt}>₹500.00/hour</Text>
-					<Text style={styles.userDetailTxt}>Applicable from 12/05/2024</Text>
+					<Text style={styles.userMainTxt}>
+						{localStrings.profile.billingInformation}
+					</Text>
+					<Text
+						style={
+							styles.userDetailTxt
+						}>{`₹${FacultyDetailsData?.faculty_billings[0]?.amount}${localStrings.profile.hour}`}</Text>
+					<Text
+						style={
+							styles.userDetailTxt
+						}>{`${localStrings.profile.applicableFrom} ${billingDate}`}</Text>
 				</View>
 				<View style={styles.userEmailDetailsContainer}>
-					<Text style={styles.userMainTxt}>Bank Information</Text>
-					<Text style={styles.userDetailTxt}>{bankInfo.bankName}</Text>
-					<Text style={styles.userDetailTxt}>{bankInfo.accountNumber}</Text>
-					<Text style={styles.userDetailTxt}>{bankInfo.branchCode}</Text>
-					<Text style={styles.userDetailTxt}>{bankInfo.branchAddress}</Text>
-					<TouchableOpacity
-						style={styles.editIconContainer}
-						onPress={() => setVisible(true)}>
-						<SvgIcons.EDIT_ICON height={normalize(20)} width={normalize(19)} />
-					</TouchableOpacity>
+					<Text style={styles.userMainTxt}>
+						{localStrings.profile.bankInformation}
+					</Text>
+					<BankDetailsComponent title={FacultyDetailsData?.bankName} />
+					<BankDetailsComponent title={FacultyDetailsData?.accountNo} />
+					<BankDetailsComponent title={FacultyDetailsData?.ifscCode} />
+					<BankDetailsComponent title={FacultyDetailsData?.branchName} />
 				</View>
-				<EditBankDetailsModel
-					visible={visible}
-					bankInfo={bankInfo}
-					onSave={handleSaveBankInfo}
-					onClose={() => setVisible(false)}
-					onPressOutside={() => setVisible(false)}
-				/>
 			</ScrollView>
 		</SafeAreaView>
 	);

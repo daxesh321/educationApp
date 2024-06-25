@@ -16,9 +16,9 @@ const applicationJson = (authToken: string) => ({
 	"content-type": ACCEPT_SERVICE.APPLICATION_JSON
 });
 
-const applicationJsonWithHeader = (authToken: string, headers: {}) => ({
+const applicationJsonWithHeader = (authToken: string, headers?: {}) => ({
 	accept: ACCEPT_SERVICE.APPLICATION_JSON,
-	authorization: authToken,
+	authorization: `Bearer ${authToken}`,
 	"content-type": ACCEPT_SERVICE.APPLICATION_JSON,
 	...headers
 });

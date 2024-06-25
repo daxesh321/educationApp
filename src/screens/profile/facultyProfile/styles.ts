@@ -9,6 +9,7 @@ interface Styles {
 	titleTxt: TextStyle;
 	profileContainer: ViewStyle;
 	profileIcon: ImageStyle;
+	profileSubContainer: ViewStyle;
 	userContainer: ViewStyle;
 	userNameTxt: TextStyle;
 	userRoleTxt: TextStyle;
@@ -26,6 +27,8 @@ interface Styles {
 	logoutContainer: ViewStyle;
 	logoutTxt: TextStyle;
 	profileIconContainer: ViewStyle;
+	loaderContainer: ViewStyle;
+	errorTxt:TextStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -52,7 +55,7 @@ const styles = StyleSheet.create<Styles>({
 	profileContainer: {
 		flexDirection: "row",
 		alignItems: "center",
-		marginTop: normalize(10),
+		marginTop: normalize(20),
 		justifyContent: "space-between",
 		width: "100%"
 	},
@@ -138,6 +141,21 @@ const styles = StyleSheet.create<Styles>({
 		flexDirection: "row",
 		justifyContent: "center",
 		alignItems: "center"
+	},
+	profileSubContainer: {
+		flexDirection: "row",
+		alignItems: "center"
+	},
+	loaderContainer: {
+		flex: 1,
+		justifyContent: "center",
+		alignItems: "center",
+		backgroundColor: "#FFFFFF"
+	},
+	errorTxt: {
+		fontSize: normalize(16),
+		color: COLORS.RED20,
+		textAlign: "center"
 	}
 });
 export default styles;

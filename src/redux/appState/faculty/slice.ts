@@ -4,7 +4,7 @@ import {
 	ErrorsState,
 	FacultyAttendanceListDataState,
 	FacultyTimeTableDataState,
-	FacultyDetailsDataState,
+	FacultyDetailsDataState
 } from "./sliceModel";
 
 export interface FacultyInitialState {
@@ -95,27 +95,57 @@ const facultyInitialState: FacultyInitialState = {
 	},
 	facultyAttendanceListLoading: false,
 	facultyDetailsData: {
-		status: true,
-		code: 200,
+		status: false,
+		code: 0,
 		message: "",
 		result: {
 			facultyId: "",
-			userId: "",
-			facultyAbout:"",
+			userId:"",
+			facultyAbout: "",
+			bankName:"",
+			accountNo: "",
+			ifscCode:"",
+			branchName: "",
+			faculty_billings: [
+				{
+					facultyBillingId: "",
+					billingDate: "",
+					amount: "",
+				},
+				{
+					facultyBillingId: "",
+					billingDate:"",
+					amount: "",
+				},
+				{
+					facultyBillingId: "",
+					billingDate: "",
+					amount:"",
+				}
+			],
 			areaId: "",
-			cityId: "",
+			cityId:"",
 			stateId: "",
 			branchId: null,
-			userRole: "",
+			userRole:"",
 			userName: "",
-			userEmail: "",
-			userPhone: "",
-			userAddress1: "",
-			userAddress2: "",
+			userEmail:"",
+			userPhone:"",
+			userAddress1:"",
 			userPhoto: null,
 			userBirthDate: null,
 			userGender: null,
-			userStatus:"",
+			userStatus: "",
+			state: {
+				stateName: "",
+			},
+			city: {
+				cityName:"",
+			},
+			area: {
+				areaName:"",
+			},
+			totalBillingAmount:1
 		}
 	},
 	facultyDetailsLoading: false,
@@ -143,7 +173,7 @@ export const facultySlice = createSlice({
 			state.facultyTimeTableLoading = false;
 			state.facultyTimeTableError = action.payload;
 		},
-		getFacultyAttendanceListRequest: state => {
+		getFacultyAttendanceListRequest: (state, action) => {
 			state.facultyAttendanceListLoading = true;
 			state.facultyAttendanceListError =
 				facultyInitialState.facultyAttendanceListError;
@@ -158,7 +188,7 @@ export const facultySlice = createSlice({
 			state.facultyAttendanceListLoading = false;
 			state.facultyAttendanceListError = action.payload;
 		},
-		getFacultyDetailsRequest: (state, action) => {
+		getFacultyDetailsRequest: state => {
 			state.facultyDetailsLoading = true;
 			state.facultyDetailsError = facultyInitialState.facultyDetailsError;
 		},

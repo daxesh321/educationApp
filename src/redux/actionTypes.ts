@@ -15,7 +15,9 @@ enum AuthActionTypes {
 	SET_FORGOT_PASSWORD_RESPONSE = "auth/setForgotPasswordResponse",
 	SET_FORGOT_PASSWORD_ERROR = "auth/setForgotPasswordError",
 
-	RRQUEST_LOGOUT = "auth/requestLogout"
+	USER_REQUEST_LOGOUT = "auth/requestUserLogout",
+	SET_USER_LOGOUT_RESPONSE = "auth/setUserLogoutResponse",
+	SET_USER_LOGOUT_ERROR = "auth/setUserLogoutError"
 }
 
 enum FacultyActionTypes {
