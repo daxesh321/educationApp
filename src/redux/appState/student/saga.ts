@@ -1,0 +1,218 @@
+import {call, put, select, takeLatest} from "redux-saga/effects";
+import {
+	setStudentAcademicDetailsDataError,
+	setStudentAcademicDetailsDataResponse,
+	setStudentCourseDetailsError,
+	setStudentCourseDetailsResponse,
+	setStudentDetailsError,
+	setStudentDetailsResponse,
+	setStudentOnlineExamListError,
+	setStudentOnlineExamListResponse,
+	setStudentOnlineExamSubmitError,
+	setStudentOnlineExamSubmitResponse,
+	setStudentPracticeExamListError,
+	setStudentPracticeExamListResponse,
+	setStudentTimeTableDataResponse,
+	setStudentTimeTableError
+} from "./slice";
+import {HTTPS_STATUS_CODE} from "@services/serverErrorCode";
+import {RootState} from "@redux/configureStore";
+import {PayloadAction} from "@reduxjs/toolkit";
+import {
+	StudentCourseDetailsResponse,
+	StudentProfileResponse,
+	StudentTimeTableResponse
+} from "./reaponseModel";
+import {StudentActionTypes} from "@redux/actionTypes";
+import {studentService} from "@services/student";
+import NavigatorService from "@navigation/navigationService";
+import {SCREENS} from "@shared/constant";
+import { showSnackbar } from "@shared/components/customSnackBar";
+import { getCurrentTime } from "@utils/dateManager";
+import { TIME_FORMAT } from "@shared/constant/appConfig";
+
+interface GetStudentTimeTablePayload {
+	studentId: string;
+}
+
+function* getStudentTimeTableData(): Generator<object, void, any> {
+	try {
+		const studentId = yield select(
+			(state: RootState) => state.authSlice.userId
+		);
+		const studentTimeTableResponse: StudentTimeTableResponse = yield call(
+			studentService.getStudentTimeTable,
+			{studentId}
+		);
+		if (studentTimeTableResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(setStudentTimeTableDataResponse(studentTimeTableResponse));
+		}
+	} catch (error) {
+		yield put(setStudentTimeTableError(error));
+	}
+}
+
+function* getStudentDetailsData(
+	action: PayloadAction<GetStudentTimeTablePayload>
+): Generator<object, void, any> {
+	const studentId = yield select((state: RootState) => state.authSlice.userId);
+	try {
+		const studentDetailsResponse: StudentProfileResponse = yield call(
+			studentService.getStudentDetails,
+			{studentId}
+		);
+		if (studentDetailsResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(setStudentDetailsResponse(studentDetailsResponse));
+		}
+	} catch (error) {
+		yield put(setStudentDetailsError(error));
+	}
+}
+
+function* getStudentCourseDetailsData(
+	action: PayloadAction<GetStudentTimeTablePayload>
+): Generator<object, void, any> {
+	const studentId = yield select((state: RootState) => state.authSlice.userId);
+	try {
+		const studentCourseResponse: StudentCourseDetailsResponse = yield call(
+			studentService.getStudentCourseDetails,
+			{studentId}
+		);
+		if (studentCourseResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(setStudentCourseDetailsResponse(studentCourseResponse));
+		}
+	} catch (error) {
+		yield put(setStudentCourseDetailsError(error));
+	}
+}
+
+function* getStudentPracticeExamListData(
+	action: PayloadAction<any>
+): Generator<object, void, any> {
+	try {
+		const practiceExamData = action.payload;
+		const studentPracticeExamListResponse: any = yield call(
+			studentService.getPracticeExamList,
+			practiceExamData
+		);
+		if (studentPracticeExamListResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield call(NavigatorService.navigate, SCREENS.MCQ_EXAM);
+			yield put(
+				setStudentPracticeExamListResponse(studentPracticeExamListResponse)
+			);
+		}
+	} catch (error) {
+		yield put(setStudentPracticeExamListError(error));
+	}
+}
+
+function* getStudentOnlineExamListData(
+	action: PayloadAction<any>
+): Generator<object, void, any> {
+	try {
+		const studentId = yield select(
+			(state: RootState) => state.authSlice.userId
+		);
+		const reqObj = {
+			studentId: studentId,
+			timetableId: action.payload.timetableId,
+			startTime: getCurrentTime(TIME_FORMAT.HHMM_AM_PM)
+		};
+		const studentOnlineExamListResponse: any = yield call(
+			studentService.getOnlineExamList,
+			reqObj
+		);
+		if (studentOnlineExamListResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield call(NavigatorService.navigate, SCREENS.ONLINE_MCQ_EXAM);
+			yield put(
+				setStudentOnlineExamListResponse(studentOnlineExamListResponse)
+			);
+		}
+	} catch (error) {
+		yield put(setStudentOnlineExamListError(error));
+	}
+}
+
+function* getStudentSubmitOnlineExamData(
+	action: PayloadAction<any>
+): Generator<object, void, any> {
+	try {
+		const reqObj = {
+			timetableId: action.payload.lectureExamId,
+			startTime: action.payload.startTime,
+			answer: action.payload.answer
+		};
+		const studentOnlineSubmitExamResponse: any = yield call(
+			studentService.getOnlineExamSubmit,
+			reqObj
+		);
+		if (studentOnlineSubmitExamResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(
+				setStudentOnlineExamSubmitResponse(studentOnlineSubmitExamResponse)
+			);
+		}
+	} catch (error) {
+		yield put(setStudentOnlineExamSubmitError(error));
+	}
+}
+
+function* updateStudentAcademicDetailsData(
+	action: PayloadAction<any>
+): Generator<object, void, any> {
+	try {
+		const studentId = yield select(
+			(state: RootState) => state.authSlice.userId
+		);
+		const reqObj = {
+			academicDetails:action.payload.academicDetails,
+			studentId:studentId
+		};
+		const updatedAcademicDetailResponse: any = yield call(
+			studentService.updateAcademicDetails,
+			reqObj
+		);
+		if (updatedAcademicDetailResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(
+				setStudentAcademicDetailsDataResponse(updatedAcademicDetailResponse)
+			);
+			yield call(showSnackbar, {
+				title: updatedAcademicDetailResponse.message,
+				type: "success"
+			});
+		}
+	} catch (error) {
+		yield put(setStudentAcademicDetailsDataError(error));
+	}
+}
+
+export function* watchGetStudent(): Generator<object, void, void> {
+	yield takeLatest(
+		StudentActionTypes.GET_STUDENT_TIMETABLE_DATA_REQUEST,
+		getStudentTimeTableData
+	);
+	yield takeLatest(
+		StudentActionTypes.GET_STUDENT_DETAILS_DATA_REQUEST,
+		getStudentDetailsData
+	);
+	yield takeLatest(
+		StudentActionTypes.GET_STUDENT_COURSE_DETAILS_DATA_REQUEST,
+		getStudentCourseDetailsData
+	);
+	yield takeLatest(
+		StudentActionTypes.GET_STUDENT_PRACTICE_EXAM_LIST_REQUEST,
+		getStudentPracticeExamListData
+	);
+	yield takeLatest(
+		StudentActionTypes.GET_STUDENT_ONLINE_EXAM_LIST_REQUEST,
+		getStudentOnlineExamListData
+	);
+	yield takeLatest(
+		StudentActionTypes.GET_STUDENT_ONLINE_EXAM_SUBMIT_REQUEST,
+		getStudentSubmitOnlineExamData
+	);
+	yield takeLatest(
+		StudentActionTypes.GET_UPDATE_STUDENT_ACADEMIC_DETAILS_REQUEST,
+		updateStudentAcademicDetailsData
+	);
+
+}

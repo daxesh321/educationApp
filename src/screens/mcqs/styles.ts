@@ -59,7 +59,8 @@ const styles = StyleSheet.create<Styles>({
 		fontFamily:FONT_FAMILY.MONTSERRAT_BOLD,
 		marginLeft: normalize(20),
 		width: "80%",
-		color:COLORS.BLACK
+		color:COLORS.BLACK,
+		textTransform:'capitalize'
 	},
 	subTopicList: {
 		paddingLeft: normalize(30),
@@ -72,11 +73,13 @@ const styles = StyleSheet.create<Styles>({
 		marginBottom: normalize(5),
 		marginLeft: normalize(20),
 		width:'93%',
+		marginTop:normalize(10)
 	},
 	subTopicText: {
 		fontSize: normalize(16),
 		color: COLORS.BLACK,
-		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD
+		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
+		textTransform:'capitalize'
 	},
 	allTopicContainer: {
 		flexDirection: "row",

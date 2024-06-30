@@ -1,37 +1,77 @@
 import {call, put, select, takeLatest} from "redux-saga/effects";
 import {
-	setUserDataByIdResponse,
-    setUserDataByIdError
+	setProfileImageResponse,
+	setProfileImageError,
+	setProfileImageUrlResponse,
+	setProfileImageUrlError
 } from "./slice";
 import {HTTPS_STATUS_CODE} from "@services/serverErrorCode";
-import { UserDataByIdActionTypes} from "@redux/actionTypes";
+import {UserDataByIdActionTypes} from "@redux/actionTypes";
 import {userService} from "@services/user";
-import { RootState } from "@redux/configureStore";
-import { UserDataByIdResponse } from "./sliceModel";
+import {RootState} from "@redux/configureStore";
+import {ProfileImageUrlData} from "./sliceModel";
+import {PayloadAction} from "@reduxjs/toolkit";
+import { getFormData } from "@utils/imageManager";
 
-export function* getUserDataByUserId(
-	
-): Generator<object, void, UserDataByIdResponse> {
-	
-	const userId = yield select(
-		(state: RootState) => state.authSlice.verifyEmailData.result.userData.userId
-	);
+export interface profileImagePayload {
+	imagePath: string;
+}
+
+export function* createUserProfilePicture(
+	action: PayloadAction<any>
+): Generator<object, void, any> {
 	try {
-		const userDataByIdResponse: UserDataByIdResponse = yield call(
-			userService.getUserDataById,
-			{userId}
+		const userRole: string = yield select(
+			(state: RootState) => state.authSlice.roleName
 		);
-		if (userDataByIdResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
-			yield put(setUserDataByIdResponse(userDataByIdResponse));
+		const imagePath = action.payload.imagePath;
+		const userId = yield select(
+			(state: RootState) => state.authSlice.userId
+		);
+		const formData = getFormData(imagePath,userId)
+		const reqObj = {
+			userId: userId,
+			formData: formData,
+			userRole:userRole
+		};
+		const profileImageResponse: any = yield call(
+			userService.uploadProfileImage,
+			reqObj
+		);
+		if (profileImageResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(setProfileImageResponse(profileImageResponse));
+			yield call(getUserProfilePicture)
 		}
 	} catch (error) {
-		yield put(setUserDataByIdError(error));
+		yield put(setProfileImageError(error));
+	}
+}
+
+export function* getUserProfilePicture(): Generator<object, void, any> {
+	try {
+		const studentId = yield select(
+			(state: RootState) => state.authSlice.userId
+		);
+
+		const profileImageUrlResponse: ProfileImageUrlData = yield call(
+			userService.fetchProfileImage,
+			{studentId}
+		);
+		if (profileImageUrlResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(setProfileImageUrlResponse(profileImageUrlResponse));
+		}
+	} catch (error) {
+		yield put(setProfileImageUrlError(error));
 	}
 }
 
 export function* watchGetUser(): Generator<object, void, void> {
 	yield takeLatest(
-		UserDataByIdActionTypes.GET_USER_DATA_BY_ID_REQUEST,
-		getUserDataByUserId
+		UserDataByIdActionTypes.SET_PROFILE_IMAGE_REQUEST,
+		createUserProfilePicture
+	);
+	yield takeLatest(
+		UserDataByIdActionTypes.GET_PROFILE_IMAGE_URL_REQUEST,
+		getUserProfilePicture
 	);
 }

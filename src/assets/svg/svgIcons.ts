@@ -39,6 +39,12 @@ import DateIcon from "@assets/svg/dateIcon.svg"
 import LogoutIcon from "@assets/svg/logoutIcon.svg"
 import AppPlaceholderIcon from "@assets/svg/appPlaceholderIcon.svg"
 import ProfileUserIcon from "@assets/svg/profileUserIcon.svg"
+import CameraIcon from "@assets/svg/cameraIcon.svg"
+import GallaryIcon from "@assets/svg/gallryIcon.svg"
+import CloseIcon from "@assets/svg/closeIcon.svg"
+import LeftIcon from "@assets/svg/leftIcon.svg"
+
+
 export const SvgIcons = {
 	EMAIL: Email,
 	PASSWORD: Password,
@@ -80,5 +86,9 @@ export const SvgIcons = {
 	DATE_ICON:DateIcon,
 	LOGOUT_ICON:LogoutIcon,
 	APP_PLACEHOLDER_ICON:AppPlaceholderIcon,
-	PROFILE_USER_ICON:ProfileUserIcon
+	PROFILE_USER_ICON:ProfileUserIcon,
+	CAMERA_ICON:CameraIcon,
+	GALLARY_ICON:GallaryIcon,
+	CLOSE_ICON:CloseIcon,
+	LEFT_ICON:LeftIcon
 };

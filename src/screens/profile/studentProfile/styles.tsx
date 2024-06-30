@@ -10,6 +10,7 @@ interface Styles {
 	subContainer: ViewStyle;
 	titleTxt: TextStyle;
 	profileContainer: ViewStyle;
+	profileSubContainer: ViewStyle;
 	profileIcon: ImageStyle;
 	userContainer: ViewStyle;
 	userNameTxt: TextStyle;
@@ -28,6 +29,9 @@ interface Styles {
 	scrollContainer: ViewStyle;
 	logoutContainer: ViewStyle;
 	logoutTxt: TextStyle;
+	academicDetails: ViewStyle;
+	acdemicTxt: TextStyle;
+	profileImg:ImageStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -45,7 +49,7 @@ const styles = StyleSheet.create<Styles>({
 		padding: normalize(10)
 	},
 	subContainer: {
-		paddingHorizontal: normalize(10),
+		paddingHorizontal: normalize(10)
 	},
 	titleTxt: {
 		fontSize: normalize(34),
@@ -56,7 +60,9 @@ const styles = StyleSheet.create<Styles>({
 	profileContainer: {
 		flexDirection: "row",
 		alignItems: "center",
-		marginTop: normalize(40)
+		marginTop: normalize(40),
+		width: "100%",
+		justifyContent: "space-between"
 	},
 	profileIcon: {
 		height: normalize(77),
@@ -154,6 +160,28 @@ const styles = StyleSheet.create<Styles>({
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		color: COLORS.PRIMARY_COLOR,
 		marginLeft: normalize(20)
-	}
+	},
+	academicDetails: {
+		backgroundColor: COLORS.WHITE,
+		marginTop: normalize(20),
+		flexDirection: "row",
+		justifyContent: "space-between",
+		alignItems: "center",
+		width: "100%",
+		padding: normalize(10),
+		paddingHorizontal: normalize(10),
+		borderRadius: normalize(10)
+	},
+	acdemicTxt: {
+		fontSize: normalize(16),
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		color: COLORS.BLACK
+	},
+	profileSubContainer: {
+		flexDirection: "row",
+		justifyContent: "center",
+		alignItems: "center"
+	},
+	profileImg:{height: normalize(76), width: normalize(76), borderRadius: normalize(38)}
 });
 export default styles;

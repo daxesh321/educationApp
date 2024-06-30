@@ -121,8 +121,9 @@ const styles = StyleSheet.create<Styles>({
 		padding: normalize(20),
 		borderRadius: normalize(5),
 		borderWidth: normalize(1),
-		borderColor: COLORS.GREEN,
-		flexDirection: "row"
+		borderColor: COLORS.PRIMARY_COLOR,
+		flexDirection: "row",
+
 	},
 	wrongOptionsContainer: {
 		backgroundColor: COLORS.LIGHT_PINK_10,

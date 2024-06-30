@@ -68,7 +68,8 @@ const styles = StyleSheet.create<Styles>({
 	activeTxt: {
 		fontSize: normalize(12),
 		color: COLORS.PRIMARY_COLOR,
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		textTransform:'capitalize'
 	},
 	titleTxt: {
 		fontSize: normalize(16),

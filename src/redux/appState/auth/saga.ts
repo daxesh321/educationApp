@@ -1,3 +1,4 @@
+
 import {call, put, select, takeLatest} from "redux-saga/effects";
 import {
 	setForgotPasswordError,
@@ -28,6 +29,7 @@ import {SCREENS} from "@shared/constant";
 import {HTTPS_STATUS_CODE} from "@services/serverErrorCode";
 import {showSnackbar} from "@shared/components/customSnackBar";
 import {PayloadAction} from "@reduxjs/toolkit";
+import { VerifyEmailState } from "./sliceModal";
 
 interface SendRequestOtpPayload {
 	mobileNo: string;
@@ -92,13 +94,13 @@ function* verifyRequestOtp(
 
 function* verifyRequestEmail(
 	action: PayloadAction<VerifyRequestEmailPayload>
-): Generator<object, void, RequestEmailPasswordResponse> {
+  ): Generator<object, void,  RequestEmailPasswordResponse> {
 	try {
 		const {userEmail, userPassword} = action.payload;
 		const verifyRequestEmailResponse: RequestEmailPasswordResponse = yield call(
 			authService.getVerifyEmail,
 			{userEmail, userPassword}
-		);	
+		);
 		if (verifyRequestEmailResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
 			const {result} = verifyRequestEmailResponse;
 			const id = result.facultyId || result.studentId;
@@ -108,9 +110,11 @@ function* verifyRequestEmail(
 			yield call(NavigatorService.reset, SCREENS.DASHBOARD);
 		}
 	} catch (error) {
-		yield put(setVerifyEmailError(error));
+	  yield put(setVerifyEmailError(error));
 	}
-}
+  }
+  
+  
 
 function* forgotPasswordRequest(
 	action: PayloadAction<ForgotPasswordRequestPayload>
@@ -136,7 +140,7 @@ function* forgotPasswordRequest(
 	}
 }
 
-function* requestSignOut(): Generator<object, void, RequestUserLogoutResponse> {
+function* requestSignOut(): Generator<object, void, any> {
 	try {
 		const verifyOtpToken = yield select(
 			(state: RootState) => state.authSlice?.verifyOtpData?.result?.accessToken

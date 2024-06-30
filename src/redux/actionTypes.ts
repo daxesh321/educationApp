@@ -34,10 +34,46 @@ enum FacultyActionTypes {
 	SET_FACULTY_DETAILS_DATA_ERROR = "faculty/setFacultyTDetailsError"
 }
 
+enum StudentActionTypes{
+	GET_STUDENT_TIMETABLE_DATA_REQUEST = "student/getStudentTimeTableRequest",
+	SET_STUDENT_TIMETABLE_DATA_RESPONSE = "student/setStudentTimeTableDataResponse",
+	SET_STUDENT_TIMETABLE_ERROR = "student/setStudentTimeTableError",
+
+	GET_STUDENT_DETAILS_DATA_REQUEST = "student/getStudentDetailsRequest",
+	SET_STUDENT_DETAILS_DATA_RESPONSE = "student/setStudentDetailsResponse",
+	SET_STUDENT_DETAILS_DATA_ERROR = "student/setStudentDetailsError",
+
+	GET_STUDENT_COURSE_DETAILS_DATA_REQUEST = "student/getStudentCourseDetailsRequest",
+	SET_STUDENT_COURSE_DETAILS_DATA_RESPONSE = "student/setStudentCourseDetailsResponse",
+	SET_STUDENT_COURSE_DETAILS_DATA_ERROR = "student/setStudentCourseDetailsError",
+
+	GET_STUDENT_PRACTICE_EXAM_LIST_REQUEST = "student/getStudentPracticeExamListRequest",
+	SET_STUDENT_PRACTICE_EXAM_LIST_RESPONSE = "student/setStudentPracticeExamListResponse",
+	SET_STUDENT_PRACTICE_EXAM_LIST_ERROR = "student/setStudentPracticeExamListError",
+
+	GET_STUDENT_ONLINE_EXAM_LIST_REQUEST = "student/getStudentOnlineExamListRequest",
+	SET_STUDENT_ONLINE_EXAM_LIST_RESPONSE = "student/setStudentOnlineExamListResponse",
+	SET_STUDENT_ONLINE_EXAM_LIST_ERROR = "student/setStudentOnlineExamListError",
+
+	GET_STUDENT_ONLINE_EXAM_SUBMIT_REQUEST = "student/getStudentOnlineExamSubmitRequest",
+	SET_STUDENT_ONLINE_EXAM_SUBMIT_RESPONSE = "student/setStudentOnlineExamSubmitResponse",
+	SET_STUDENT_ONLINE_EXAM_SUBMIT_ERROR = "student/setStudentOnlineExamSubmitError",
+
+	GET_UPDATE_STUDENT_ACADEMIC_DETAILS_REQUEST = "student/updateStudentAcademicDetailsDataRequest",
+	SET_STUDENT_ACADEMIC_DETAILS_RESPONSE = "student/setStudentAcademicDetailsDataResponse",
+	SET_STUDENT_ACADEMIC_DETAILS_ERROR = "student/setStudentAcademicDetailsDataError",
+
+}
+
 enum UserDataByIdActionTypes {
-	GET_USER_DATA_BY_ID_REQUEST = "user/getUserDataById",
-	SET_USER_DATA_BY_ID_RESPONSE = "user/setUserDataByIdResponse",
-	SET_USER_DATA_BY_ID_ERROR = "user/setUserDataByIdError"
+	SET_PROFILE_IMAGE_REQUEST = "user/uploadProfileImageRequest",
+	SET_PROFILE_IMAGE_RESPONSE = "user/setProfileImageResponse",
+	SET_PROFILE_IMAGE_ERROR = "user/setProfileImageError",
+
+	GET_PROFILE_IMAGE_URL_REQUEST = "user/getProfileImageUrlRequest",
+	SET_PROFILE_IMAGE_URL_RESPONSE = "user/setProfileImageUrlResponse",
+	SET_PROFILE_IMAGE_URL_ERROR = "user/setProfileImageUrlError"
+
 }
 enum ModalWrapperActionTypes {
 	GET_REQUEST_SHOW_MODAL = "modalWrapper/getRequestShowModal",
@@ -54,5 +90,6 @@ export {
 	ModalWrapperActionTypes,
 	LoaderWrapperActionTypes,
 	FacultyActionTypes,
-	UserDataByIdActionTypes
+	UserDataByIdActionTypes,
+	StudentActionTypes
 };

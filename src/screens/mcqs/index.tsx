@@ -1,154 +1,195 @@
-import React, {useState, memo} from "react";
+import React, {useState, memo, useEffect} from "react";
 import {
 	Text,
 	View,
 	TouchableOpacity,
 	FlatList,
-	ListRenderItem
-} from "react-native";
+	ListRenderItem} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import styles from "./styles";
-import {topics} from "@utils/mockdata";
 import CustomCheckBox from "@shared/components/customCheckBox";
 import {normalize} from "@utils/ResponsiveDimension";
-import NavigatorService from "@navigation/navigationService";
 import CustomButton from "@shared/components/customButton";
-import {SCREENS} from "@shared/constant";
 import localStrings from "@shared/localization";
 import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
+import {useDispatch, useSelector} from "react-redux";
+import {
+	getStudentCourseDetailsRequest,
+	getStudentPracticeExamListRequest
+} from "@redux/appState/student/slice";
+import {RootState} from "@redux/configureStore";
 
-interface CheckedSubtopicsType {
-	[key: string]: {[key: string]: boolean} & {allChecked?: boolean};
+interface Course {
+	studentCourseId: string;
+	courseFees: string;
+	courseName: string;
+	courseExamFormat: string[];
+	userStatus: string;
+	courseId: string;
+	area: string;
+	city: string;
+	batchEndDate: string;
+	totalModuleCount: number;
+	totalTopicCount: number;
+	totalDocumentCount: number;
+	totalVideoCount: number;
+	totalMCQCount?: number; // make this optional
+	paymentHistory: any[];
+	modules: Module[];
 }
 
+interface Module {
+	courseModuleId: string;
+	courseModuleName: string;
+	topics: Topic[];
+	topicCount: number;
+	documentCount: number;
+	videoCount: number;
+	mcqCount: number;
+}
+
+interface SelectedCourse {
+	courseModuleIds: string[];
+	courseModuleTopicIds: string[];
+}
+
+interface Topic {
+	courseModuleTopicId: string;
+	courseModuleTopicName: string;
+	courseDocumentUrls: string[];
+	courseVideoUrls: string[];
+}
 const Mcqs: React.FC = () => {
-	const [selectedTopic, setSelectedTopic] = useState<string | null>(null);
-	const [checkedSubtopics, setCheckedSubtopics] =
-		useState<CheckedSubtopicsType>({});
+	const dispatch = useDispatch();
 
-	const handleTopicPress = (topic: string) => {
-		setSelectedTopic(topic === selectedTopic ? null : topic);
-	};
+	useEffect(() => {
+		dispatch(getStudentCourseDetailsRequest());
+	}, [dispatch]);
+	
+	const courseDetailsData = useSelector(
+		(state: RootState) => state.studentSlice.studentCourseDetailsData.result
+	) as Course[];
 
-	const handleMainCheckboxPress = (topic: string) => {
-		setCheckedSubtopics(prevState => {
-			const newState: CheckedSubtopicsType = {...prevState};
-			const allChecked = !newState[topic]?.allChecked;
+	const [selectedItems, setSelectedItems] = useState<SelectedCourse>({
+		courseModuleIds: [] as string[],
+		courseModuleTopicIds: [] as string[]
+	});
 
-			if (allChecked) {
-				newState[topic] = {
-					allChecked,
-					...Object.fromEntries(
-						(topics[topic as keyof typeof topics] as string[]).map(subTopic => [
-							subTopic,
-							true
-						])
-					)
-				};
-			} else {
-				newState[topic] = {allChecked};
-			}
+	const handleTopicPress = (topic: string, module: Module) => {
+		const {courseModuleIds} = selectedItems;
+		const newModuleIds = courseModuleIds.includes(module.courseModuleId)
+			? courseModuleIds.filter(id => id !== module.courseModuleId)
+			: [...courseModuleIds, module.courseModuleId];
 
-			return newState;
+		setSelectedItems({
+			...selectedItems,
+			courseModuleIds: newModuleIds,
+			courseModuleTopicIds: []
 		});
 	};
 
-	const handleCheckBoxPress = (topic: string, subTopic?: string) => {
-		setCheckedSubtopics(prevState => {
-			const newState = {...prevState};
-			if (!newState[topic]) newState[topic] = {};
-			if (subTopic) {
-				newState[topic][subTopic] = !newState[topic][subTopic];
-			} else {
-				const allChecked = !newState[topic]?.allChecked;
-				newState[topic] = {
-					allChecked,
-					...Object.fromEntries(
-						(topics[topic as keyof typeof topics] as string[]).map(st => [
-							st,
-							allChecked
-						])
-					)
-				};
-			}
-			if (subTopic) {
-				newState[topic].allChecked = (
-					topics[topic as keyof typeof topics] as string[]
-				).every(st => newState[topic][st]);
-			}
-			return newState;
+	const handleMainCheckboxPress = (module: Module) => {
+		const allTopicIds = module.topics.map(topic => topic.courseModuleTopicId);
+		const {courseModuleTopicIds} = selectedItems;
+
+		setSelectedItems({
+			...selectedItems,
+			courseModuleTopicIds:
+				courseModuleTopicIds.length === allTopicIds.length ? [] : allTopicIds
+		});
+	};
+
+	const handleCheckBoxPress = (topic: Topic, module: Module) => {
+		const {courseModuleTopicIds} = selectedItems;
+		const newTopicIds = courseModuleTopicIds.includes(topic.courseModuleTopicId)
+			? courseModuleTopicIds.filter(id => id !== topic.courseModuleTopicId)
+			: [...courseModuleTopicIds, topic.courseModuleTopicId];
+
+		setSelectedItems({
+			...selectedItems,
+			courseModuleTopicIds: newTopicIds
 		});
 	};
 
 	const renderSubtopics = ({
-		item: subTopic,
-		topic
+		item: topic,
+		module
 	}: {
-		item: string;
-		topic: string;
+		item: Topic;
+		module: Module;
 	}) => (
-		<View key={subTopic} style={styles.subTopicContainer}>
-			<Text style={styles.subTopicText}>{subTopic}</Text>
+		<View key={topic.courseModuleTopicId} style={styles.subTopicContainer}>
+			<Text style={styles.subTopicText}>{topic.courseModuleTopicName}</Text>
 			<CustomCheckBox
-				isChecked={checkedSubtopics[topic]?.[subTopic] || false}
-				onPress={() => handleCheckBoxPress(topic, subTopic)}
+				isChecked={selectedItems.courseModuleTopicIds.includes(
+					topic.courseModuleTopicId
+				)}
+				onPress={() => handleCheckBoxPress(topic, module)}
 			/>
 		</View>
 	);
 
-	const renderTopics: ListRenderItem<string> = ({item: topic}) => (
-		<View key={topic}>
+	const renderTopics: ListRenderItem<Module> = ({item: module}) => (
+		<View key={module.courseModuleName}>
 			<View style={styles.topicHeader}>
 				<TouchableOpacity
-					onPress={() => handleTopicPress(topic)}
+					onPress={() => handleTopicPress(module.courseModuleName, module)}
 					style={styles.topicContainer}>
 					<SvgIcons.COURSE_LIST_ICON
 						height={normalize(10)}
 						width={normalize(20)}
 						style={
-							selectedTopic === topic ? styles.listIcon : styles.selectedIcon
+							selectedItems.courseModuleIds.includes(module.courseModuleId)
+								? styles.listIcon
+								: styles.selectedIcon
 						}
 					/>
-
-					<Text style={styles.topicText}>{topic}</Text>
+					<Text style={styles.topicText}>{module.courseModuleName}</Text>
 				</TouchableOpacity>
 				<CustomCheckBox
-					isChecked={checkedSubtopics[topic]?.allChecked || false}
-					onPress={() => handleMainCheckboxPress(topic)}
+					isChecked={
+						selectedItems.courseModuleIds.includes(module.courseModuleId) &&
+						selectedItems.courseModuleTopicIds.length === module.topics.length
+					}
+					onPress={() => handleMainCheckboxPress(module)}
 				/>
 			</View>
-			{selectedTopic === topic && (
+			{selectedItems.courseModuleIds.includes(module.courseModuleId) && (
 				<FlatList
-					data={topics[topic as keyof typeof topics]}
-					renderItem={({item}) => renderSubtopics({item, topic})}
-					keyExtractor={subTopic => subTopic}
+					data={module.topics}
+					renderItem={({item}) => renderSubtopics({item, module})}
+					keyExtractor={topic => topic.courseModuleTopicId}
 					style={styles.subTopicList}
 				/>
 			)}
 		</View>
 	);
 
+	const handleStartPractice = () => {
+		dispatch(getStudentPracticeExamListRequest(selectedItems))
+	};
+
 	return (
 		<SafeAreaView style={styles.conatiner}>
-			<AppPlaceholderIcon/>
-				<Text style={styles.headerText}>{localStrings.mcqs.mcq}</Text>
-				<View style={styles.moduleContainer}>
-					<Text style={styles.allModulesText}>
-						{localStrings.mcqs.allModules}
-					</Text>
-					<FlatList
-						data={Object.keys(topics)}
-						renderItem={renderTopics}
-						keyExtractor={topic => topic}
-					/>
-				</View>
-				<CustomButton
-					title={localStrings.mcqs.startPractice}
-					btnStyle={styles.startBtn}
-					onPress={() => NavigatorService.navigate(SCREENS.MCQ_EXAM)}
-					txtStyle={styles.startTxt}
+			<AppPlaceholderIcon />
+			<Text style={styles.headerText}>{localStrings.mcqs.mcq}</Text>
+			<View style={styles.moduleContainer}>
+				<Text style={styles.allModulesText}>
+					{localStrings.mcqs.allModules}
+				</Text>
+				<FlatList
+					data={courseDetailsData.flatMap(course => course.modules)}
+					renderItem={renderTopics}
+					keyExtractor={module => module.courseModuleId}
 				/>
+			</View>
+			<CustomButton
+				title={localStrings.mcqs.startPractice}
+				btnStyle={styles.startBtn}
+				onPress={handleStartPractice}
+				txtStyle={styles.startTxt}
+			/>
 		</SafeAreaView>
 	);
 };

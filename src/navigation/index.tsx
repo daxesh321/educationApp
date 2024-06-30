@@ -13,7 +13,6 @@ import ForgotPassword from "@screens/auth/forgotPassword";
 import NavigationService from "@navigation/navigationService";
 import {useSelector} from "react-redux";
 import {RootState} from "@redux/configureStore";
-import Dashboard from "@screens/dashboard";
 import AdminDashboard from "@screens/dashboard/adminDashboard";
 import StudentDashboard from "@screens/dashboard/studentDashboard";
 import FacultyDashboard from "@screens/dashboard/facultyDashboard";
@@ -23,6 +22,8 @@ import Course from "@screens/course";
 import McqExam from "@screens/mcqsExam";
 import OnlineMcqExam from "@screens/onlineExam";
 import Attendance from "@screens/attendance";
+import StudentAcademicDetails from "@screens/studentAcademicDetails";
+import StudentWorkExperience from "@screens/studentWorkExperience";
 
 export type RootStackParamList = {
 	LoginOtp: undefined;
@@ -41,6 +42,8 @@ export type RootStackParamList = {
 	McqExam:undefined;
 	OnlineMcqExam:undefined;
 	Attendance:undefined
+	StudentAcademicDetails:undefined;
+	StudentWorkExperience:undefined
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -109,6 +112,14 @@ const Navigation = () => {
 					<Stack.Screen
 					name={SCREENS.ATTENDANCE_SCREEN}
 					component={Attendance}
+				/>
+				<Stack.Screen
+					name={SCREENS.STUNDET_DETAILS}
+					component={StudentAcademicDetails}
+				/>
+<Stack.Screen
+					name={SCREENS.STUDENT_WORK_EXPERIENCE}
+					component={StudentWorkExperience}
 				/>
 			</Stack.Navigator>
 		</NavigationContainer>

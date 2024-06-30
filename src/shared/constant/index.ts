@@ -22,7 +22,9 @@ export enum SCREENS {
 	STUDENT_FEES="StudentFees",
 	SELECT_MODULE="SelectModule",
 	MCQ_EXAM="McqExam",
-	ONLINE_MCQ_EXAM="OnlineMcqExam"
+	ONLINE_MCQ_EXAM="OnlineMcqExam",
+	STUNDET_DETAILS="StudentAcademicDetails",
+	STUDENT_WORK_EXPERIENCE="StudentWorkExperience"
 }
 
 export const TAB_BAR_ICON = {

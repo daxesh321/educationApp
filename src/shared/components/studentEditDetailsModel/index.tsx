@@ -1,6 +1,5 @@
-import React, {useState, useEffect} from "react";
+import React, {useState} from "react";
 import {
-	Alert,
 	Modal,
 	ScrollView,
 	Text,
@@ -14,21 +13,23 @@ import keyboardAwareFunc from "../keyboardAware";
 import CustomTextInput from "../customTextInput";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import {normalize} from "@utils/ResponsiveDimension";
+import localStrings from "@shared/localization";
 
 interface AcademicDetails {
+	studentAcademicId?: string;
 	degree: string;
-	schoolName: string;
+	institution: string;
 	stream: string;
 	completionYear: string;
 	percentage: string;
 }
-
 interface Props {
 	visible: boolean;
-	academicInfo: AcademicDetails;
+	academicInfo: any;
 	onSave: (academicDetails: AcademicDetails) => void;
 	onClose: () => void;
 	onPressOutside: () => void;
+	title: string;
 }
 
 const StudentEditDetailsModel: React.FC<Props> = ({
@@ -36,51 +37,41 @@ const StudentEditDetailsModel: React.FC<Props> = ({
 	academicInfo,
 	onSave,
 	onClose,
-	onPressOutside
+	onPressOutside,
+	title
 }) => {
 	const [degree, setDegree] = useState(academicInfo.degree);
-	const [schoolName, setSchoolName] = useState(academicInfo.schoolName);
+	const [institution, setInstitutionName] = useState(academicInfo.institution);
 	const [stream, setStream] = useState(academicInfo.stream);
 	const [completionYear, setCompletionYear] = useState(
 		academicInfo.completionYear
 	);
 	const [percentage, setPercentage] = useState(academicInfo.percentage);
 
-	useEffect(() => {
-		if (visible) {
-			setDegree(academicInfo.degree);
-			setSchoolName(academicInfo.schoolName);
-			setStream(academicInfo.stream);
-			setCompletionYear(academicInfo.completionYear);
-			setPercentage(academicInfo.percentage);
-		}
-	}, [visible, academicInfo]);
-
 	const handleSave = () => {
-		if (!degree || !schoolName || !stream || !completionYear || !percentage) {
-			Alert.alert("Error", "Please enter all details");
-			return;
-		}
-
-		const newAcademicInfo: AcademicDetails = {
+		const obj = {
 			degree,
-			schoolName,
+			institution,
 			stream,
 			completionYear,
-			percentage
+			percentage,
+			studentAcademicId: academicInfo.studentAcademicId
 		};
-
-		onSave(newAcademicInfo);
+		onSave(obj);
 	};
 
 	return (
-		<Modal onRequestClose={onPressOutside} animationType="slide" visible={visible} transparent>
+		<Modal
+			onRequestClose={onPressOutside}
+			animationType="slide"
+			visible={visible}
+			transparent>
 			<TouchableWithoutFeedback onPress={onPressOutside}>
 				<View style={styles.modalContainer}>
 					<TouchableWithoutFeedback>
 						<View style={styles.modalContent}>
 							<View style={styles.headerContainer}>
-								<Text style={styles.modalTitle}>Edit Acedemic Details</Text>
+								<Text style={styles.modalTitle}>{title}</Text>
 								<TouchableOpacity onPress={onClose}>
 									<SvgIcons.CROSS_ICON
 										height={normalize(20)}
@@ -89,49 +80,61 @@ const StudentEditDetailsModel: React.FC<Props> = ({
 								</TouchableOpacity>
 							</View>
 							<ScrollView contentContainerStyle={styles.scrollContainer}>
-								<Text style={styles.titleTxt}>Degree</Text>
+								<Text style={styles.titleTxt}>
+									{localStrings.studentEditDetailsModel.degree}
+								</Text>
 								<CustomTextInput
 									inputContainer={styles.textInputContainer}
 									textInputContainer={styles.textInputContainer}
 									inputMainContainerStyle={styles.inputContainer}
-									placeholder="Degree"
+									placeholder={localStrings.studentEditDetailsModel.degree}
 									onChangeText={text => setDegree(text)}
 									value={degree}
 								/>
-								<Text style={styles.titleTxt}>School Name</Text>
+								<Text style={styles.titleTxt}>
+									{localStrings.studentEditDetailsModel.schoolName}
+								</Text>
 								<CustomTextInput
 									inputContainer={styles.textInputContainer}
 									textInputContainer={styles.textInputContainer}
 									inputMainContainerStyle={styles.inputContainer}
-									placeholder="School Name"
-									onChangeText={text => setSchoolName(text)}
-									value={schoolName}
+									placeholder={localStrings.studentEditDetailsModel.schoolName}
+									onChangeText={text => setInstitutionName(text)}
+									value={institution}
 								/>
-								<Text style={styles.titleTxt}>Stream</Text>
+								<Text style={styles.titleTxt}>
+									{localStrings.studentEditDetailsModel.stream}
+								</Text>
 
 								<CustomTextInput
 									inputContainer={styles.textInputContainer}
 									textInputContainer={styles.textInputContainer}
 									inputMainContainerStyle={styles.inputContainer}
-									placeholder="Stream"
+									placeholder={localStrings.studentEditDetailsModel.stream}
 									onChangeText={text => setStream(text)}
 									value={stream}
 								/>
-								<Text style={styles.titleTxt}>Completion Year</Text>
+								<Text style={styles.titleTxt}>
+									{localStrings.studentEditDetailsModel.completionYear}
+								</Text>
 								<CustomTextInput
 									inputContainer={styles.textInputContainer}
 									textInputContainer={styles.textInputContainer}
 									inputMainContainerStyle={styles.inputContainer}
-									placeholder="Completion Year"
+									placeholder={
+										localStrings.studentEditDetailsModel.completionYear
+									}
 									onChangeText={text => setCompletionYear(text)}
 									value={completionYear}
 								/>
-								<Text style={styles.titleTxt}>Percentage</Text>
+								<Text style={styles.titleTxt}>
+									{localStrings.studentEditDetailsModel.percentage}
+								</Text>
 								<CustomTextInput
 									inputContainer={styles.textInputContainer}
 									textInputContainer={styles.textInputContainer}
 									inputMainContainerStyle={styles.inputContainer}
-									placeholder="Percentage"
+									placeholder={localStrings.studentEditDetailsModel.percentage}
 									onChangeText={text => setPercentage(text)}
 									value={percentage}
 								/>
@@ -139,7 +142,7 @@ const StudentEditDetailsModel: React.FC<Props> = ({
 									onPress={handleSave}
 									txtStyle={styles.saveButtonText}
 									btnStyle={styles.saveButton}
-									title="Save"
+									title={localStrings.studentEditDetailsModel.save}
 								/>
 							</ScrollView>
 						</View>

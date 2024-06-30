@@ -11,7 +11,7 @@ const sagaMiddleware: SagaMiddleware<object> = createSagaMiddleware();
 // Persist Configuration
 const persistConfig = {
   key: 'root',
-  storage: EncryptedStorage,
+  storage: EncryptedStorage
 };
 
 // Create Persisted Reducer

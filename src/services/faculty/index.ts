@@ -2,7 +2,20 @@ import {requestHeader} from "@services/requestHeader";
 import {REQUEST_METHOD, requestService} from "@services/requestService";
 import {API_URL} from "@shared/constant/apiConstants";
 
-const getfacultyTimeTable = async (payload: any) => {
+interface facultyTimeTablePayload {
+	facultyId: string;
+}
+
+interface facultyAttendanceListPayload {
+	facultyId: string;
+	timeTableId: string;
+}
+
+interface facultyDetailsPayload {
+	facultyId: string;
+}
+
+const getfacultyTimeTable = async (payload: facultyTimeTablePayload) => {
 	return new Promise(async (resolve, reject) => {
 		const facultyId = payload.facultyId;
 		const request = {
@@ -21,10 +34,12 @@ const getfacultyTimeTable = async (payload: any) => {
 	});
 };
 
-const getfacultyAttendanceList = async (payload: any) => {
+const getfacultyAttendanceList = async (
+	payload: facultyAttendanceListPayload
+) => {
 	return new Promise(async (resolve, reject) => {
 		const facultyId = payload.facultyId;
-		const timeTableId= payload.timeTableId
+		const timeTableId = payload.timeTableId;
 		const request = {
 			method: REQUEST_METHOD.GET,
 			headers: requestHeader.applicationJsonWithoutToken()
@@ -41,7 +56,7 @@ const getfacultyAttendanceList = async (payload: any) => {
 	});
 };
 
-const getfacultyDetails = async (payload: any) => {
+const getfacultyDetails = async (payload: facultyDetailsPayload) => {
 	return new Promise(async (resolve, reject) => {
 		const facultyId = payload.facultyId;
 		const request = {
@@ -49,26 +64,6 @@ const getfacultyDetails = async (payload: any) => {
 			headers: requestHeader.applicationJsonWithoutToken()
 		};
 		const URL = `${API_URL.FACULTY_DETAILS}${facultyId}`;
-		return requestService
-			.callServiceApi(URL, request)
-			.then(response => {
-				resolve(response);
-			})
-			.catch(error => {
-				reject(error);
-			});
-	});
-};
-
-
-const setStudentAttendanceList = async (payload: any) => {
-	return new Promise(async (resolve, reject) => {
-		const facultyId = payload.facultyId;
-		const request = {
-			method: REQUEST_METHOD.POST,
-			headers: requestHeader.applicationJsonWithoutToken()
-		};
-		const URL = `${API_URL.STUDENT_ATTDENDANCE_LIST}`;
 		return requestService
 			.callServiceApi(URL, request)
 			.then(response => {

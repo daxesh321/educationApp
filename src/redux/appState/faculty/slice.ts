@@ -197,7 +197,7 @@ export const facultySlice = createSlice({
 			state.facultyDetailsData = action.payload;
 			state.facultyDetailsError = facultyInitialState.facultyDetailsError;
 		},
-		setFacultyTDetailsError: (state, action) => {
+		setFacultyDetailsError: (state, action) => {
 			state.facultyDetailsLoading = false;
 			state.facultyDetailsError = action.payload;
 		}
@@ -213,6 +213,7 @@ export const {
 	setFacultyAttendanceListResponse,
 	getFacultyDetailsRequest,
 	setFacultyDetailsResponse,
-	setFacultyTDetailsError
+	setFacultyDetailsError,
+	
 } = facultySlice.actions;
 export default facultySlice.reducer;

@@ -3,5 +3,6 @@ export enum SLICE_NAME {
 	MODAL_WRAPPER = "modalWrapper",
 	LOADER_WRAPPER = "loaderWrapper",
 	FACULTY = "faculty",
-	USER = 'user'
+	USER = 'user',
+	STUDENT='student'
 }

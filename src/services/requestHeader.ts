@@ -28,9 +28,8 @@ const applicationJsonWithoutToken = () => ({
 	"content-type": ACCEPT_SERVICE.APPLICATION_JSON
 });
 
-const multiPartData = (authToken: string) => ({
+const multiPartData = () => ({
 	Accept: ACCEPT_SERVICE.APPLICATION_JSON,
-	authorization: authToken,
 	"Content-type": ACCEPT_SERVICE.MULTIPART_DATA
 });
 

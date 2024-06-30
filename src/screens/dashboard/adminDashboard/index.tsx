@@ -70,7 +70,7 @@ const LectureItem = ({item}: any) => {
 	);
 };
 
-const StudentDashboard = () => {
+const AdminDashboard = () => {
 	const [selectedItem, setSelectedItem] = useState<string>("");
 	const [isDatePickerVisible, setIsDatePickerVisible] =
 		useState<boolean>(false);
@@ -219,4 +219,4 @@ const StudentDashboard = () => {
 	);
 };
 
-export default memo(StudentDashboard);
+export default memo(AdminDashboard);

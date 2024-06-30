@@ -1,16 +1,19 @@
 import {COLORS} from "@shared/theme/colors";
 import {FONT_FAMILY} from "@shared/theme/fontFamily";
 import {normalize} from "@utils/ResponsiveDimension";
-import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from "react-native";
+import {StyleSheet, TextStyle, ViewStyle} from "react-native";
 
 interface Styles {
 	conatiner: ViewStyle;
 	titleTxt: TextStyle;
 	detailsContainer: ViewStyle;
 	nameTxt: TextStyle;
+	descriptionNameTxt: TextStyle;
 	valueTxt: TextStyle;
 	detailContainer: ViewStyle;
-	editIcon:ImageStyle
+	detailTxt: TextStyle;
+	roundContainer: ViewStyle;
+	editContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -43,16 +46,35 @@ const styles = StyleSheet.create<Styles>({
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
 		color: COLORS.GRAY20
 	},
+	descriptionNameTxt: {
+		fontSize: normalize(13),
+		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
+		color: COLORS.GRAY20,
+		marginBottom:normalize(10)
+	},
 	valueTxt: {
 		fontSize: normalize(14),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		color: COLORS.BLACK
 	},
-	editIcon: {
+	detailTxt: {
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		fontSize: normalize(15),
+		color: COLORS.PRIMARY_COLOR,
+		marginBottom: normalize(10)
+	},
+	roundContainer: {
+		borderWidth: 0.5,
+		padding: normalize(10),
+		borderRadius: normalize(5),
+		borderColor: COLORS.PRIMARY_COLOR
+	},
+	editContainer: {
+		alignItems: "center",
+		justifyContent: "center",
 		position: "absolute",
-		right: normalize(10),
-		top: normalize(20),
-		alignSelf: "center"
+		right: 0,
+		top: -5
 	}
 });
 export default styles;

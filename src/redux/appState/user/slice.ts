@@ -1,69 +1,99 @@
 import {createSlice} from "@reduxjs/toolkit";
 import {SLICE_NAME} from "@redux/rootSliceName";
-import {ErrorsState, UserDataByIdResponse} from "./sliceModel";
+import {ErrorsState, ProfileImageRequestData, ProfileImageUrlData} from "./sliceModel";
 
 export interface UserInitialState {
-	getUserIdData: UserDataByIdResponse;
-	getUserIdLoading: boolean;
-	getUserIdError: ErrorsState;
+	profileImageRequestData: ProfileImageRequestData;
+	profileImageRequestLoading: boolean;
+	profileImageRequestError: ErrorsState;
+
+	getProfileImageUrl: ProfileImageUrlData;
+	getProfileImageUrlLoading: boolean;
+	getProfileImageUrlError: ErrorsState;
 }
 
 const userInitialState: UserInitialState = {
-	getUserIdData: {
-		status: true,
-		code: 200,
+	profileImageRequestData: {
+		status: false,
+		code: 0,
 		message: "",
 		result: {
-			user: {
-				user_id: "",
-				areaId: "",
-				cityId: "",
-				stateId: "",
-				branchId: null,
-				role_id: "",
-				userName: "",
-				userEmail: "",
-				userPhone: "",
-				userAddress1: "",
-				userAddress2: "",
-				userPhoto: null,
-				userBirthDate: null,
-				userGender: null,
-				userStatus: ""
-			},
-			faculty: {
-				faculty_id: ""
+			file: {
+				fieldname: "",
+				originalname: "",
+				encoding: "",
+				mimetype: "",
+				destination: "",
+				filename: "",
+				path: "",
+				size: 0
 			}
 		}
 	},
-	getUserIdLoading: false,
-	getUserIdError: {
+	profileImageRequestError: {
 		message: "",
 		code: 0,
 		errorData: {}
-	}
+	},
+	profileImageRequestLoading: false,
+
+	getProfileImageUrl: {
+		status: false,
+		code: 0,
+		message: "",
+		result: {
+			userPhotoUrl: ""
+		}
+	},
+	getProfileImageUrlError: {
+		message: "",
+		code: 0,
+		errorData: {}
+	},
+	getProfileImageUrlLoading: false
 };
 
 export const userSlice = createSlice({
 	name: SLICE_NAME.USER,
 	initialState: userInitialState,
 	reducers: {
-		getUserDataById: (state, action) => {
-			state.getUserIdLoading = true;
-			state.getUserIdError = userInitialState.getUserIdError;
+		uploadProfileImageRequest: (state, action) => {
+			state.profileImageRequestLoading = true;
+			state.profileImageRequestError =
+				userInitialState.profileImageRequestError;
 		},
-		setUserDataByIdResponse: (state, action) => {
-			state.getUserIdLoading = false;
-			state.getUserIdData = action.payload;
-			state.getUserIdError = userInitialState.getUserIdError;
+		setProfileImageResponse: (state, action) => {
+			state.profileImageRequestLoading = false;
+			state.profileImageRequestData = action.payload;
+			state.profileImageRequestError =
+				userInitialState.profileImageRequestError;
 		},
-		setUserDataByIdError: (state, action) => {
-			state.getUserIdLoading = false;
-			state.getUserIdError = action.payload;
+		setProfileImageError: (state, action) => {
+			state.profileImageRequestLoading = false;
+			state.profileImageRequestError = action.payload;
+		},
+		getProfileImageUrlRequest: state => {
+			state.getProfileImageUrlLoading = true;
+			state.getProfileImageUrlError = userInitialState.getProfileImageUrlError;
+		},
+		setProfileImageUrlResponse: (state, action) => {
+			state.getProfileImageUrlLoading = false;
+			state.getProfileImageUrl = action.payload;
+			state.getProfileImageUrlError = userInitialState.getProfileImageUrlError;
+		},
+		setProfileImageUrlError: (state, action) => {
+			state.getProfileImageUrlLoading = false;
+			state.getProfileImageUrlError = action.payload;
 		}
 	}
 });
 
-export const {getUserDataById, setUserDataByIdResponse, setUserDataByIdError} =
-	userSlice.actions;
+export const {
+	uploadProfileImageRequest,
+	setProfileImageError,
+	setProfileImageResponse,
+	getProfileImageUrlRequest,
+	setProfileImageUrlError,
+	setProfileImageUrlResponse
+} = userSlice.actions;
 export default userSlice.reducer;

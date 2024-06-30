@@ -1,8 +1,8 @@
-import React, {memo, useEffect, useRef, useState} from "react";
+import React, {useCallback, useEffect, useRef, useState} from "react";
 import {FlatList, Image, Text, TouchableOpacity, View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import styles from "./styles";
-import {useDispatch} from "react-redux";
+import {useDispatch, useSelector} from "react-redux";
 import {EVENT_TYPE, SCREENS} from "@shared/constant";
 import localStrings from "@shared/localization";
 import {Asset} from "@assets/images";
@@ -21,13 +21,159 @@ import moment from "moment";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import {normalize} from "@utils/ResponsiveDimension";
 import CalenderComponet from "@shared/components/calenderComponent";
-import {StudentTimeTableData} from "@utils/mockdata";
 import NavigatorService from "@navigation/navigationService";
 import ListEmptyContainer from "@shared/components/listEmptyContainer";
 import ListSeparatorContainer from "@shared/components/listSeparator";
 import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
+import {getStudentOnlineExamListRequest, getStudentTimeTableRequest} from "@redux/appState/student/slice";
+import {RootState} from "@redux/configureStore";
+import {useFocusEffect} from "@react-navigation/native";
 
-const LectureItem = ({item}: any) => {
+interface Batch {
+	batchId: string;
+	batchNo: string;
+}
+
+interface Area {
+	area_id: string;
+	area_name: string;
+	city_id: string;
+}
+
+interface City {
+	city_id: string;
+	city_name: string;
+	state_id: string;
+}
+
+interface State {
+	state_id: string;
+	state_name: string;
+}
+
+interface Branch {
+	branchId: string;
+	branchName: string;
+	area: Area;
+	city: City;
+	state: State;
+}
+
+interface BranchClassroom {
+	branchClassroomId: string;
+	className: string;
+	classNo: number;
+}
+
+interface CourseDetails {
+	courseId: string;
+	courseName: string;
+	course_exam_format: string[][]; // Adjust this type based on actual data structure
+}
+
+interface CourseModule {
+	courseModuleId: string;
+	courseModuleName: string;
+}
+
+interface listPayload {
+	lectureTimeTableId: string;
+	type: string;
+	facultyId: string;
+	startTime: string;
+	endTime: string;
+	date: string;
+	branch: {
+		branchId: string;
+		branchName: string;
+		state: {
+			state_id: string;
+			state_name: string;
+		};
+		city: {
+			city_id: string;
+			city_name: string;
+			state_id: string;
+		};
+		area: {
+			area_id: string;
+			area_name: string;
+			city_id: string;
+		};
+	};
+	course_modules_topic: {
+		course_document_urls: Array<object>;
+		course_video_urls: Array<object>;
+		topicId: string;
+		topicName: string;
+		courseDetails: {
+			course_exam_format: Array<string>;
+			courseName: string;
+			courseId: string;
+		};
+		course_module: {
+			courseModuleName: string;
+			courseModuleId: string;
+		};
+	};
+	branch_classroom: {
+		branchClassroomId: string;
+		classNo: 1;
+		className: string;
+	};
+	batch: {
+		batchId: string;
+		batchNo: string;
+	};
+	courseModulesCount: number;
+	courseModuleTopicsCount: number;
+	documentUrlsCount: number;
+	videoUrlsCount: number;
+}
+
+interface CourseModuleTopicsCount {
+	courseModulesCount: number;
+	courseModuleTopicsCount: number;
+	course_modules_topic: {
+		courseDetails: CourseDetails;
+		course_module: CourseModule;
+		topicId: string;
+		topicName: string;
+		course_document_urls: string[]; // Adjust based on actual data structure
+		course_video_urls: string[]; // Adjust based on actual data structure
+	};
+}
+
+interface LectureItemProps {
+	item: {
+		lectureTimeTableId: string;
+		type: string;
+		date: Date;
+		startTime: string;
+		endTime: string;
+		facultyId: string;
+		branch: Branch;
+		batch: Batch;
+		branch_classroom: BranchClassroom;
+		documentUrlsCount: number;
+		videoUrlsCount: number;
+		course_modules_topic: {
+			courseDetails: CourseDetails;
+			course_module: CourseModule;
+			topicId: string;
+			topicName: string;
+			course_document_urls: string[]; // Adjust based on actual data structure
+			course_video_urls: string[]; // Adjust based on actual data structure
+		};
+		courseModuleTopicsCount: CourseModuleTopicsCount;
+	};
+	onPresStartExam: () => void;
+}
+
+const LectureItem: React.FC<LectureItemProps> = ({
+	item,
+	onPresStartExam
+}: LectureItemProps) => {
 	return (
 		<View style={styles.eventContainer}>
 			<View style={styles.eventTimeContainer}>
@@ -61,7 +207,7 @@ const LectureItem = ({item}: any) => {
 			{item.type && item.type !== EVENT_TYPE.LECTURE && (
 				<TouchableOpacity
 					style={styles.attendanceConatiner}
-					onPress={() => NavigatorService.navigate(SCREENS.ONLINE_MCQ_EXAM)}>
+					onPress={onPresStartExam}>
 					<Text style={styles.attendanceTxt}>
 						{localStrings.dashBoard.startExam}
 					</Text>
@@ -77,6 +223,17 @@ const StudentDashboard = () => {
 		useState<boolean>(false);
 	const [selectedDate, setSelectedDate] = useState<Date>(new Date());
 	const dispatch = useDispatch();
+
+	const studentTimeTableData = useSelector(
+		(state: RootState) => state.studentSlice?.studentTimeTableData?.result
+	);
+
+	useFocusEffect(
+		useCallback(() => {
+			dispatch(getStudentTimeTableRequest());
+		}, [])
+	);
+
 	const eventsMonthData = getDaysArray(
 		moment(selectedDate).format(DATE_FORMAT.MMM).toUpperCase(),
 		moment(selectedDate).format(DATE_FORMAT.YYYY).toUpperCase()
@@ -87,8 +244,7 @@ const StudentDashboard = () => {
 	);
 	const flatlistRef = useRef<FlatList>(null);
 
-	const [list, setList] = useState<Array<object>>(StudentTimeTableData);
-
+	const [list, setList] = useState<any>(studentTimeTableData);
 	useEffect(() => {
 		if (currentDate) {
 			const index = eventsMonthData.indexOf(currentDate);
@@ -100,7 +256,7 @@ const StudentDashboard = () => {
 	}, [currentDate]);
 
 	useEffect(() => {
-		const filteredData = StudentTimeTableData.filter(
+		const filteredData = studentTimeTableData.filter(
 			(item: any) =>
 				moment(item.date).format(DATE_FORMAT.YYYY_MM_DD) === selectedItem
 		);
@@ -119,7 +275,6 @@ const StudentDashboard = () => {
 				}}
 				style={styles.monthConatiner}>
 				<Text style={styles.monthDayTxt}>{day}</Text>
-
 				<View
 					style={
 						isSelected
@@ -149,7 +304,7 @@ const StudentDashboard = () => {
 	return (
 		<View style={styles.conatiner}>
 			<SafeAreaView style={styles.headerContainer}>
-			<AppPlaceholderIcon/>
+				<AppPlaceholderIcon />
 				<View style={styles.iconContainer}>
 					<SvgIcons.APP_NEW_LOGO
 						height={normalize(51)}
@@ -158,7 +313,10 @@ const StudentDashboard = () => {
 					<TouchableOpacity
 						style={styles.profileIconContainer}
 						onPress={() => NavigatorService.navigate(SCREENS.STUDENT_PROFILE)}>
-						<Image source={Asset.AVATAR} style={styles.profileIcon} />
+						<SvgIcons.PROFILE_USER_ICON
+								height={normalize(38)}
+								width={normalize(38)}
+							/>
 					</TouchableOpacity>
 				</View>
 				<View style={styles.monthMainConatiner}>
@@ -199,13 +357,21 @@ const StudentDashboard = () => {
 					{localStrings.dashBoard.todaySchedule}
 				</Text>
 				<FlatList
-					ListEmptyComponent={() => <ListEmptyContainer/>}
+					ListEmptyComponent={() => <ListEmptyContainer />}
 					contentContainerStyle={styles.contentContainer}
 					showsVerticalScrollIndicator={false}
 					data={list}
-					ItemSeparatorComponent={() => <ListSeparatorContainer/>}
+					ItemSeparatorComponent={() => <ListSeparatorContainer />}
 					keyExtractor={(item, index) => index.toString()}
-					renderItem={({item}) => <LectureItem item={item} />}
+					renderItem={({item}: any) => (
+						<LectureItem
+							onPresStartExam={() => {
+								dispatch(getStudentOnlineExamListRequest({timetableId:item.lectureTimeTableId}))
+								
+							}}
+							item={item}
+						/>
+					)}
 				/>
 			</View>
 			<CalenderComponet
@@ -221,4 +387,4 @@ const StudentDashboard = () => {
 	);
 };
 
-export default memo(StudentDashboard);
+export default StudentDashboard;

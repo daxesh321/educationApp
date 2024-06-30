@@ -1,8 +1,8 @@
 import React, {memo} from "react";
 import {Text, TouchableOpacity, View} from "react-native";
 import styles from "./styles";
-import { normalize } from "@utils/ResponsiveDimension";
-import { SvgIcons } from "@assets/svg/svgIcons";
+import {normalize} from "@utils/ResponsiveDimension";
+import {SvgIcons} from "@assets/svg/svgIcons";
 
 interface ProfileDetailsComponentProps {
 	title?: string;
@@ -17,11 +17,11 @@ interface ProfileDetailsComponentProps {
 	isTitle?: boolean;
 	isExtraDetails?: boolean;
 	isDescription?: boolean;
-	key5?:string,
-	value5?:string,
-	additionalKey?:boolean;
-	EditIcon?:boolean;
-	onPress?: ()=>void
+	key5?: string;
+	value5?: string;
+	additionalKey?: boolean;
+	isEditIcon?: boolean;
+	onPressEdit?: () => void;
 }
 
 const ProfileDetailsComponent: React.FC<ProfileDetailsComponentProps> = ({
@@ -39,21 +39,26 @@ const ProfileDetailsComponent: React.FC<ProfileDetailsComponentProps> = ({
 	isDescription,
 	key5,
 	value5,
-	EditIcon,
+	isEditIcon,
 	additionalKey,
-	onPress
+	onPressEdit
 }) => {
 	return (
 		<View style={styles.conatiner}>
+			{isEditIcon && (
+				<TouchableOpacity onPress={onPressEdit} style={styles.editContainer}>
+					<SvgIcons.EDIT_ICON height={normalize(18)} width={normalize(18)} />
+				</TouchableOpacity>
+			)}
 			{isTitle && <Text style={styles.titleTxt}>{title}</Text>}
-			{EditIcon&&
-			<TouchableOpacity onPress={onPress} style={styles.editIcon}>
-	<SvgIcons.EDIT_ICON height={normalize(16)} width={normalize(15)} />
-			</TouchableOpacity>}
-		
 			<View
-				style={isDescription?styles.detailContainer:styles.detailsContainer}>
-				<Text style={[styles.nameTxt,{marginBottom:isDescription?normalize(10):normalize(0)}]}>{key1}</Text>
+				style={
+					isDescription ? styles.detailContainer : styles.detailsContainer
+				}>
+				<Text
+					style={isDescription ? styles.descriptionNameTxt : styles.nameTxt}>
+					{key1}
+				</Text>
 				<Text style={styles.valueTxt}>{value1}</Text>
 			</View>
 			<View style={styles.detailsContainer}>
@@ -64,17 +69,19 @@ const ProfileDetailsComponent: React.FC<ProfileDetailsComponentProps> = ({
 				<Text style={styles.nameTxt}>{key3}</Text>
 				<Text style={styles.valueTxt}>{value3}</Text>
 			</View>
-			
+
 			{isExtraDetails && (
 				<View style={styles.detailsContainer}>
 					<Text style={styles.nameTxt}>{key4}</Text>
 					<Text style={styles.valueTxt}>{value4}</Text>
 				</View>
 			)}
-		{additionalKey&&	<View style={styles.detailsContainer}>
-				<Text style={styles.nameTxt}>{key5}</Text>
-				<Text style={styles.valueTxt}>{value5}</Text>
-			</View>}
+			{additionalKey && (
+				<View style={styles.detailsContainer}>
+					<Text style={styles.nameTxt}>{key5}</Text>
+					<Text style={styles.valueTxt}>{value5}</Text>
+				</View>
+			)}
 		</View>
 	);
 };

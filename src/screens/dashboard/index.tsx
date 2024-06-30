@@ -7,7 +7,7 @@ import {RootState} from "@redux/configureStore";
 import { LOGIN_ROLE_ID_TYPE } from "@shared/constant/appConfig";
 
 const Dashboard = () => {
-	const userRole: any = useSelector(
+	const userRole: string = useSelector(
 		(state: RootState) => state.authSlice.roleName
 	);
 	const renderDashboard = () => {

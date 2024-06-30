@@ -30,6 +30,7 @@ static void ClearKeychainIfNecessary() {
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+  [FIRApp configure];
   ClearKeychainIfNecessary();
   self.moduleName = @"Accquaint";
   // You can add your custom initial props in the dictionary below.
@@ -39,7 +40,6 @@ static void ClearKeychainIfNecessary() {
    if (ret == YES)
    {
      [RNSplashScreen show];
-     [FIRApp configure];
    }
    return ret;
 

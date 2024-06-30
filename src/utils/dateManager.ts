@@ -9,6 +9,9 @@ export const formatNumberToTime = (number: number) => {
 	return formattedTime;
 };
 
+export const getCurrentTime = (type:string)=>{
+	return moment().format(type)
+}
 export const getFormattedDate = (val: any, type: string) => {
 	let lastSyncDate = "";
 	switch (type) {

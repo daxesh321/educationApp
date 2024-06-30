@@ -93,6 +93,7 @@ android {
         versionName "1.0"
         resValue 'string', 'build_config_package','com.accquaint'
         flavorDimensions "default"
+        vectorDrawables.useSupportLibrary = true
     }
     signingConfigs {
         debug {

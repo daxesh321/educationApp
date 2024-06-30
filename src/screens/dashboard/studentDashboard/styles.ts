@@ -100,7 +100,7 @@ const styles = StyleSheet.create<Styles>({
 	},
 	eventIcon: {
 		height: normalize(14),
-		width: normalize(14),
+		width: normalize(14)
 	},
 	eventAreaTxt: {
 		marginLeft: normalize(10),
@@ -150,7 +150,7 @@ const styles = StyleSheet.create<Styles>({
 	monthConatiner: {
 		margin: normalize(12),
 		justifyContent: "center",
-		alignItems: "center",
+		alignItems: "center"
 	},
 	monthNameTxt: {
 		fontSize: normalize(13),
@@ -237,12 +237,12 @@ const styles = StyleSheet.create<Styles>({
 		flexGrow: normalize(1)
 	},
 	profileIconContainer: {
-		alignSelf:'center'	
+		alignSelf: "center"
 	},
 	profileIcon: {
-		height: normalize(37),
+		height: normalize(38),
 		width: normalize(38),
-	
+		borderRadius: normalize(19)
 	},
 	classroomTxt: {
 		fontSize: normalize(13),
@@ -262,8 +262,7 @@ const styles = StyleSheet.create<Styles>({
 		justifyContent: "space-between",
 		width: "100%",
 		alignItems: "center",
-		marginTop: normalize(10),
-	
+		marginTop: normalize(10)
 	}
 });
 export default styles;

@@ -84,32 +84,84 @@
 		"date": "Tarih"
 	},
 	"course": {
-		"course": "kurs"
+		"course": "kurs",
+		"modules": "modüller",
+		"topics": "konular",
+		"pdf": "PDF",
+		"mcq": "MCQ",
+		"myCourse": "Kursum"
 	},
 	"attendance": {
 		"attendance": "katılım"
 	},
 	"profile": {
 		"profile": "Profile",
-		"Faculty":"Fakülte",
-		"logOut":"çıkış Yap",
-		"phone":"telefon",
-		"totalEarnings":"toplam kazanç",
-		"email":"e-posta",
-		"aboutMe":"benim hakkımda",
-		"billingInformation":"Fatura bilgileri",
-		"bankInformation":"banka bilgisi",
-		"errorLoadingDataPleaseTryAgain":"Veriler yüklenirken hata oluştu.Lütfen tekrar deneyin.",
-		"applicableFrom":"uygulanabilirBaşlangıç",
+		"Faculty": "Fakülte",
+		"logOut": "çıkış Yap",
+		"phone": "telefon",
+		"totalEarnings": "toplam kazanç",
+		"email": "e-posta",
+		"aboutMe": "benim hakkımda",
+		"billingInformation": "Fatura bilgileri",
+		"bankInformation": "banka bilgisi",
+		"errorLoadingDataPleaseTryAgain": "Veriler yüklenirken hata oluştu.Lütfen tekrar deneyin.",
+		"applicableFrom": "uygulanabilirBaşlangıç",
 		"indiaCode": "+91-",
-		"hour":"/saat"
+		"hour": "/saat"
 	},
 	"studentMcq": {
 		"selectModule": "Modül Seç",
 		"allModule": "tümModül"
 	},
 	"stundentProfile": {
-		"editProfile": "Edit Profile"
+		"editProfile": "Profil Düzenle",
+		"student": "Öğrenci",
+		"logout": "Çıkış Yap",
+		"email": "E-posta",
+		"mobile": "Telefon",
+		"dob": "D.T.",
+		"personalInformation": "Kişisel Bilgiler",
+		"registrationDate": "Kayıt Tarihi",
+		"fatherName": "Baba Adı",
+		"motherName": "Anne Adı",
+		"parentMobileNo": "Veli Telefon No",
+		"academicDetails": "Akademik Detaylar",
+		"workExperience": "İş Deneyimi",
+		"courseDetails": "Kurs Detayları",
+		"courseExpectation": "Kurs Beklentisi",
+		"branch": "Bölüm",
+		"batch": "Sınıf",
+		"studentCode": "Öğrenci Kodu"
+	},
+	"stundentAcademicDetails": {
+		"degree": "Diploma",
+		"schoolName": "Okul Adı",
+		"stream": "Alan",
+		"completionYear": "Mezuniyet Yılı",
+		"percentage": "Yüzde",
+		"academicDetails": "Akademik Detaylar",
+		"saveDetails": "Detayları Kaydet",
+		"editAcedemicDetails": "Akademik Detayları Düzenle"
+	},
+	"studentWorkExperience": {
+		"workExperience": "İş Deneyimi",
+		"companyName": "Şirket Adı",
+		"designation": "Pozisyon",
+		"profile": "Profil",
+		"experience": "Deneyim"
+	},
+	"studentEditDetailsModel": {
+		"degree": "Derece",
+		"schoolName": "Okul Adı",
+		"stream": "Bölüm",
+		"completionYear": "Mezuniyet Yılı",
+		"percentage": "Yüzde",
+		"save": "Kaydet"
+	},
+	"uploadProfileImage": {
+		"changeProfilePicture": "Profil Resmini Değiştir",
+		"takeaPhoto": "Fotoğraf Çek",
+		"uploadFromGallery": "Galeriden Yükle"
 	},
 	"studentFees": {
 		"payFees": "ücret öde",
@@ -132,11 +184,10 @@
 		"previous": "Öncesi",
 		"next": "Sonraki",
 		"endExam": "sınav sonu",
-			"endPractice": "End Practice"
+		"endPractice": "End Practice"
 	},
-	"examModule":{
-		"yourExamIsOver":"SınavınızBitti",
-		"backToDashboard":"Kontrol Paneline Geri Dön"
+	"examModule": {
+		"yourExamIsOver": "SınavınızBitti",
+		"backToDashboard": "Kontrol Paneline Geri Dön"
 	}
-	
 }

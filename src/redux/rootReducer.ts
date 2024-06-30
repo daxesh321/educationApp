@@ -3,6 +3,7 @@ import authSlice from "./appState/auth/slice";
 import modalWrapperSlice from "./appState/modalWrapper/slice";
 import loaderWrapperSlice from "./appState/loaderWrapper/slice";
 import facultySlice from "./appState/faculty/slice";
+import studentSlice from "@appState/student/slice"
 import userSlice from "./appState/user/slice";
 
 const combinedReducers = combineReducers({
@@ -10,7 +11,8 @@ const combinedReducers = combineReducers({
 	modalWrapperSlice,
 	loaderWrapperSlice,
 	facultySlice,
-	userSlice
+	userSlice,
+	studentSlice
 });
 
 export default combinedReducers;

@@ -25,7 +25,7 @@ export interface VerifyOtpState {
 			mobileAccess: boolean;
 			roleName: string;
 			userId: string;
-			userPermission: any[]; // Adjust based on the actual structure of userPermission
+			userPermission:Array<object> // Adjust based on the actual structure of userPermission
 			userRole: string;
 		};
 	};
@@ -41,7 +41,7 @@ export interface VerifyEmailState {
 	result: {
 		accessToken: string;
 		refreshToken: string;
-		permissions: any[];
+		permissions: Array<object>;
 		facultyId:"",
 			studentID:"",
 		userData: {

@@ -1,10 +1,9 @@
 import {call, put, select, takeLatest} from "redux-saga/effects";
 import {
-	getFacultyAttendanceListRequest,
 	setFacultyAttendanceListError,
 	setFacultyAttendanceListResponse,
+	setFacultyDetailsError,
 	setFacultyDetailsResponse,
-	setFacultyTDetailsError,
 	setFacultyTimeTableDataResponse,
 	setFacultyTimeTableError
 } from "./slice";
@@ -12,7 +11,6 @@ import {HTTPS_STATUS_CODE} from "@services/serverErrorCode";
 import {FacultyActionTypes} from "@redux/actionTypes";
 import {facultyService} from "@services/faculty";
 import {FacultyAttendanceListDataResponse, FacultyTimeTableDataResponse,FacultyDetailsDataResponse} from "./responseModel";
-import { getUserDataByUserId } from "../user/saga";
 import { RootState } from "@redux/configureStore";
 import { PayloadAction } from "@reduxjs/toolkit";
 
@@ -20,7 +18,7 @@ interface GetFacultyAttendancePayload{
 	timeTableId:string
 }
 
-function* getFacultyTimeTableData(): Generator<object, void, FacultyTimeTableDataResponse> {
+function* getFacultyTimeTableData(): Generator<object, void, any> {
     try {
         const facultyId = yield select((state: RootState) => state.authSlice.userId);
 
@@ -39,7 +37,7 @@ function* getFacultyTimeTableData(): Generator<object, void, FacultyTimeTableDat
 
 function* getFacultyAttendanceListData(
 	action: PayloadAction<GetFacultyAttendancePayload>
-): Generator<object, void, FacultyAttendanceListDataResponse> {
+): Generator<object, void, any> {
 	try {
 		
 		const facultyId = yield select((state: RootState) => state.authSlice.userId);
@@ -57,7 +55,7 @@ function* getFacultyAttendanceListData(
 }
 
 function* getFacultyDetailsData(
-): Generator<object, void, FacultyDetailsDataResponse> {
+): Generator<object, void, any> {
 	const facultyId = yield select((state: RootState) => state.authSlice.userId);
 	try {
 		const facultyDetailsResponse: FacultyDetailsDataResponse = yield call(
@@ -68,7 +66,7 @@ function* getFacultyDetailsData(
 			yield put(setFacultyDetailsResponse(facultyDetailsResponse));
 		}
 	} catch (error) {
-		yield put(setFacultyTDetailsError(error));
+		yield put(setFacultyDetailsError(error));
 	}
 }
 

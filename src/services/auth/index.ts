@@ -16,6 +16,10 @@ interface VerifyEmailPayload {
 interface ForgotPasswordPayload {
 	email: string;
 }
+interface LogoutPayload {
+	token: string;
+}
+
 
 const getSendOtp = async (payload: SendOtpPayload) => {
 	return new Promise(async (resolve, reject) => {
@@ -105,7 +109,7 @@ const getForgotPassword = async (payload: ForgotPasswordPayload) => {
 	});
 };
 
-const userlogout = async (payload:any) => {
+const userlogout = async (payload:LogoutPayload) => {
 	return new Promise(async (resolve, reject) => {
 		const token = payload.token;
 		const request = {
