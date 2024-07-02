@@ -197,7 +197,7 @@ const AdminDashboard = () => {
 					{localStrings.dashBoard.todaySchedule}
 				</Text>
 				<FlatList
-					ListEmptyComponent={() => <ListEmptyContainer/>}
+					ListEmptyComponent={() => <ListEmptyContainer title={localStrings.dashBoard.noEventsareAvailable} subTitle={localStrings.dashBoard.noEventsareAvailable}/>}
 					contentContainerStyle={styles.contentContainer}
 					showsVerticalScrollIndicator={false}
 					data={list}

@@ -1,9 +1,5 @@
-import React, {memo, useEffect} from "react";
-import {
-	ScrollView,
-	Text,
-	TouchableOpacity,
-	View} from "react-native";
+import React, {memo, useEffect, useState} from "react";
+import {Image, ScrollView, Text, TouchableOpacity, View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import styles from "./styles";
 import {SvgIcons} from "@assets/svg/svgIcons";
@@ -15,6 +11,8 @@ import {getFacultyDetailsRequest} from "@redux/appState/faculty/slice";
 import {RootState} from "@redux/configureStore";
 import moment from "moment";
 import {requestUserLogout} from "@redux/appState/auth/slice";
+import {getProfileImageUrlRequest, uploadProfileImageRequest} from "@redux/appState/user/slice";
+import UploadProfileImage from "@shared/components/uploadProfileImage";
 
 const BankDetailsComponent = ({title}: {title: string}) => {
 	return <Text style={styles.userDetailTxt}>{title}</Text>;
@@ -24,12 +22,32 @@ const FacultyProfile = () => {
 	const dispatch = useDispatch();
 	const FacultyDetailsData = useSelector(
 		(state: RootState) => state?.facultySlice?.facultyDetailsData?.result
+	);	
+	const profileUrl = useSelector(
+		(state: RootState) =>
+			state.userSlice.getProfileImageUrl?.result?.userPhotoUrl
 	);
-
+	const [profileVisible, setProfileVisible] = useState(false);
+	const [profileImage, setProfileImage] = useState(profileUrl);
 	useEffect(() => {
 		dispatch(getFacultyDetailsRequest());
 	}, []);
 
+	useEffect(() => {
+		dispatch(getProfileImageUrlRequest());
+	}, [profileImage]);
+
+	useEffect(() => {
+		if (profileUrl) {
+			setProfileImage(profileUrl);
+		}
+	}, [profileUrl]);
+
+	const handleProfileImageChange = (imagePath: string) => {
+		setProfileVisible(false);
+		setProfileImage(imagePath);
+		dispatch(uploadProfileImageRequest({imagePath}));
+	};
 	const billingDate = moment(
 		FacultyDetailsData?.faculty_billings[0]?.billingDate
 	).format("DD/MM/YYYY");
@@ -43,12 +61,19 @@ const FacultyProfile = () => {
 				</View>
 				<View style={styles.profileContainer}>
 					<View style={styles.profileSubContainer}>
-						<SvgIcons.PROFILE_USER_ICON
-							height={normalize(76)}
-							width={normalize(76)}
-						/>
+						<TouchableOpacity onPress={() => setProfileVisible(true)}>
+							{profileImage ? (
+								<Image style={styles.profileImg} source={{uri: profileImage}} />
+							) : (
+								<SvgIcons.PROFILE_USER_ICON
+									height={normalize(76)}
+									width={normalize(76)}
+								/>
+							)}
+						</TouchableOpacity>
+
 						<View style={styles.userContainer}>
-							<Text style={styles.userNameTxt}>
+							<Text numberOfLines={2} style={styles.userNameTxt}>
 								{FacultyDetailsData?.userName}
 							</Text>
 							<Text style={styles.userRoleTxt}>
@@ -56,7 +81,9 @@ const FacultyProfile = () => {
 							</Text>
 						</View>
 					</View>
-					<TouchableOpacity
+					
+				</View>
+				<TouchableOpacity
 						onPress={() => dispatch(requestUserLogout())}
 						style={styles.logoutContainer}>
 						<SvgIcons.LOGOUT_ICON
@@ -65,7 +92,6 @@ const FacultyProfile = () => {
 						/>
 						<Text style={styles.logoutTxt}>{localStrings.profile.logOut}</Text>
 					</TouchableOpacity>
-				</View>
 			</View>
 			<ScrollView
 				contentContainerStyle={styles.scrollContainer}
@@ -125,6 +151,12 @@ const FacultyProfile = () => {
 					<BankDetailsComponent title={FacultyDetailsData?.ifscCode} />
 					<BankDetailsComponent title={FacultyDetailsData?.branchName} />
 				</View>
+				<UploadProfileImage
+					getProfileImagePath={handleProfileImageChange}
+					onPressOutside={() => setProfileVisible(false)}
+					visible={profileVisible}
+					onClosePress={() => setProfileVisible(false)}
+				/>
 			</ScrollView>
 		</SafeAreaView>
 	);

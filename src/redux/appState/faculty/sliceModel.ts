@@ -74,22 +74,22 @@ export interface FacultyDetailsDataState {
 	message: string;
 	result: {
 		facultyId: string;
-		userId:string;
-		facultyAbout:string;
-		bankName:string;
-		accountNo:string;
+		userId: string;
+		facultyAbout: string;
+		bankName: string;
+		accountNo: string;
 		ifscCode: string;
 		branchName: string;
 		faculty_billings: [
 			{
 				facultyBillingId: string;
 				billingDate: string;
-				amount:string;
+				amount: string;
 			},
 			{
 				facultyBillingId: string;
-				billingDate:string;
-				amount:string;
+				billingDate: string;
+				amount: string;
 			},
 			{
 				facultyBillingId: string;
@@ -103,7 +103,7 @@ export interface FacultyDetailsDataState {
 		branchId: null;
 		userRole: string;
 		userName: string;
-		userEmail:string;
+		userEmail: string;
 		userPhone: string;
 		userAddress1: string;
 		userPhoto: null;
@@ -121,4 +121,10 @@ export interface FacultyDetailsDataState {
 		};
 		totalBillingAmount: number;
 	};
+}
+
+export interface TakeAttendanceDataRequest {
+	timetableId:string;
+	absentStudentIds: [];
+	presentStudentIds: [];
 }

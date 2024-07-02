@@ -5,12 +5,14 @@ import {
 	setFacultyDetailsError,
 	setFacultyDetailsResponse,
 	setFacultyTimeTableDataResponse,
-	setFacultyTimeTableError
+	setFacultyTimeTableError,
+	setTakeAttendanceError,
+	setTakeAttendanceResponse
 } from "./slice";
 import {HTTPS_STATUS_CODE} from "@services/serverErrorCode";
 import {FacultyActionTypes} from "@redux/actionTypes";
 import {facultyService} from "@services/faculty";
-import {FacultyAttendanceListDataResponse, FacultyTimeTableDataResponse,FacultyDetailsDataResponse} from "./responseModel";
+import {FacultyAttendanceListDataResponse, FacultyTimeTableDataResponse,FacultyDetailsDataResponse, TakeAttendanceDataResponse} from "./responseModel";
 import { RootState } from "@redux/configureStore";
 import { PayloadAction } from "@reduxjs/toolkit";
 
@@ -40,8 +42,8 @@ function* getFacultyAttendanceListData(
 ): Generator<object, void, any> {
 	try {
 		
-		const facultyId = yield select((state: RootState) => state.authSlice.userId);
-		const timeTableId = action.payload.timeTableId		
+		const facultyId = yield select((state: RootState) => state.authSlice.userId);		
+		const timeTableId = action.payload.timeTableId				
 		const facultyAttendanceListResponse: FacultyAttendanceListDataResponse = yield call(
 			facultyService.getfacultyAttendanceList,
 			{facultyId,timeTableId}
@@ -53,6 +55,29 @@ function* getFacultyAttendanceListData(
 		yield put(setFacultyAttendanceListError(error));
 	}
 }
+
+
+
+function* takeStudentAttendanceData(
+	action: PayloadAction<any>
+): Generator<object, void, TakeAttendanceDataResponse> {
+	try {
+		const attendanceData = action.payload;
+		const takeAttendanceResponse: any = yield call(
+			facultyService.getTakeAttendanceData,
+			attendanceData
+		);
+		if (takeAttendanceResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			
+			yield put(
+				setTakeAttendanceResponse(takeAttendanceResponse)
+			);
+		}
+	} catch (error) {
+		yield put(setTakeAttendanceError(error));
+	}
+}
+
 
 function* getFacultyDetailsData(
 ): Generator<object, void, any> {
@@ -84,6 +109,10 @@ export function* watchGetFaculty(): Generator<object, void, void> {
 	yield takeLatest(
 		FacultyActionTypes.GET_FACULTY_DETAILS_DATA_REQUEST,
 		getFacultyDetailsData
+	)
+	yield takeLatest(
+		FacultyActionTypes.GET_TAKE_ATTENDANCE_REQUEST,
+		takeStudentAttendanceData
 	)
 }
 

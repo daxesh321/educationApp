@@ -39,7 +39,8 @@ interface Styles {
 	unSelectedEventContainer: ViewStyle;
 	profileIconContainer: ViewStyle;
 	profileIcon: ImageStyle;
-	IconConatiner:ViewStyle
+	iconConatiner: ViewStyle;
+	profileImage: ImageStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -97,8 +98,8 @@ const styles = StyleSheet.create<Styles>({
 		alignItems: "center"
 	},
 	eventIcon: {
-		height: normalize(20),
-		width: normalize(20),
+		height: normalize(13),
+		width: normalize(14),
 		marginRight: normalize(5)
 	},
 	eventAreaTxt: {
@@ -243,8 +244,17 @@ const styles = StyleSheet.create<Styles>({
 		height: normalize(31),
 		width: normalize(32)
 	},
-	IconConatiner: {
-		marginTop: normalize(10)
+	iconConatiner: {
+		marginTop: normalize(10),
+		flexDirection: "row",
+		width: "100%",
+		justifyContent: "space-between",
+		alignItems: "center"
+	},
+	profileImage: {
+		height: normalize(37),
+		width: normalize(38),
+		borderRadius: normalize(20)
 	}
 });
 export default styles;

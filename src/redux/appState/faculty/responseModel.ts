@@ -129,3 +129,10 @@ export interface FacultyProfileBillingInfo {
 	message: string;
 	result: {};
 }
+
+export interface TakeAttendanceDataResponse {
+	code: number;
+	message: string;
+	result: [];
+	status: boolean;
+}

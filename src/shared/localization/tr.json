@@ -73,7 +73,7 @@
 		"todaySchedule": "Bugünün Programı",
 		"startExam": "sınava başla",
 		"noEventsareAvailable": "noEventsareMevcut",
-		"looksLikeYouDon'tHaveAnyEvents": "Görünüşe göreHiçbir Etkinliğiniz Yok"
+		"looksLikeYouDontHaveAnyEvents": "Görünüşe göreHiçbir Etkinliğiniz Yok"
 	},
 	"errorModel": {
 		"somethingWentWrong": "bir şeyler yanlış gitti"
@@ -92,7 +92,10 @@
 		"myCourse": "Kursum"
 	},
 	"attendance": {
-		"attendance": "katılım"
+		"attendance": "Attendance",
+		"submit":"Göndermek",
+		"noStudentsAvailable": "Öğrenci Yok",
+		"looksLikeYouDoNotHaveAnyStudentsForTheLecture": "Görünüşe göre ders için öğrenciniz yok"
 	},
 	"profile": {
 		"profile": "Profile",

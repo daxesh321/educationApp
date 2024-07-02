@@ -12,6 +12,7 @@ import {RootState} from "@redux/configureStore";
 import {ProfileImageUrlData} from "./sliceModel";
 import {PayloadAction} from "@reduxjs/toolkit";
 import { getFormData } from "@utils/imageManager";
+import { generateUniqueImageName } from "@utils/index";
 
 export interface profileImagePayload {
 	imagePath: string;
@@ -23,12 +24,13 @@ export function* createUserProfilePicture(
 	try {
 		const userRole: string = yield select(
 			(state: RootState) => state.authSlice.roleName
-		);
+		);	
 		const imagePath = action.payload.imagePath;
 		const userId = yield select(
 			(state: RootState) => state.authSlice.userId
 		);
-		const formData = getFormData(imagePath,userId)
+		const imageFileName = generateUniqueImageName(userId)
+		const formData = getFormData(imagePath,imageFileName)	
 		const reqObj = {
 			userId: userId,
 			formData: formData,
@@ -40,7 +42,6 @@ export function* createUserProfilePicture(
 		);
 		if (profileImageResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
 			yield put(setProfileImageResponse(profileImageResponse));
-			yield call(getUserProfilePicture)
 		}
 	} catch (error) {
 		yield put(setProfileImageError(error));
@@ -49,13 +50,16 @@ export function* createUserProfilePicture(
 
 export function* getUserProfilePicture(): Generator<object, void, any> {
 	try {
+		const userRole: string = yield select(
+			(state: RootState) => state.authSlice.roleName
+		);
+
 		const studentId = yield select(
 			(state: RootState) => state.authSlice.userId
 		);
-
 		const profileImageUrlResponse: ProfileImageUrlData = yield call(
 			userService.fetchProfileImage,
-			{studentId}
+			{studentId,userRole}
 		);
 		if (profileImageUrlResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
 			yield put(setProfileImageUrlResponse(profileImageUrlResponse));

@@ -6,6 +6,7 @@ import {
 	FacultyTimeTableDataState,
 	FacultyDetailsDataState
 } from "./sliceModel";
+import { TakeAttendanceDataResponse } from "./responseModel";
 
 export interface FacultyInitialState {
 	facultyTimeTableData: FacultyTimeTableDataState;
@@ -17,6 +18,9 @@ export interface FacultyInitialState {
 	facultyDetailsData: FacultyDetailsDataState;
 	facultyDetailsLoading: boolean;
 	facultyDetailsError: ErrorsState;
+	takeAttendanceData: TakeAttendanceDataResponse;
+	takeAttendanceError: ErrorsState;
+	takeAttendanceLoading: boolean;
 }
 
 const facultyInitialState: FacultyInitialState = {
@@ -100,52 +104,52 @@ const facultyInitialState: FacultyInitialState = {
 		message: "",
 		result: {
 			facultyId: "",
-			userId:"",
+			userId: "",
 			facultyAbout: "",
-			bankName:"",
+			bankName: "",
 			accountNo: "",
-			ifscCode:"",
+			ifscCode: "",
 			branchName: "",
 			faculty_billings: [
 				{
 					facultyBillingId: "",
 					billingDate: "",
-					amount: "",
-				},
-				{
-					facultyBillingId: "",
-					billingDate:"",
-					amount: "",
+					amount: ""
 				},
 				{
 					facultyBillingId: "",
 					billingDate: "",
-					amount:"",
+					amount: ""
+				},
+				{
+					facultyBillingId: "",
+					billingDate: "",
+					amount: ""
 				}
 			],
 			areaId: "",
-			cityId:"",
+			cityId: "",
 			stateId: "",
 			branchId: null,
-			userRole:"",
+			userRole: "",
 			userName: "",
-			userEmail:"",
-			userPhone:"",
-			userAddress1:"",
+			userEmail: "",
+			userPhone: "",
+			userAddress1: "",
 			userPhoto: null,
 			userBirthDate: null,
 			userGender: null,
 			userStatus: "",
 			state: {
-				stateName: "",
+				stateName: ""
 			},
 			city: {
-				cityName:"",
+				cityName: ""
 			},
 			area: {
-				areaName:"",
+				areaName: ""
 			},
-			totalBillingAmount:1
+			totalBillingAmount: 1
 		}
 	},
 	facultyDetailsLoading: false,
@@ -153,7 +157,19 @@ const facultyInitialState: FacultyInitialState = {
 		message: "",
 		code: 0,
 		errorData: {}
-	}
+	},
+	takeAttendanceData: {
+		code: 0,
+		message: "",
+		result: [],
+		status: false
+	},
+	takeAttendanceError: {
+		message: "",
+		code: 0,
+		errorData: {}
+	},
+	takeAttendanceLoading: false
 };
 
 export const facultySlice = createSlice({
@@ -200,6 +216,19 @@ export const facultySlice = createSlice({
 		setFacultyDetailsError: (state, action) => {
 			state.facultyDetailsLoading = false;
 			state.facultyDetailsError = action.payload;
+		},
+		getTakeAttendenceRequest: (state, action) => {
+			state.takeAttendanceLoading = true;
+			state.takeAttendanceError = facultyInitialState.takeAttendanceError;
+		},
+		setTakeAttendanceResponse: (state, action) => {
+			state.takeAttendanceLoading = false;
+			state.takeAttendanceData = action.payload;
+			state.takeAttendanceError = facultyInitialState.takeAttendanceError;
+		},
+		setTakeAttendanceError: (state, action) => {
+			state.takeAttendanceLoading = false;
+			state.takeAttendanceError = action.payload;
 		}
 	}
 });
@@ -214,6 +243,8 @@ export const {
 	getFacultyDetailsRequest,
 	setFacultyDetailsResponse,
 	setFacultyDetailsError,
-	
+	getTakeAttendenceRequest,
+	setTakeAttendanceError,
+	setTakeAttendanceResponse
 } = facultySlice.actions;
 export default facultySlice.reducer;

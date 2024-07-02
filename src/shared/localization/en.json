@@ -73,7 +73,7 @@
 		"todaySchedule": "Today’s Schedule",
 		"startExam": "Start Exam",
 		"noEventsareAvailable": "No Events are Available",
-		"looksLikeYouDon'tHaveAnyEvents": "Looks like you don't have any events"
+		"looksLikeYouDontHaveAnyEvents": "Looks like you don't have any events"
 	},
 	"errorModel": {
 		"somethingWentWrong": "Something Went Wrong"
@@ -92,7 +92,10 @@
 		"myCourse": "My Course"
 	},
 	"attendance": {
-		"attendance": "Attendance"
+		"attendance": "Attendance",
+		"submit":"Submit",
+		"noStudentsAvailable": "No Students Available",
+		"looksLikeYouDoNotHaveAnyStudentsForTheLecture": "Looks like you don't have any students for the lecture"
 	},
 	"profile": {
 		"profile": "Profile",
@@ -160,8 +163,8 @@
 	},
 	"uploadProfileImage": {
 		"changeProfilePicture": "Change Profile Picture",
-		"takeaPhoto":"Take A Photo",
-		"uploadFromGallery":"Upload From Gallery"
+		"takeaPhoto": "Take A Photo",
+		"uploadFromGallery": "Upload From Gallery"
 	},
 	"studentFees": {
 		"payFees": "Pay Fees",

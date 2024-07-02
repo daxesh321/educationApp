@@ -5,6 +5,7 @@ import {LOGIN_ROLE_ID_TYPE} from "@shared/constant/appConfig";
 
 interface fetchProfileImagPayload {
 	studentId: string;
+	userRole:string
 }
 
 const uploadProfileImage = (payload: any) => {
@@ -37,12 +38,24 @@ const uploadProfileImage = (payload: any) => {
 
 const fetchProfileImage = (payload: fetchProfileImagPayload) => {
 	return new Promise((resolve, reject) => {
-		const studentId = payload.studentId;
+		const userId = payload.studentId;
+		const userRole = payload.userRole;
 		const request = {
 			method: REQUEST_METHOD.GET,
 			headers: requestHeader.applicationJsonWithoutToken()
 		};
-		const URL = `${API_URL.GET_PROFILE_PHOTO}${studentId}/profile-photo`;
+		let URL: string = "";
+		switch (userRole) {
+			case LOGIN_ROLE_ID_TYPE.FACULTY:
+				URL = `${API_URL.GET_FACULTY_PROFILE_PHOTO}${userId}/profile-photo`;
+				break;
+			case LOGIN_ROLE_ID_TYPE.STUDENT:
+				URL = `${API_URL.GET_STUDENT_PROFILE_PHOTO}${userId}/profile-photo`;
+				break;
+			default:
+				URL = "";
+				break;
+		}
 		requestService
 			.callServiceApi(URL, request)
 			.then(response => resolve(response))

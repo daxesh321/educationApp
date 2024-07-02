@@ -19,6 +19,7 @@ interface Styles {
 	attendanceContainer: ViewStyle;
 	attedanceBtn: ViewStyle;
 	attedanceTxt: TextStyle;
+	nameContainer:ViewStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -28,9 +29,7 @@ const styles = StyleSheet.create<Styles>({
 	},
 	headerContainer: {
 		flexDirection: "row",
-		justifyContent: "space-between",
 		alignItems: "center",
-		width: "65%",
 		paddingHorizontal: normalize(5)
 	},
 	backIconContainer: {
@@ -48,7 +47,8 @@ const styles = StyleSheet.create<Styles>({
 	nameTxt: {
 		fontSize: normalize(16),
 		color: COLORS.BLACK,
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		textTransform:'capitalize'
 	},
 	attendanceIconContainer: {
 		flexDirection: "row",
@@ -56,7 +56,9 @@ const styles = StyleSheet.create<Styles>({
 		alignItems: "center"
 	},
 	attendanceaMainContainer: {
-		paddingHorizontal: normalize(15)
+		paddingHorizontal: normalize(15),
+		paddingBottom: normalize(130),
+		flexGrow: 1
 	},
 	headerTxt: {
 		fontSize: normalize(20),
@@ -91,6 +93,9 @@ const styles = StyleSheet.create<Styles>({
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		color: COLORS.WHITE,
 		fontSize: normalize(20)
+	},
+	 nameContainer:{
+		width:'75%'
 	}
 });
 

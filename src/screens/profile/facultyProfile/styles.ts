@@ -28,7 +28,8 @@ interface Styles {
 	logoutTxt: TextStyle;
 	profileIconContainer: ViewStyle;
 	loaderContainer: ViewStyle;
-	errorTxt:TextStyle
+	errorTxt:TextStyle;
+	profileImg:ImageStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -64,7 +65,8 @@ const styles = StyleSheet.create<Styles>({
 		width: normalize(77)
 	},
 	userContainer: {
-		marginLeft: normalize(20)
+		marginLeft: normalize(20),
+		width:'75%'
 	},
 	userNameTxt: {
 		fontSize: normalize(22),
@@ -129,7 +131,8 @@ const styles = StyleSheet.create<Styles>({
 		padding: normalize(10),
 		justifyContent: "center",
 		alignItems: "center",
-		borderRadius: normalize(5)
+		borderRadius: normalize(5),
+		marginTop:normalize(10)
 	},
 	logoutTxt: {
 		fontSize: normalize(20),
@@ -156,6 +159,7 @@ const styles = StyleSheet.create<Styles>({
 		fontSize: normalize(16),
 		color: COLORS.RED20,
 		textAlign: "center"
-	}
+	},
+	profileImg:{height: normalize(76), width: normalize(76), borderRadius: normalize(38)}
 });
 export default styles;

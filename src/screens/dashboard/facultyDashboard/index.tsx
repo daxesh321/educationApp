@@ -1,11 +1,10 @@
-import React, {memo, useEffect, useRef, useState} from "react";
-import {FlatList, Image, Text, TouchableOpacity, View} from "react-native";
+import React, {useCallback, useEffect, useRef, useState} from "react";
+import {FlatList, Text, TouchableOpacity, View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import styles from "./styles";
 import {useDispatch, useSelector} from "react-redux";
 import {EVENT_TYPE, SCREENS} from "@shared/constant";
 import localStrings from "@shared/localization";
-import {Asset} from "@assets/images";
 import {
 	getCurrentDate,
 	getDateMonthYear,
@@ -24,30 +23,33 @@ import CalenderComponet from "@shared/components/calenderComponent";
 import NavigatorService from "@navigation/navigationService";
 import ListEmptyContainer from "@shared/components/listEmptyContainer";
 import ListSeparatorContainer from "@shared/components/listSeparator";
+import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
+import {RootState} from "@redux/configureStore";
+import {useFocusEffect} from "@react-navigation/native";
 import {
 	getFacultyAttendanceListRequest,
 	getFacultyTimeTableByIdRequest
 } from "@redux/appState/faculty/slice";
-import {RootState} from "@redux/configureStore";
-import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
+import {getProfileImageUrlRequest} from "@redux/appState/user/slice";
+import {LectureItemProps} from "./inteface";
 
 const FacultyDashboard = () => {
-	const dispatch = useDispatch();
-	const attendanceList = useSelector(
-		(state: RootState) => state.facultySlice.facultyAttendanceListData.result
-	);
-	const facultyTimeTableData = useSelector(
-		(state: RootState) => state.facultySlice.facultyTimeTableData.result
-	);
-
-	useEffect(() => {
-		dispatch(getFacultyTimeTableByIdRequest());
-	}, [dispatch]);
-
 	const [selectedItem, setSelectedItem] = useState<string>("");
 	const [isDatePickerVisible, setIsDatePickerVisible] =
 		useState<boolean>(false);
 	const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+	const dispatch = useDispatch();
+
+	const facultyTimeTableData = useSelector(
+		(state: RootState) => state.facultySlice?.facultyTimeTableData?.result
+	);
+	useFocusEffect(
+		useCallback(() => {
+			dispatch(getFacultyTimeTableByIdRequest());
+			dispatch(getProfileImageUrlRequest());
+		}, [])
+	);
+
 	const eventsMonthData = getDaysArray(
 		moment(selectedDate).format(DATE_FORMAT.MMM).toUpperCase(),
 		moment(selectedDate).format(DATE_FORMAT.YYYY).toUpperCase()
@@ -58,8 +60,7 @@ const FacultyDashboard = () => {
 	);
 	const flatlistRef = useRef<FlatList>(null);
 
-	const [list, setList] = useState<Array<object>>(facultyTimeTableData);
-
+	const [list, setList] = useState<any>(facultyTimeTableData);
 	useEffect(() => {
 		if (currentDate) {
 			const index = eventsMonthData.indexOf(currentDate);
@@ -79,18 +80,52 @@ const FacultyDashboard = () => {
 		flatlistRef.current?.scrollToItem({item: selectedItem});
 	}, [selectedItem]);
 
-	const handleDateChange = (date: Date) => {
-		setSelectedDate(date);
-		const formattedDate = moment(date).format(DATE_FORMAT.YYYY_MM_DD);
-		setSelectedItem(formattedDate);
+	const handleTakeAttendance = (item: any) => {
+		dispatch(
+			getFacultyAttendanceListRequest({timeTableId: item.lectureTimeTableId})
+		);
+		NavigatorService.navigate(SCREENS.ATTENDANCE_SCREEN, {
+			timetableId: item.lectureTimeTableId
+		});
 	};
 
-	const handleTakeAttendance = (item: any) => {
-		dispatch(getFacultyAttendanceListRequest({timeTableId: item.lectureTimeTableId}));
-		NavigatorService.navigate(SCREENS.ATTENDANCE_SCREEN, {
-			attendanceDetails: item.attendanceDetails,
-			attendanceList: attendanceList,
-		});
+	const LectureItem: React.FC<LectureItemProps> = ({
+		item
+	}: LectureItemProps) => {
+		return (
+			<View style={styles.eventContainer}>
+				<View style={styles.eventTimeContainer}>
+					<Text
+						style={
+							styles.eventTimeTxt
+						}>{`${item.startTime} - ${item.endTime}`}</Text>
+					{item.type && (
+						<View style={styles.lectureContainer}>
+							<Text style={styles.lectureTxt}>
+								{item.type.replace(REG_X.REG_X_REMOVE_UNDERSCORE, " ")}
+							</Text>
+						</View>
+					)}
+				</View>
+				<Text style={styles.eventTitle}>{item?.courseModule?.moduleName}</Text>
+				<View style={styles.eventLocationContainer}>
+					<SvgIcons.BRACN_ICON height={normalize(13)} width={normalize(14)} />
+					<Text
+						style={
+							styles.eventAreaTxt
+						}>{`${item.branch.area.area_name}, ${item.branch.city.city_name}`}</Text>
+				</View>
+				{item.type && item.type === EVENT_TYPE.LECTURE && (
+					<TouchableOpacity
+						style={styles.attendanceConatiner}
+						onPress={() => handleTakeAttendance(item)}>
+						<Text style={styles.attendanceTxt}>
+							{localStrings.dashBoard.takeAttendance}
+						</Text>
+					</TouchableOpacity>
+				)}
+			</View>
+		);
 	};
 
 	const renderItem = ({item}: any) => {
@@ -104,7 +139,6 @@ const FacultyDashboard = () => {
 				}}
 				style={styles.monthConatiner}>
 				<Text style={styles.monthDayTxt}>{day}</Text>
-
 				<View
 					style={
 						isSelected
@@ -125,54 +159,22 @@ const FacultyDashboard = () => {
 		);
 	};
 
-	const LectureItem = ({item}: any) => {
-		return (
-			<View style={styles.eventContainer}>
-				<View style={styles.eventTimeContainer}>
-					<Text
-						style={
-							styles.eventTimeTxt
-						}>{`${item.startTime} - ${item.endTime}`}</Text>
-					{item.type && (
-						<View style={styles.lectureContainer}>
-							<Text style={styles.lectureTxt}>
-								{item.type.replace(REG_X.REG_X_REMOVE_UNDERSCORE, " ")}
-							</Text>
-						</View>
-					)}
-				</View>
-				<Text style={styles.eventTitle}>{item.courseModule?.moduleName}</Text>
-				<View style={styles.eventLocationContainer}>
-					<Image source={Asset.BRANCH_ICON} style={styles.eventIcon} />
-					<Text
-						style={
-							styles.eventAreaTxt
-						}>{`${item.branch.area.area_name}, ${item.branch.city.city_name}`}</Text>
-				</View>
-				{item.type && item.type === EVENT_TYPE.LECTURE && (
-					<TouchableOpacity
-						style={styles.attendanceConatiner}
-						onPress={() => handleTakeAttendance(item)}>
-						<Text style={styles.attendanceTxt}>
-							{localStrings.dashBoard.takeAttendance}
-						</Text>
-					</TouchableOpacity>
-				)}
-			</View>
-		);
+	const handleDateChange = (date: Date) => {
+		setSelectedDate(date);
+		const formattedDate = moment(date).format(DATE_FORMAT.YYYY_MM_DD);
+		setSelectedItem(formattedDate);
 	};
 
 	return (
 		<View style={styles.conatiner}>
 			<SafeAreaView style={styles.headerContainer}>
 				<AppPlaceholderIcon />
-				<View style={styles.IconConatiner}>
+				<View style={styles.iconConatiner}>
 					<SvgIcons.APP_NEW_LOGO
 						height={normalize(51)}
 						width={normalize(183)}
 					/>
 				</View>
-
 				<View style={styles.monthMainConatiner}>
 					<TouchableOpacity
 						style={styles.currentMonthContainer}
@@ -207,21 +209,24 @@ const FacultyDashboard = () => {
 				</View>
 			</SafeAreaView>
 			<View style={styles.scheduleContainer}>
-				<Text style={styles.scheduleTxt}>
-					{localStrings.dashBoard.todaySchedule}
-				</Text>
+				{list.length !== 0 && (
+					<Text style={styles.scheduleTxt}>
+						{localStrings.dashBoard.todaySchedule}
+					</Text>
+				)}
 				<FlatList
-					ListEmptyComponent={() => <ListEmptyContainer />}
+					ListEmptyComponent={() => (
+						<ListEmptyContainer
+							title={localStrings.dashBoard.noEventsareAvailable}
+							subTitle={localStrings.dashBoard.noEventsareAvailable}
+						/>
+					)}
 					contentContainerStyle={styles.contentContainer}
 					showsVerticalScrollIndicator={false}
 					data={list}
 					ItemSeparatorComponent={() => <ListSeparatorContainer />}
-					keyExtractor={(index) => index.toString()}
-					renderItem={({item}: any) => (
-						<LectureItem
-							item={item}
-						/>
-					)}
+					keyExtractor={(item, index) => index.toString()}
+					renderItem={({item}: any) => <LectureItem item={item} />}
 				/>
 			</View>
 			<CalenderComponet
@@ -237,4 +242,4 @@ const FacultyDashboard = () => {
 	);
 };
 
-export default memo(FacultyDashboard);
+export default FacultyDashboard;

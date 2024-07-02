@@ -31,7 +31,11 @@ enum FacultyActionTypes {
 
 	GET_FACULTY_DETAILS_DATA_REQUEST = "faculty/getFacultyDetailsRequest",
 	SET_FACULTY_DETAILS_DATA_RESPONSE = "faculty/setFacultyDetailsResponse",
-	SET_FACULTY_DETAILS_DATA_ERROR = "faculty/setFacultyTDetailsError"
+	SET_FACULTY_DETAILS_DATA_ERROR = "faculty/setFacultyDetailsError",
+
+	GET_TAKE_ATTENDANCE_REQUEST = "faculty/getTakeAttendenceRequest",
+	SET_TAKE_ATTENDANCE_DATA_RESPONSE = "faculty/setTakeAttendanceResponse",
+	SET_TAKE_ATTENDANCE_DATA_ERROR = "faculty/setTakeAttendanceError",
 }
 
 enum StudentActionTypes{

@@ -25,7 +25,10 @@ import NavigatorService from "@navigation/navigationService";
 import ListEmptyContainer from "@shared/components/listEmptyContainer";
 import ListSeparatorContainer from "@shared/components/listSeparator";
 import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
-import {getStudentOnlineExamListRequest, getStudentTimeTableRequest} from "@redux/appState/student/slice";
+import {
+	getStudentOnlineExamListRequest,
+	getStudentTimeTableRequest
+} from "@redux/appState/student/slice";
 import {RootState} from "@redux/configureStore";
 import {useFocusEffect} from "@react-navigation/native";
 
@@ -167,7 +170,7 @@ interface LectureItemProps {
 		};
 		courseModuleTopicsCount: CourseModuleTopicsCount;
 	};
-	onPresStartExam: () => void;
+	onPresStartExam: (item: any) => void; 
 }
 
 const LectureItem: React.FC<LectureItemProps> = ({
@@ -227,7 +230,13 @@ const StudentDashboard = () => {
 	const studentTimeTableData = useSelector(
 		(state: RootState) => state.studentSlice?.studentTimeTableData?.result
 	);
-
+	const onStartExamPress = (item: any) => {
+		dispatch(
+		  getStudentOnlineExamListRequest({
+			timetableId: item.lectureTimeTableId,
+		  })
+		);
+	  };
 	useFocusEffect(
 		useCallback(() => {
 			dispatch(getStudentTimeTableRequest());
@@ -314,9 +323,9 @@ const StudentDashboard = () => {
 						style={styles.profileIconContainer}
 						onPress={() => NavigatorService.navigate(SCREENS.STUDENT_PROFILE)}>
 						<SvgIcons.PROFILE_USER_ICON
-								height={normalize(38)}
-								width={normalize(38)}
-							/>
+							height={normalize(38)}
+							width={normalize(38)}
+						/>
 					</TouchableOpacity>
 				</View>
 				<View style={styles.monthMainConatiner}>
@@ -357,7 +366,12 @@ const StudentDashboard = () => {
 					{localStrings.dashBoard.todaySchedule}
 				</Text>
 				<FlatList
-					ListEmptyComponent={() => <ListEmptyContainer />}
+					ListEmptyComponent={() => (
+						<ListEmptyContainer
+							title={localStrings.dashBoard.noEventsareAvailable}
+							subTitle={localStrings.dashBoard.noEventsareAvailable}
+						/>
+					)}
 					contentContainerStyle={styles.contentContainer}
 					showsVerticalScrollIndicator={false}
 					data={list}
@@ -365,12 +379,9 @@ const StudentDashboard = () => {
 					keyExtractor={(item, index) => index.toString()}
 					renderItem={({item}: any) => (
 						<LectureItem
-							onPresStartExam={() => {
-								dispatch(getStudentOnlineExamListRequest({timetableId:item.lectureTimeTableId}))
-								
-							}}
-							item={item}
-						/>
+						onPresStartExam={(item: any) => onStartExamPress(item)}
+						item={item}
+					  />
 					)}
 				/>
 			</View>

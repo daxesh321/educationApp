@@ -75,8 +75,24 @@ const getfacultyDetails = async (payload: facultyDetailsPayload) => {
 	});
 };
 
+
+const getTakeAttendanceData = (payload: any) => {
+	return new Promise((resolve, reject) => {
+		const request = {
+			method: REQUEST_METHOD.POST,
+			headers: requestHeader.applicationJsonWithoutToken(),
+			data: payload
+		};
+		requestService
+			.callServiceApi(API_URL.FACULTY_TAKE_ATTENDANCE, request)
+			.then(response => resolve(response))
+			.catch(error => reject(error));
+	});
+};
+
 export const facultyService = {
 	getfacultyTimeTable,
 	getfacultyAttendanceList,
-	getfacultyDetails
+	getfacultyDetails,
+	getTakeAttendanceData
 };
