@@ -63,6 +63,15 @@ enum StudentActionTypes{
 	SET_STUDENT_ONLINE_EXAM_SUBMIT_RESPONSE = "student/setStudentOnlineExamSubmitResponse",
 	SET_STUDENT_ONLINE_EXAM_SUBMIT_ERROR = "student/setStudentOnlineExamSubmitError",
 
+	GET_STUDENT_FEES_HISTORY_DATA_REQUEST = "student/getStudentFeesHistoryDataRequest",
+	SET_STUDENT_FEES_DATA_RESPONSE = "student/getStudentFeesHistoryDataResponse",
+	SET_STUDENT_FEES_HISTORY_DATA_ERROR = "student/getStudentFeesHistoryDataError",
+	
+
+	CREATE_STUDENT_FEES_ORDER_ID_DATA_REQUEST = "student/createStudentFeesOrderIdDataRequest",
+	SET_STUDENT_FEES_ORDER_IDDATA_RESPONSE = "student/getStudentFeesHistoryDataResponse",
+	SET_STUDENT_FEES_ORDER_ID_DATA_ERROR = "student/setStudentFeeOrderIdDataError",
+
 	GET_UPDATE_STUDENT_ACADEMIC_DETAILS_REQUEST = "student/updateStudentAcademicDetailsDataRequest",
 	SET_STUDENT_ACADEMIC_DETAILS_RESPONSE = "student/setStudentAcademicDetailsDataResponse",
 	SET_STUDENT_ACADEMIC_DETAILS_ERROR = "student/setStudentAcademicDetailsDataError",

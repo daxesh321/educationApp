@@ -6,6 +6,9 @@ import {
 	setStudentCourseDetailsResponse,
 	setStudentDetailsError,
 	setStudentDetailsResponse,
+	setStudentFeeOrderIdDataError,
+	getStudentFeesHistoryDataResponse,
+	setStudentFeesOrderIdDataResponse,
 	setStudentOnlineExamListError,
 	setStudentOnlineExamListResponse,
 	setStudentOnlineExamSubmitError,
@@ -20,6 +23,7 @@ import {RootState} from "@redux/configureStore";
 import {PayloadAction} from "@reduxjs/toolkit";
 import {
 	StudentCourseDetailsResponse,
+	StudentFeesHistoryDataResponse,
 	StudentProfileResponse,
 	StudentTimeTableResponse
 } from "./reaponseModel";
@@ -30,6 +34,7 @@ import {SCREENS} from "@shared/constant";
 import { showSnackbar } from "@shared/components/customSnackBar";
 import { getCurrentTime } from "@utils/dateManager";
 import { TIME_FORMAT } from "@shared/constant/appConfig";
+import { paymentRequest } from "@utils/razorpayPayment";
 
 interface GetStudentTimeTablePayload {
 	studentId: string;
@@ -86,6 +91,24 @@ function* getStudentCourseDetailsData(
 	}
 }
 
+
+function* getStudentFeesHistoryData(
+	action: PayloadAction<any>
+): Generator<object, void, any> {
+	const studentId = yield select((state: RootState) => state.authSlice.userId);
+	try {
+		const StudentFeesHistoryDataResponse: StudentFeesHistoryDataResponse = yield call(
+			studentService.getStudentFeesDetails,
+			{studentId}
+		);			
+		if (StudentFeesHistoryDataResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(getStudentFeesHistoryDataResponse(StudentFeesHistoryDataResponse));
+		}
+	} catch (error) {
+		yield put(setStudentCourseDetailsError(error));
+	}
+}
+
 function* getStudentPracticeExamListData(
 	action: PayloadAction<any>
 ): Generator<object, void, any> {
@@ -132,6 +155,36 @@ function* getStudentOnlineExamListData(
 		yield put(setStudentOnlineExamListError(error));
 	}
 }
+
+
+function* createStudentFeesOrderIdData(
+	action: PayloadAction<any>
+): Generator<object, void, any> {
+	try {
+		const studentId = yield select(
+			(state: RootState) => state.authSlice.userId
+		);
+		const studentPaymentId = action.payload.studentPaymentId;
+		const amount = action.payload.amount;
+		const reqObj = {
+			studentId: studentId,
+			studentPaymentId: studentPaymentId
+		};
+		const createStudentFeesOrderIdResponse: any = yield call(
+			studentService.createStudentFeesOrderId,
+			reqObj
+		);
+		if (createStudentFeesOrderIdResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(
+				setStudentFeesOrderIdDataResponse(createStudentFeesOrderIdResponse)
+			);
+			yield call(paymentRequest,createStudentFeesOrderIdResponse.result.orderId,amount)
+		}
+	} catch (error) {
+		yield put(setStudentFeeOrderIdDataError(error));
+	}
+}
+
 
 function* getStudentSubmitOnlineExamData(
 	action: PayloadAction<any>
@@ -214,5 +267,12 @@ export function* watchGetStudent(): Generator<object, void, void> {
 		StudentActionTypes.GET_UPDATE_STUDENT_ACADEMIC_DETAILS_REQUEST,
 		updateStudentAcademicDetailsData
 	);
-
+	yield takeLatest(
+		StudentActionTypes.GET_STUDENT_FEES_HISTORY_DATA_REQUEST,
+		getStudentFeesHistoryData
+	);
+	yield takeLatest(
+		StudentActionTypes.CREATE_STUDENT_FEES_ORDER_ID_DATA_REQUEST,
+		createStudentFeesOrderIdData
+	);
 }

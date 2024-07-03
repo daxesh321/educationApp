@@ -169,7 +169,12 @@
 	"studentFees": {
 		"payFees": "Pay Fees",
 		"transectionHistory": "Transection History",
-		"payNow": "Pay Now"
+		"payNow": "Pay Now",
+		"instalment":"Instalment",
+		"downloadReceipt":"Download Receipt",
+		"paidOn":"paid on ",
+		"dueAt":"Due at ",
+		"currency":"₹"
 	},
 	"mcqs": {
 		"mcq": "MCQ",

@@ -70,7 +70,6 @@ export const deepClone = <T>(obj: T): T => {
 export const formatTime = (time: number) => {
 	return moment.utc(time * 1000).format("HH:mm:ss");
 };
-
 export const generateUniqueImageName = (userId:string) => {
     const timestamp = moment().format('YYYYMMDD_HHmmss');
     return `image_${userId}_${timestamp}.jpg`;

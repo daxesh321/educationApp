@@ -3,6 +3,8 @@ import {SLICE_NAME} from "@redux/rootSliceName";
 import {ErrorsState} from "./sliceModel";
 import {
 	StudentCourseDetailsResponse,
+	StudentFeesDataResponse,
+	StudentFeesOrderIdResponse,
 	StudentOnlineExamListResponse,
 	StudentOnlineExamSubmitResponse,
 	StudentPracticeExamListResponse,
@@ -39,6 +41,14 @@ export interface StudentInitialState {
 	studnetAcademicDetailsData: StudnetAcademicDetailsResponse;
 	studenttAcademicDetailLoading: boolean;
 	studentAcademicDetailError: ErrorsState;
+
+	studnetFeesOrderIdData: StudentFeesOrderIdResponse;
+	studnetFeesOrderIdLoading: boolean;
+	studnetFeesOrderIdError: ErrorsState;
+
+	studnetFeesHistoryData: StudentFeesDataResponse;
+	studentFeesHistoryLoading: boolean;
+	studentFeesHistoryError: ErrorsState;
 }
 
 const studentInitialState: StudentInitialState = {
@@ -308,15 +318,56 @@ const studentInitialState: StudentInitialState = {
 		data: [
 			{
 				studentAcademicId: "",
-				studentId:  "",
-				StudentAcademicsDegree:  "",
+				studentId: "",
+				StudentAcademicsDegree: "",
 				studentAcademicInstitution: "",
-				studentAcademicStream:  "",
-				studentAcademicCompletionYear:  "",
-				studentAcademicPercentage:  "",
+				studentAcademicStream: "",
+				studentAcademicCompletionYear: "",
+				studentAcademicPercentage: ""
 			}
 		]
-	}
+	},
+	studnetFeesHistoryData: {
+		status: false,
+		code: 1,
+		message: "",
+		result: [
+			{
+				studentPaymentId: "",
+				studentCourseId: "",
+				studentId: "",
+				payment: 0,
+				paymentOn: "",
+				paymentDue: "",
+				paymentMode: "",
+				paymentRemarks: "",
+				installmentNo: "",
+				paymentGatewayId: "",
+				course_fees: 0
+			}
+		]
+	},
+	studentFeesHistoryError: {
+		message: "",
+		code: 0,
+		errorData: {}
+	},
+	studentFeesHistoryLoading: false,
+
+	studnetFeesOrderIdData: {
+		status: false,
+		code: 0,
+		message: "",
+		data: {
+			orderId: ""
+		}
+	},
+	 studnetFeesOrderIdError:{
+		message: "",
+		code: 0,
+		errorData: {}
+	},
+	 studnetFeesOrderIdLoading:false
 };
 
 export const studentSlice = createSlice({
@@ -413,6 +464,20 @@ export const studentSlice = createSlice({
 			state.studentOnlineExamSubmitError = action.payload;
 		},
 
+		getStudentFeesHistoryDataRequest: state => {
+			state.studentFeesHistoryLoading = true;
+			state.studentFeesHistoryError = studentInitialState.studentFeesHistoryError;
+		},
+		getStudentFeesHistoryDataResponse: (state, action) => {
+			state.studentFeesHistoryLoading = false;
+			state.studnetFeesHistoryData = action.payload;
+			state.studentFeesHistoryError = studentInitialState.studentFeesHistoryError;
+		},
+		getStudentFeesHistoryDataError: (state, action) => {
+			state.studentFeesHistoryLoading = false;
+			state.studentFeesHistoryError = action.payload;
+		},
+
 		updateStudentAcademicDetailsDataRequest: (state, action) => {
 			state.studenttAcademicDetailLoading = true;
 			state.studentAcademicDetailError =
@@ -427,6 +492,19 @@ export const studentSlice = createSlice({
 		setStudentAcademicDetailsDataError: (state, action) => {
 			state.studenttAcademicDetailLoading = false;
 			state.studentAcademicDetailError = action.payload;
+		},
+		createStudentFeesOrderIdDataRequest: (state,action) => {
+			state.studnetFeesOrderIdLoading = true;
+			state.studnetFeesOrderIdError = studentInitialState.studnetFeesOrderIdError;
+		},
+		setStudentFeesOrderIdDataResponse: (state, action) => {
+			state.studnetFeesOrderIdLoading = false;
+			state.studnetFeesOrderIdData = action.payload;
+			state.studnetFeesOrderIdError = studentInitialState.studnetFeesOrderIdError;
+		},
+		setStudentFeeOrderIdDataError: (state, action) => {
+			state.studnetFeesOrderIdLoading = false;
+			state.studnetFeesOrderIdError = action.payload;
 		},
 
 	}
@@ -453,6 +531,12 @@ export const {
 	setStudentOnlineExamSubmitResponse,
 	updateStudentAcademicDetailsDataRequest,
 	setStudentAcademicDetailsDataError,
-	setStudentAcademicDetailsDataResponse
+	setStudentAcademicDetailsDataResponse,
+	getStudentFeesHistoryDataRequest,
+	getStudentFeesHistoryDataError,
+	getStudentFeesHistoryDataResponse,
+	createStudentFeesOrderIdDataRequest,
+	setStudentFeeOrderIdDataError,
+	setStudentFeesOrderIdDataResponse
 } = studentSlice.actions;
 export default studentSlice.reducer;

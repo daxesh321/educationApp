@@ -192,6 +192,26 @@ export interface StudentPracticeExamListResponse {
 	result: [];
 }
 
+export interface StudentFeesHistoryDataResponse {
+	status: boolean;
+	code: number;
+	message: string;
+	result: [
+		{
+			studentPaymentId: string;
+			studentCourseId: string;
+			studentId: string;
+			payment: number;
+			paymentOn: string;
+			paymentDue: string;
+			paymentMode: string;
+			paymentRemarks: string;
+			installmentNo: string;
+			paymentGatewayId: string;
+			course_fees: number;
+		}
+	];
+}
 export interface StudentOnlineExamListResponse {
 	status: boolean;
 	code: number;
@@ -222,17 +242,26 @@ export interface StudentOnlineExamSubmitResponse {
 	result: Array<object>;
 }
 
+export interface StudentFeesOrderIdResponse {
+	status: boolean;
+	code: number;
+	message: string;
+	data: {
+		orderId:string
+	};
+}
+
 export interface StudnetAcademicDetailsResponse {
 	statusCode: number;
-	message:string;
+	message: string;
 	data: [
 		{
 			studentAcademicId: string;
-			studentId:string;
+			studentId: string;
 			StudentAcademicsDegree: string;
 			studentAcademicInstitution: string;
 			studentAcademicStream: string;
-			studentAcademicCompletionYear:  string;
+			studentAcademicCompletionYear: string;
 			studentAcademicPercentage: string;
 		}
 	];

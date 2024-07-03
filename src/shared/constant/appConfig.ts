@@ -1,6 +1,7 @@
 import Config from "react-native-config";
 
-export const BASE_URL = Config.BASE_URL;
+export const BASE_URL:string = Config.BASE_URL;
+export const RAZORPAY_KEY_ID: string = Config.RAZORPAY_KEY_ID;
 export const OTP_TIME = {MAXIMUM_OTP_TIME: 30};
 export const REG_X = {
 	ACCEPT_NUMERIC: /\D/g,
@@ -29,7 +30,7 @@ export const enum DATE_FORMAT {
 	DDDD_DD_MMM_YYYY = "dddd, DD MMM YYYY",
 	MMM_YYYY = "MMM YYYY",
 	DD = "dd",
-	DDD = 'ddd'
+	DDD = "ddd"
 }
 
 export const enum TIME_FORMAT {
@@ -47,10 +48,14 @@ export const enum TIME_FORMAT {
 	SS = "ss",
 	HH_AM_PM = "hh A",
 	HH_24HR = "HH"
-  }
+}
 
 export const enum FEES_INSTAMENT_TYPE {
 	FIRST_INSTALMENT = "1st Instalment"
+}
+
+export const enum PAYMENT_STATUS{
+	PAID="paid"
 }
 
 export const enum DATE_MONTH_YEAR_FORMAT_TYPE {

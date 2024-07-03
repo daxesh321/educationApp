@@ -169,7 +169,12 @@
 	"studentFees": {
 		"payFees": "ücret öde",
 		"transectionHistory": "transeksiyonTarihi",
-		"payNow": "Şimdi öde"
+		"payNow": "Şimdi öde",
+		"instalment":"Taksit",
+		"downloadReceipt":"indirMakbuz",
+		"paidOn":"ücretliOn ",
+		"dueAt":"Sebebiyle ",
+		"currency":"₺"
 	},
 	"mcqs": {
 		"mcq": "MCQ",

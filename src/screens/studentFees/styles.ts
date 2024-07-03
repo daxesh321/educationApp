@@ -9,17 +9,18 @@ interface Styles {
 	renderContainer: ViewStyle;
 	trasectionTxt: TextStyle;
 	priceTxt: TextStyle;
-	instalmentContainer: ViewStyle;
 	instalmentTxt: TextStyle;
 	receiptTxt: TextStyle;
-	paidContainer: ViewStyle;
 	paidDetailsTxt: TextStyle;
 	payNowBtn: ViewStyle;
 	payNowDisableBtn: ViewStyle;
 	payNowTxt: TextStyle;
-	listSepretor:ViewStyle;
-	feesContainer:ViewStyle;
-	rightIcon:ViewStyle
+	listSepretor: ViewStyle;
+	feesContainer: ViewStyle;
+	rightIcon: ViewStyle;
+	dateContainer:ViewStyle
+	paymentContainer: ViewStyle;
+	dueDateTxt:TextStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -37,30 +38,25 @@ const styles = StyleSheet.create<Styles>({
 		padding: normalize(10),
 		marginTop: normalize(40),
 		backgroundColor: COLORS.WHITE,
-		borderRadius:normalize(10)
+		borderRadius: normalize(10),
+		maxHeight: "79%"
 	},
 	trasectionTxt: {
 		fontSize: normalize(13),
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
 		color: COLORS.GRAY20,
-		margin:normalize(10)
+		margin: normalize(10)
 	},
 	priceTxt: {
 		fontSize: normalize(18),
 		color: COLORS.PRIMARY_COLOR,
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
 	},
-	instalmentContainer: {
-		width: "100%",
-		justifyContent: "space-between",
-		flexDirection: "row",
-		alignItems: "center",
-		marginTop:normalize(10)
-	},
 	instalmentTxt: {
 		fontSize: normalize(20),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		color: COLORS.BLACK
+		color: COLORS.BLACK,
+		marginTop: normalize(5)
 	},
 	receiptTxt: {
 		fontSize: normalize(14),
@@ -68,21 +64,22 @@ const styles = StyleSheet.create<Styles>({
 		color: COLORS.BLACK,
 		textDecorationLine: "underline"
 	},
-	paidContainer: {
-		flexDirection: "row",
-		alignItems: "center",
-		marginTop: normalize(5)
-	},
 	paidDetailsTxt: {
 		fontSize: normalize(13),
 		color: COLORS.GRAY20,
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
+		textTransform: "capitalize"
+	},
+	dueDateTxt:{
+		fontSize: normalize(13),
+		color: COLORS.GRAY20,
+		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
+		textTransform: "capitalize",
+		marginTop:normalize(5)
 	},
 	payNowBtn: {
-		width: "35%",
 		backgroundColor: COLORS.PRIMARY_COLOR,
-		borderRadius: normalize(5),
-		opacity: 1
+		borderRadius: normalize(5)
 	},
 	payNowDisableBtn: {
 		width: "35%",
@@ -98,13 +95,23 @@ const styles = StyleSheet.create<Styles>({
 	listSepretor: {
 		backgroundColor: COLORS.GRAY_30,
 		height: normalize(1),
-		margin:normalize(10)
+		margin: normalize(10)
 	},
-	feesContainer:{
-		padding: normalize(10),
+	feesContainer: {
+		flexDirection: "row",
+		justifyContent: "space-between",
+		alignItems: "center"
 	},
-	rightIcon:{
-		marginRight:normalize(10)
+	rightIcon: {
+		marginRight: normalize(10)
+	},
+	paymentContainer: {
+		marginTop: normalize(20)
+	},
+	dateContainer: {
+		flexDirection: "row",
+		marginTop: normalize(5),
+		alignItems: "center"
 	}
 });
 

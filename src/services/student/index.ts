@@ -73,6 +73,23 @@ const getStudentCourseDetails = (payload: StudentTimeTablePayload) => {
 	});
 };
 
+const getStudentFeesDetails = (payload: StudentTimeTablePayload) => {
+	return new Promise((resolve, reject) => {
+		const studentId = payload.studentId;
+		const request = {
+			method: REQUEST_METHOD.GET,
+			headers: requestHeader.applicationJsonWithoutToken()
+		};
+		const URL = `${API_URL.STUDENT_FEES_HISTORY_DETAILS}${studentId}`;
+		requestService
+			.callServiceApi(URL, request)
+			.then(response => resolve(response))
+			.catch(error => reject(error));
+	});
+};
+
+
+
 const getPracticeExamList = (payload: StudentPracticeExamListPayload) => {
 	return new Promise((resolve, reject) => {
 		const request = {
@@ -107,6 +124,22 @@ const getOnlineExamList = (payload: OnlineExamListPayload) => {
 			.catch(error => reject(error));
 	});
 };
+const createStudentFeesOrderId = (payload: any) => {
+	return new Promise((resolve, reject) => {
+		const request = {
+			method: REQUEST_METHOD.POST,
+			headers: requestHeader.applicationJsonWithoutToken(),
+			data: payload
+		};
+		const URL = `${API_URL.CREATE_STUDENT_FEES_ORDER_ID}`;
+		requestService
+			.callServiceApi(URL, request)
+			.then(response => resolve(response))
+			.catch(error => reject(error));
+	});
+};
+
+
 
 const getOnlineExamSubmit = (payload: OnlineExamSubmitPlayload) => {
 	return new Promise((resolve, reject) => {
@@ -157,5 +190,7 @@ export const studentService = {
 	getPracticeExamList,
 	getOnlineExamList,
 	getOnlineExamSubmit,
-	updateAcademicDetails
+	updateAcademicDetails,
+	getStudentFeesDetails,
+	createStudentFeesOrderId
 };
