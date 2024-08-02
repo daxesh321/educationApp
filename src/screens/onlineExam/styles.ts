@@ -35,9 +35,9 @@ interface Styles {
 	totalTxt: TextStyle;
 	timeContainer: ViewStyle;
 	scrollContainer: ViewStyle;
-	nextButton:ViewStyle;
-	btnContiner:ViewStyle;
-	seletedOptionsContainer:ViewStyle
+	nextButton: ViewStyle;
+	btnContiner: ViewStyle;
+	seletedOptionsContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -46,20 +46,21 @@ const styles = StyleSheet.create<Styles>({
 		backgroundColor: COLORS.WHITE_40
 	},
 	headerContainer: {
-		alignItems: "center",
-		justifyContent: "center",
+		justifyContent: "space-between",
 		paddingHorizontal: 15,
-		alignSelf:'center',
-		width:'100%',
-		padding:normalize(10),
+		width: "100%",
+		padding: normalize(10),
+		flexDirection: "row"
 	},
 	backIconContainer: {
+		alignSelf: "flex-start",
 		padding: normalize(10)
 	},
 	headerTxt: {
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		fontSize: normalize(34),
-		color: COLORS.BLACK
+		fontSize: normalize(20),
+		color: COLORS.BLACK,
+		textTransform: "capitalize"
 	},
 	timeTxt: {
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
@@ -69,13 +70,13 @@ const styles = StyleSheet.create<Styles>({
 	editBtnTxt: {
 		fontSize: normalize(14),
 		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR,
-		color: COLORS.WHITE
+		color: COLORS.WHITE,
+		padding: normalize(1)
 	},
 	editBtn: {
-		marginLeft: normalize(20),
+		padding: normalize(10),
 		backgroundColor: COLORS.BLACK,
-		borderRadius: normalize(20),position:'absolute',
-		right:normalize(10)
+		borderRadius: normalize(20)
 	},
 	detailsContainer: {
 		paddingHorizontal: normalize(20),
@@ -111,11 +112,11 @@ const styles = StyleSheet.create<Styles>({
 		padding: normalize(20),
 		borderRadius: normalize(5),
 		borderWidth: normalize(1),
-		borderColor: COLORS.LIGHT_PINK_10,
+		borderColor: COLORS.GRAY_30,
 		flexDirection: "row",
 		justifyContent: "space-between"
 	},
-	rightOptionsContainer: {
+	selectedOptionsContainer:{
 		backgroundColor: COLORS.LIGHT_PINK_10,
 		width: "90%",
 		padding: normalize(20),
@@ -123,7 +124,17 @@ const styles = StyleSheet.create<Styles>({
 		borderWidth: normalize(1),
 		borderColor: COLORS.PRIMARY_COLOR,
 		flexDirection: "row",
-
+		justifyContent: "space-between"
+	},
+	
+	rightOptionsContainer: {
+		backgroundColor: COLORS.LIGHT_PINK_10,
+		width: "90%",
+		padding: normalize(20),
+		borderRadius: normalize(5),
+		borderWidth: normalize(1),
+		borderColor: COLORS.PRIMARY_COLOR,
+		flexDirection: "row"
 	},
 	wrongOptionsContainer: {
 		backgroundColor: COLORS.LIGHT_PINK_10,
@@ -149,7 +160,7 @@ const styles = StyleSheet.create<Styles>({
 		alignSelf: "center",
 		marginBottom: normalize(10)
 	},
-	btnContiner:{
+	btnContiner: {
 		flexDirection: "row",
 		marginTop: normalize(10),
 		alignSelf: "center",
@@ -174,16 +185,15 @@ const styles = StyleSheet.create<Styles>({
 	},
 	nextBtn: {
 		width: "45%",
-		backgroundColor:COLORS.PRIMARY_COLOR,
-		padding:normalize(20)
+		backgroundColor: COLORS.PRIMARY_COLOR,
+		padding: normalize(20)
 	},
-	nextButton:{
+	nextButton: {
 		width: "45%",
-		alignSelf:'center',
-		justifyContent:'center',
-		alignItems:'center',
-		backgroundColor:COLORS.PRIMARY_COLOR
-		
+		alignSelf: "center",
+		justifyContent: "center",
+		alignItems: "center",
+		backgroundColor: COLORS.PRIMARY_COLOR
 	},
 	questionTxt: {
 		fontSize: normalize(18),
@@ -227,15 +237,13 @@ const styles = StyleSheet.create<Styles>({
 		color: COLORS.BLACK
 	},
 	timeContainer: {
-		flexDirection: "row",
-		alignItems: "center"
+		flexDirection: "row"
 	},
 	scrollContainer: {
 		flex: 1,
 		paddingBottom: normalize(100)
 	},
-	 seletedOptionsContainer:{
-		
+	seletedOptionsContainer: {
 		width: "90%",
 		padding: normalize(20),
 		borderRadius: normalize(5),

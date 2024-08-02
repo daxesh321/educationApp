@@ -10,6 +10,10 @@ import {
 	getRequestHideLoader,
 	getRequestShowLoader
 } from "@redux/appState/loaderWrapper/slice";
+import {store} from "@redux/configureStore";
+import {authService} from "./auth";
+import {setAuthToken} from "@redux/appState/auth/slice";
+import { ERROR_TYPE } from "@shared/constant/appConfig";
 
 interface ErrorResponse {
 	data: {
@@ -26,11 +30,16 @@ export enum REQUEST_METHOD {
 	PATCH = "PATCH"
 }
 // Axios Configuration
-const cancelToken: CancelTokenSource = axios.CancelToken.source();
-const dispatch = getErrorDispatch()
+const dispatch = getErrorDispatch();
+
 axios.interceptors.request.use(
 	(config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
+		const loginToken = store.getState().authSlice.authToken;
+		
 		// You can modify the request config here (e.g., adding headers, logging)
+		if (loginToken) {
+			config.headers.Authorization = `Bearer ${loginToken.accessToken}`;
+		}
 
 		dispatch(getRequestShowLoader());
 		return config;
@@ -47,8 +56,24 @@ axios.interceptors.response.use(
 		return response;
 	},
 	error => {
+		const loginToken = store.getState().authSlice.authToken.refreshToken;
+		if (error.response.data.message === ERROR_TYPE.AUTH_TOKEN_EXPIRED) {
+			authService
+				.getAuthRefreshToken(loginToken)
+				.then((res: any) => {
+					dispatch(
+						setAuthToken({
+							accessToken: res.result.accessToken,
+							refreshToken: res.result.refreshToken
+						})
+					);
+				})
+				.catch(err => {
+				});
+		}
 		dispatch(getRequestHideLoader());
-		errorHandling(error.response.data);
+		error.response.data.message !== ERROR_TYPE.AUTH_TOKEN_EXPIRED &&
+			errorHandling(error.response.data);
 		return Promise.reject(error.response);
 	}
 );
@@ -65,7 +90,7 @@ const fetchAxios = <T>(
 ): Promise<T> => {
 	return new Promise((resolve, reject) => {
 		axios
-			.request<T>({url, ...request, cancelToken: cancelToken.token})
+			.request<T>({url, ...request})
 			.then((response: AxiosResponse<T>) => {
 				resolve(response.data);
 			})

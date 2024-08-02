@@ -86,15 +86,19 @@
 	"course": {
 		"course": "kurs",
 		"modules": "modüller",
+		"module": "modül",
+		"topic": "Başlık",
 		"topics": "konular",
 		"pdf": "PDF",
 		"mcq": "MCQ",
-		"myCourse": "Kursum"
+		"myCourse": "Kursum",
+		"end": "Son"
 	},
 	"attendance": {
 		"attendance": "Attendance",
-		"submit":"Göndermek",
+		"submit": "Göndermek",
 		"noStudentsAvailable": "Öğrenci Yok",
+		"submitAttendanceSuccessfully": "Katılımı Başarıyla Gönderin",
 		"looksLikeYouDoNotHaveAnyStudentsForTheLecture": "Görünüşe göre ders için öğrenciniz yok"
 	},
 	"profile": {
@@ -109,7 +113,8 @@
 		"bankInformation": "banka bilgisi",
 		"errorLoadingDataPleaseTryAgain": "Veriler yüklenirken hata oluştu.Lütfen tekrar deneyin.",
 		"applicableFrom": "uygulanabilirBaşlangıç",
-		"indiaCode": "+91-",
+		"indiaCode": "+91 - ",
+		"indiaPhoneCode": "+91-",
 		"hour": "/saat"
 	},
 	"studentMcq": {
@@ -151,7 +156,8 @@
 		"companyName": "Şirket Adı",
 		"designation": "Pozisyon",
 		"profile": "Profil",
-		"experience": "Deneyim"
+		"experience": "Deneyim",
+		"years": "yıllar"
 	},
 	"studentEditDetailsModel": {
 		"degree": "Derece",
@@ -170,11 +176,13 @@
 		"payFees": "ücret öde",
 		"transectionHistory": "transeksiyonTarihi",
 		"payNow": "Şimdi öde",
-		"instalment":"Taksit",
-		"downloadReceipt":"indirMakbuz",
-		"paidOn":"ücretliOn ",
-		"dueAt":"Sebebiyle ",
-		"currency":"₺"
+		"instalment": "Taksit",
+		"downloadReceipt": "indirMakbuz",
+		"paidOn": "ücretliOn ",
+		"dueAt": "Sebebiyle ",
+		"currency": "₺",
+		"noFeesDataAvailable": "noFeesDataMevcut",
+		"cancelPayment": "İptalÖdeme"
 	},
 	"mcqs": {
 		"mcq": "MCQ",
@@ -185,17 +193,50 @@
 		"usAccounting": "ABD Muhasebesi",
 		"previous": "Öncesi",
 		"next": "Sonraki",
-		"endExam": "sınav sonu"
+		"endExam": "sınav sonu",
+		"noMcqAvailable": "no Mcq Mevcut",
+		"endPractice": "Uygulamayı Bitir"
 	},
 	"practiceExam": {
 		"usAccounting": "ABD Muhasebesi",
 		"previous": "Öncesi",
 		"next": "Sonraki",
 		"endExam": "sınav sonu",
-		"endPractice": "End Practice"
+		"endPractice": "Uygulamayı Bitir"
 	},
 	"examModule": {
 		"yourExamIsOver": "SınavınızBitti",
 		"backToDashboard": "Kontrol Paneline Geri Dön"
+	},
+	"courseDetails": {
+		"topic": "Başlık",
+		"topics": "Konular",
+		"video": "Video",
+		"videos": "Videolar",
+		"videoIsExpired": "Videonun Süresi Doldu",
+		"unlockedFor48Hours": "48 saat boyunca kilidi açıldı",
+		"courseContent": "Kurs içeriği",
+		"pdf": "PDF'ler",
+		"pages": "Sayfalar",
+		"min": "dk"
+	},
+	"documentOpen": {
+		"fileDownloadSuccessfully": "Dosya Başarıyla İndirildi",
+		"somethingWentWrong": "Bir şeyler yanlış gitti"
+	},
+	"studnetFeesReceiptModel":{
+		"downloadReceipt":"Makbuzu İndir",
+		"studentName":"Öğrenci adı",
+		"studentEmail":"Student Email",
+		"totalAmount":"Öğrenci E-postası",
+		"paymentDate":"Ödeme tarihi"
+	},
+	"rezorPayPayment":{
+		"paymentSuccess":"Başarılı ödeme",
+		"yourPaymentWassuccessful":"Ödemeniz başarılı oldu",
+		"paymentCancelled":"Ödeme İptal Edildi",
+		"youHaveCancelledThePayment":"Ödemeyi iptal ettiniz",
+		"PaymentError":"Ödeme hatası",
+		"anErrorOccurredDuringThePaymentProcess":"Ödeme işlemi sırasında bir hata oluştu"
 	}
 }

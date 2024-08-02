@@ -15,6 +15,8 @@ import {facultyService} from "@services/faculty";
 import {FacultyAttendanceListDataResponse, FacultyTimeTableDataResponse,FacultyDetailsDataResponse, TakeAttendanceDataResponse} from "./responseModel";
 import { RootState } from "@redux/configureStore";
 import { PayloadAction } from "@reduxjs/toolkit";
+import { showSnackbar } from "@shared/components/customSnackBar";
+import localStrings from "@shared/localization";
 
 interface GetFacultyAttendancePayload{
 	timeTableId:string
@@ -72,7 +74,9 @@ function* takeStudentAttendanceData(
 			yield put(
 				setTakeAttendanceResponse(takeAttendanceResponse)
 			);
+			yield call(showSnackbar,{title:localStrings.attendance.submitAttendanceSuccessfully,type:'success'})
 		}
+
 	} catch (error) {
 		yield put(setTakeAttendanceError(error));
 	}

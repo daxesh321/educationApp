@@ -18,9 +18,10 @@ interface OnlineExamListPayload{
 }
 
 interface OnlineExamSubmitPlayload{
-	timetableId:string
-	startTime:string
-	answer:string
+	remainingTime:string
+	answerTime:string
+	answer:string;
+	timetableId :string
 }
 
 interface UpdateAcademicDetailsPayload{
@@ -60,7 +61,7 @@ const getStudentDetails = (payload: StudentTimeTablePayload) => {
 
 const getStudentCourseDetails = (payload: StudentTimeTablePayload) => {
 	return new Promise((resolve, reject) => {
-		const studentId = payload.studentId;
+		const studentId = payload.studentId;	
 		const request = {
 			method: REQUEST_METHOD.GET,
 			headers: requestHeader.applicationJsonWithoutToken()
@@ -142,25 +143,28 @@ const createStudentFeesOrderId = (payload: any) => {
 
 
 const getOnlineExamSubmit = (payload: OnlineExamSubmitPlayload) => {
-	return new Promise((resolve, reject) => {
-		const timetableId = payload.timetableId;
-		const startTime = payload.startTime;
-		const answer = payload.answer;
-		const reqPayload = {
-			answerTime: startTime,
-			answer: answer
-		};
-		const request = {
-			method: REQUEST_METHOD.POST,
-			headers: requestHeader.applicationJsonWithoutToken(),
-			data: reqPayload
-		};
-		const URL = `${API_URL.STUDENT_ONLINE_EXAM_SUBMIT}${timetableId}`;
-		requestService
-			.callServiceApi(URL, request)
-			.then(response => resolve(response))
-			.catch(error => reject(error));
-	});
+    return new Promise((resolve, reject) => {
+        const remainingTime = payload.remainingTime.toString(); // Updated field
+        const answerTime = payload.answerTime;
+        const answer = payload.answer;
+		const timetableId = payload.timetableId;		
+        const reqPayload = {
+            remainingTime: remainingTime, // Updated field
+            answerTime: answerTime,
+            answer: answer
+        };
+        const request = {
+            method: REQUEST_METHOD.POST,
+            headers: requestHeader.applicationJsonWithoutToken(),
+            data: reqPayload
+        };
+        const URL =  `${API_URL.STUDENT_ONLINE_EXAM_SUBMIT}${timetableId}`; // Adjust if needed
+      
+        requestService
+            .callServiceApi(URL, request)
+            .then(response => resolve(response))
+            .catch(error => reject(error));
+    });
 };
 
 const updateAcademicDetails = (payload: UpdateAcademicDetailsPayload) => {
@@ -183,6 +187,39 @@ const updateAcademicDetails = (payload: UpdateAcademicDetailsPayload) => {
 	});
 };
 
+const handleRezorpayPaymentCallbackDetails = (payload: any) => {
+	return new Promise((resolve, reject) => {
+	
+		const request = {
+			method: REQUEST_METHOD.POST,
+			headers: requestHeader.applicationJsonWithoutToken(),
+			data: payload
+		};
+		const URL = `${API_URL.HANDLE_RAZORPAY_PAYMNET_CALL_BACK}`;
+		requestService
+			.callServiceApi(URL, request)
+			.then(response => resolve(response))
+			.catch(error => reject(error));
+	});
+};
+
+
+const handleStudentOnlineEndExam = (payload: any) => {
+	return new Promise((resolve, reject) => {
+	
+		const request = {
+			method: REQUEST_METHOD.POST,
+			headers: requestHeader.applicationJsonWithoutToken(),
+			data: payload
+		};
+		const URL = `${API_URL.HANDLE_STUDENT_ONLINE_EXAM}`;
+		requestService
+			.callServiceApi(URL, request)
+			.then(response => resolve(response))
+			.catch(error => reject(error));
+	});
+};
+
 export const studentService = {
 	getStudentTimeTable,
 	getStudentDetails,
@@ -192,5 +229,7 @@ export const studentService = {
 	getOnlineExamSubmit,
 	updateAcademicDetails,
 	getStudentFeesDetails,
-	createStudentFeesOrderId
+	createStudentFeesOrderId,
+	 handleRezorpayPaymentCallbackDetails,
+	handleStudentOnlineEndExam
 };

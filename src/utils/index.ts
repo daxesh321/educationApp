@@ -1,5 +1,10 @@
 import moment from "moment";
 import {isAndroid} from "./deviceInfo";
+import RNFS from 'react-native-fs';
+import { jwtDecode } from "jwt-decode";
+import localStrings from "@shared/localization";
+import { showSnackbar } from "@shared/components/customSnackBar";
+import { TIME_FORMAT } from "@shared/constant/appConfig";
 interface Data {
 	[key: string]: string | string[] | undefined;
 }
@@ -74,3 +79,64 @@ export const generateUniqueImageName = (userId:string) => {
     const timestamp = moment().format('YYYYMMDD_HHmmss');
     return `image_${userId}_${timestamp}.jpg`;
 };
+
+export const getMainDocumentDirectoryFS = () => {
+	if (isAndroid()) {
+	  return RNFS.DownloadDirectoryPath;
+	} else {
+	  return RNFS.DocumentDirectoryPath;
+	}
+  };
+
+
+export const isTokenExpired = (token:any) => {
+	const decodedToken:any = jwtDecode(token)
+	const currentTime = Date.now() / 1000
+	return decodedToken.exp < currentTime
+  }
+
+  export const formatDuration = (duration: number) => {
+	const formattedDuration = moment.utc(duration * 1000).format("m:ss");
+	return `${formattedDuration} ${localStrings.courseDetails.min}`;
+};
+
+export const downloadFile = async (url: string) => {
+    try {
+        // Extract the file name from the URL
+        const fileName = url.split('/').pop();
+        if (!fileName) {
+            throw new Error('Invalid URL: Unable to extract file name');
+        }
+
+        // Define folder and file paths
+        const mainDir = getMainDocumentDirectoryFS();
+        const folderPath = `${mainDir}/Accquaint`;
+        const filePath = `${folderPath}/${fileName}`;
+
+        // Ensure the directory exists
+        if (!(await RNFS.exists(folderPath))) {
+            await RNFS.mkdir(folderPath);
+        }
+
+        // Download the file
+        await RNFS.downloadFile({
+            fromUrl: url,
+            toFile: filePath,
+            background: true,
+            discretionary: true
+        }).promise;
+
+        // Notify user of success
+        showSnackbar({ title: "File Downloaded Successfully", type: "success" });
+
+    } catch (error) {
+        // Notify user of failure
+        showSnackbar({ title: "Something Went Wrong", type: "warning" });
+    }
+};
+
+export const convertToHHMMSS = (seconds: number) => {
+	const duration = moment.duration(seconds, "seconds");
+	return moment.utc(duration.asMilliseconds()).format(TIME_FORMAT.HHMMSS);
+}
+export const optionLabels = ["A", "B", "C", "D"];

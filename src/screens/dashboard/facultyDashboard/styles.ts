@@ -41,6 +41,7 @@ interface Styles {
 	profileIcon: ImageStyle;
 	iconConatiner: ViewStyle;
 	profileImage: ImageStyle;
+	disableContainer:ViewStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -255,6 +256,14 @@ const styles = StyleSheet.create<Styles>({
 		height: normalize(37),
 		width: normalize(38),
 		borderRadius: normalize(20)
-	}
+	},
+	disableContainer:{
+		justifyContent: "center",
+		alignItems: "center",
+		backgroundColor: COLORS.BORDER_COLOR10,
+		padding: normalize(10),
+		borderRadius: normalize(5),
+		marginTop: normalize(10)
+	},
 });
 export default styles;

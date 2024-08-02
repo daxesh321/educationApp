@@ -167,7 +167,7 @@ const StudentAcademicDetails = () => {
 					value4={detail.completionYear}
 					additionalKey
 					key5={localStrings.stundentAcademicDetails.percentage}
-					value5={detail.percentage}
+					value5={`${detail?.percentage}%`}
 				/>
 			)),
 		[studentData]
@@ -180,12 +180,13 @@ const StudentAcademicDetails = () => {
 				<TouchableOpacity
 					style={styles.backIconContainer}
 					onPress={() => NavigatorService.back()}>
-					<SvgIcons.BACK_ICON height={normalize(22)} width={normalize(41)} />
+					<SvgIcons.BACK_ICON height={normalize(22)} width={normalize(22)} />
 				</TouchableOpacity>
 				<Text style={styles.titleTxt}>
 					{localStrings.stundentAcademicDetails.academicDetails}
 				</Text>
 			</View>
+			<View style={{paddingHorizontal:normalize(10)}}>
 			{renderAcademicDetails}
 			<CustomButton
 				title={localStrings.stundentAcademicDetails.saveDetails}
@@ -193,8 +194,9 @@ const StudentAcademicDetails = () => {
 				disabled={hasModifed}
 				txtStyle={styles.btnTxt}
 				onPress={handleOnSaveDetails}
+				shadow={!hasModifed ?true:false}
 			/>
-
+			</View>		
 			{visible && (
 				<StudentEditDetailsModel
 					title={localStrings.stundentAcademicDetails.editAcedemicDetails}
@@ -202,7 +204,7 @@ const StudentAcademicDetails = () => {
 					onClose={() => setVisible(false)}
 					visible={visible}
 					academicInfo={acedemicInfo}
-					onPressOutside={() => setVisible(false)}
+					onPressOutside={() => setVisible(false)}		
 				/>
 			)}
 		</SafeAreaView>

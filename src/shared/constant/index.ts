@@ -24,7 +24,10 @@ export enum SCREENS {
 	MCQ_EXAM="McqExam",
 	ONLINE_MCQ_EXAM="OnlineMcqExam",
 	STUNDET_DETAILS="StudentAcademicDetails",
-	STUDENT_WORK_EXPERIENCE="StudentWorkExperience"
+	STUDENT_WORK_EXPERIENCE="StudentWorkExperience",
+	STUDENT_COURSE_DETAILS="CourseDetails",
+	DOCUMENT_OPEN="DocumentOpen",
+	TOPIC_VIDEO="TopicVideo",
 }
 
 export const TAB_BAR_ICON = {
@@ -60,6 +63,6 @@ export const TAB_BAR_ICON = {
 
 export enum EVENT_TYPE {
 	LECTURE = "lecture",
-	ONLINE_EXAM="online_exa",
+	ONLINE_EXAM="online_exam",
 	OFFLINE_EXAM="online_exam",
 }

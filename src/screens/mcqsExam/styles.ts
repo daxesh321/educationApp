@@ -110,7 +110,7 @@ const styles = StyleSheet.create<Styles>({
 		padding: normalize(20),
 		borderRadius: normalize(5),
 		borderWidth: normalize(1),
-		borderColor: COLORS.LIGHT_PINK_10,
+		borderColor: COLORS.GRAY_30,
 		flexDirection: "row",
 		justifyContent: "space-between"
 	},

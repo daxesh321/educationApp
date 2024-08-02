@@ -43,7 +43,13 @@ import CameraIcon from "@assets/svg/cameraIcon.svg"
 import GallaryIcon from "@assets/svg/gallryIcon.svg"
 import CloseIcon from "@assets/svg/closeIcon.svg"
 import LeftIcon from "@assets/svg/leftIcon.svg"
-
+import LineIcon from "@assets/svg/lineIcon.svg"
+import VideoIcon from "@assets/svg/videoIcon.svg"
+import PdfIcon from "@assets/svg/pdfIcon.svg"
+import LockOpen from "@assets/svg/lockOpen.svg"
+import DowloadIcon from "@assets/svg/dowloadIcon.svg"
+import PlayIcon from "@assets/svg/playIcon.svg"
+import LockIcon from "@assets/svg/lockIcon.svg"
 
 export const SvgIcons = {
 	EMAIL: Email,
@@ -90,5 +96,12 @@ export const SvgIcons = {
 	CAMERA_ICON:CameraIcon,
 	GALLARY_ICON:GallaryIcon,
 	CLOSE_ICON:CloseIcon,
-	LEFT_ICON:LeftIcon
+	LEFT_ICON:LeftIcon,
+	LINE_ICON:LineIcon,
+	VIDEO_ICON:VideoIcon,
+	PDF_ICON:PdfIcon,
+	LOCK_OPEN_ICON:LockOpen,
+	DOWLOAD_ICON:DowloadIcon,
+	PLAY_ICON:PlayIcon,
+	LockIcon:LockIcon
 };

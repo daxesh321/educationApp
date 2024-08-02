@@ -932,7 +932,7 @@ export const courseData = [
 		modules: [
 			{
 				courseModuleId: "c7e621a0-1dec-449b-86d3-d8f4b342acd8",
-				courseModuleName: "force",
+				courseModuleName: "Physics",
 				topics: [
 					{
 						courseModuleTopicId: "78e68c5d-e481-4ad9-9ae3-afaab397d47f",
@@ -969,7 +969,7 @@ export const courseData = [
 		modules: [
 			{
 				courseModuleId: "c7e621a0-1dec-449b-86d3-d8f4b342acd8",
-				courseModuleName: "force",
+				courseModuleName: "Maths",
 				topics: [
 					{
 						courseModuleTopicId: "78e68c5d-e481-4ad9-9ae3-afaab397d47f",
@@ -1012,7 +1012,7 @@ export const courseData = [
 		modules: [
 			{
 				courseModuleId: "c7e621a0-1dec-449b-86d3-d8f4b342acd8",
-				courseModuleName: "force",
+				courseModuleName: "English",
 				topics: [
 					{
 						courseModuleTopicId: "78e68c5d-e481-4ad9-9ae3-afaab397d47f",

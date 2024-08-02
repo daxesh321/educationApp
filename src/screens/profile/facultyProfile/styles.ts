@@ -42,7 +42,8 @@ const styles = StyleSheet.create<Styles>({
 	},
 	headerContainer: {
 		flexDirection: "row",
-		alignItems: "center"
+		alignItems: "center",
+		marginTop:normalize(20)
 	},
 	scrollContainer: {
 		paddingBottom: normalize(80),
@@ -87,17 +88,17 @@ const styles = StyleSheet.create<Styles>({
 		width: "100%"
 	},
 	userDetailsSubContainer: {
-		height: normalize(76),
 		width: "48%",
 		backgroundColor: COLORS.WHITE,
 		borderRadius: normalize(10),
 		justifyContent: "center",
-		padding: normalize(20)
+		padding: normalize(10)
 	},
 	userMainTxt: {
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		fontSize: normalize(16),
-		color: COLORS.BLACK
+		color: COLORS.BLACK,
+		
 	},
 	userDetailTxt: {
 		fontSize: normalize(13),
@@ -108,7 +109,7 @@ const styles = StyleSheet.create<Styles>({
 	userEmailDetailsContainer: {
 		backgroundColor: COLORS.WHITE,
 		marginTop: normalize(10),
-		padding: normalize(20),
+		padding: normalize(10),
 		borderRadius: normalize(10)
 	},
 	aboutMeTxt: {
@@ -119,8 +120,8 @@ const styles = StyleSheet.create<Styles>({
 	},
 	editIconContainer: {
 		position: "absolute",
-		right: normalize(10),
-		bottom: normalize(60)
+		right: normalize(0),
+		top: normalize(-10),
 	},
 	backIconContainer: {
 		padding: normalize(10)

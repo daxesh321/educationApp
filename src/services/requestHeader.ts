@@ -2,7 +2,8 @@ export enum ACCEPT_SERVICE {
 	APPLICATION_JSON = "application/json",
 	MULTIPART_DATA = "multipart/form-data",
 	IMAGE = "image/jpeg",
-	WEB_CONTENT_JSON = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7"
+	WEB_CONTENT_JSON = "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7",
+	VIDEO = "video/mp4"
 }
 
 const applicationForWebView = () => ({
@@ -33,6 +34,10 @@ const multiPartData = () => ({
 	"Content-type": ACCEPT_SERVICE.MULTIPART_DATA
 });
 
+const videoData =  () => ({
+	Accept: ACCEPT_SERVICE.VIDEO
+});
+
 const imageData = (authToken: string) => ({
 	accept: ACCEPT_SERVICE.IMAGE,
 	authorization: authToken
@@ -44,5 +49,6 @@ export const requestHeader = {
 	applicationJsonWithHeader,
 	applicationJsonWithoutToken,
 	imageData,
-	multiPartData
+	multiPartData,
+	videoData
 };

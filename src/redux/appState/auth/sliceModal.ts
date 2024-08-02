@@ -16,16 +16,17 @@ export interface SendOtpState {
 export interface VerifyOtpState {
 	code: number;
 	message: string;
-	facultyId: "",
-	studentID: "",
+	facultyId: "";
+	studentID: "";
 	result: {
 		accessToken: string;
 		refreshToken: string;
+		permissions: [];
 		userData: {
 			mobileAccess: boolean;
 			roleName: string;
 			userId: string;
-			userPermission:Array<object> // Adjust based on the actual structure of userPermission
+			userPermission: Array<object>; // Adjust based on the actual structure of userPermission
 			userRole: string;
 		};
 	};
@@ -41,9 +42,9 @@ export interface VerifyEmailState {
 	result: {
 		accessToken: string;
 		refreshToken: string;
-		permissions: Array<object>;
-		facultyId:"",
-			studentID:"",
+		permissions: [];
+		facultyId: "";
+		studentID: "";
 		userData: {
 			mobileAccess: boolean;
 			roleName: string;
@@ -63,6 +64,11 @@ export interface ForgotPasswordState {
 	message: string;
 	result: object;
 	status: boolean;
+}
+
+export interface AuthTokenState {
+	accessToken: string;
+	refreshToken: string;
 }
 
 /**

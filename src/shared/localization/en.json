@@ -86,15 +86,20 @@
 	"course": {
 		"course": "Course",
 		"modules": "Modules",
+		"module":"module",
+		"topic": "Topic",
 		"topics": "Topics",
 		"pdf": "PDF",
 		"mcq": "MCQ",
+		"end":"End",
 		"myCourse": "My Course"
+		
 	},
 	"attendance": {
 		"attendance": "Attendance",
 		"submit":"Submit",
 		"noStudentsAvailable": "No Students Available",
+		"submitAttendanceSuccessfully":"Submit Attendance Successfully",
 		"looksLikeYouDoNotHaveAnyStudentsForTheLecture": "Looks like you don't have any students for the lecture"
 	},
 	"profile": {
@@ -109,7 +114,8 @@
 		"bankInformation": "Bank Information",
 		"errorLoadingDataPleaseTryAgain": "Error loading data. Please try again.",
 		"applicableFrom": "Applicable from",
-		"indiaCode": "+91-",
+		"indiaCode": "+91 - ",
+		"indiaPhoneCode":"+91-",
 		"hour": "/hour"
 	},
 	"studentMcq": {
@@ -151,7 +157,8 @@
 		"companyName": "Company Name",
 		"designation": "Designation",
 		"profile": "Profile",
-		"experience": "Experience"
+		"experience": "Experience",
+		"years":"years"
 	},
 	"studentEditDetailsModel": {
 		"degree": "Degree",
@@ -174,7 +181,9 @@
 		"downloadReceipt":"Download Receipt",
 		"paidOn":"paid on ",
 		"dueAt":"Due at ",
-		"currency":"₹"
+		"currency":"₹",
+		"noFeesDataAvailable":"No Fees Data Available",
+		"cancelPayment":"cancelPayment"
 	},
 	"mcqs": {
 		"mcq": "MCQ",
@@ -185,7 +194,9 @@
 		"usAccounting": "US Accounting",
 		"previous": "Previous",
 		"next": "Next",
-		"endExam": "End Exam"
+		"endExam": "End Exam",
+		"noMcqAvailable":"No Mcq Available",
+		"endPractice": "End Practice"
 	},
 	"practiceExam": {
 		"usAccounting": "US Accounting",
@@ -197,5 +208,36 @@
 	"examModule": {
 		"yourExamIsOver": "Your Exam is Over",
 		"backToDashboard": "Back to Dashboard"
+	},
+	"courseDetails":{
+		"topic":"Topic",
+		"topics":"Topics",
+		"video":"Video",
+		"videos":"Videos",
+		"videoIsExpired":"Video is Expired",
+		"unlockedFor48Hours":"Unlocked for 48 hours",
+		"courseContent":"Course content",
+		"pdf":"PDF",
+		"pages":"Pages",
+		"min":"min"
+	},
+	"documentOpen":{
+		"fileDownloadSuccessfully":"File Download Successfully",
+		"somethingWentWrong":"Something Went Wrong"
+	},
+	"studnetFeesReceiptModel":{
+		"downloadReceipt":"Download Receipt",
+		"studentName":"Student Name",
+		"studentEmail":"Student Email",
+		"totalAmount":"Total Amount",
+		"paymentDate":"Payment Date"
+	},
+	"rezorPayPayment":{
+		"paymentSuccess":"Payment Success",
+		"yourPaymentWassuccessful":"Your payment was successful",
+		"paymentCancelled":"Payment Cancelled",
+		"youHaveCancelledThePayment":"You have cancelled the payment",
+		"PaymentError":"Payment Error",
+		"anErrorOccurredDuringThePaymentProcess":"An error occurred during the payment process"
 	}
 }

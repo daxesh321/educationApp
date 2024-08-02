@@ -18,9 +18,11 @@ interface Styles {
 	listSepretor: ViewStyle;
 	feesContainer: ViewStyle;
 	rightIcon: ViewStyle;
-	dateContainer:ViewStyle
+	dateContainer: ViewStyle;
 	paymentContainer: ViewStyle;
-	dueDateTxt:TextStyle
+	dueDateTxt: TextStyle;
+	containContainer: ViewStyle;
+	dowloadReceiptContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -30,16 +32,19 @@ const styles = StyleSheet.create<Styles>({
 		backgroundColor: COLORS.WHITE_40
 	},
 	headerTxt: {
-		fontSize: normalize(34),
+		fontSize: normalize(20),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		color: COLORS.BLACK
+		color: COLORS.BLACK,
+		marginTop: normalize(40)
 	},
 	renderContainer: {
 		padding: normalize(10),
-		marginTop: normalize(40),
+		marginTop: normalize(20),
 		backgroundColor: COLORS.WHITE,
 		borderRadius: normalize(10),
-		maxHeight: "79%"
+		maxHeight: "79%",
+		flex: 1,
+		marginBottom: normalize(110)
 	},
 	trasectionTxt: {
 		fontSize: normalize(13),
@@ -70,19 +75,18 @@ const styles = StyleSheet.create<Styles>({
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
 		textTransform: "capitalize"
 	},
-	dueDateTxt:{
+	dueDateTxt: {
 		fontSize: normalize(13),
 		color: COLORS.GRAY20,
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
 		textTransform: "capitalize",
-		marginTop:normalize(5)
+		marginTop: normalize(5)
 	},
 	payNowBtn: {
 		backgroundColor: COLORS.PRIMARY_COLOR,
 		borderRadius: normalize(5)
 	},
 	payNowDisableBtn: {
-		width: "35%",
 		backgroundColor: COLORS.PRIMARY_COLOR,
 		borderRadius: normalize(5),
 		opacity: 0.5
@@ -112,6 +116,12 @@ const styles = StyleSheet.create<Styles>({
 		flexDirection: "row",
 		marginTop: normalize(5),
 		alignItems: "center"
+	},
+	containContainer: {
+		flexGrow: 1
+	},
+	dowloadReceiptContainer: {
+		padding: normalize(10)
 	}
 });
 

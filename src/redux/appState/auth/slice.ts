@@ -2,6 +2,7 @@
 import {createSlice} from "@reduxjs/toolkit";
 import {SLICE_NAME} from "@redux/rootSliceName";
 import {
+	AuthTokenState,
 	ErrorsState,
 	ForgotPasswordState,
 	SendOtpState,
@@ -29,10 +30,18 @@ export interface AuthInitialState {
 
 	roleName: string;
 	userId: string | null;
+	authToken:AuthTokenState;
+	
+	userPermission:Array<string>,
 
 	userLogoutData: UserLogoutState;
 	userLogoutLoading: boolean;
 	userLogoutError: ErrorsState;
+
+	authRefreshTokenData:any;
+	authRefreshTokenLoading:boolean;
+	authRefreshTokenError:ErrorsState;
+	
 }
 
 const authInitialState: AuthInitialState = {
@@ -60,6 +69,7 @@ const authInitialState: AuthInitialState = {
 		result: {
 			accessToken:
 			"",
+			permissions: [],
 			refreshToken:
 				"",
 			userData: {
@@ -118,6 +128,11 @@ const authInitialState: AuthInitialState = {
 	},
 	roleName: "",
 	userId: null,
+	authToken:{
+		accessToken:'',
+		refreshToken:''
+	},
+	userPermission:[],
 	userLogoutData: {
 		status: false,
 		code: 0,
@@ -129,7 +144,17 @@ const authInitialState: AuthInitialState = {
 		message: "",
 		code: 0,
 		errorData: {}
-	}
+	},
+	authRefreshTokenData:{
+		refreshToken:""
+	},
+	authRefreshTokenError:{
+		message: "",
+		code: 0,
+		errorData: {}
+	},
+	authRefreshTokenLoading:false,
+	
 };
 
 export const authSlice = createSlice({
@@ -196,6 +221,12 @@ export const authSlice = createSlice({
 		setUserId: (state, action) => {
 			state.userId = action.payload;
 		},
+		setAuthToken:(state,action)=>{
+			state.authToken = action.payload;
+		},
+		setUserPermission:(state,action)=>{
+			state.userPermission = action.payload;
+		},
 		requestUserLogout: (state) => {
 			state.userLogoutError = authInitialState.userLogoutError;
 			state.userLogoutLoading = true;
@@ -207,7 +238,21 @@ export const authSlice = createSlice({
 		setUserLogoutError: (state, action) => {
 			state.userLogoutError = action.payload;
 			state.userLogoutLoading = false;
-		}
+		},
+		getAuthRefreshAccessTokenRequest: state => {
+			state.authRefreshTokenLoading = true;
+			state.authRefreshTokenError = authInitialState.authRefreshTokenError;
+		},
+		setAuthRefreshAccessTokenResponse: (state, action) => {
+			state.authRefreshTokenLoading = false;
+			state.authRefreshTokenData = action.payload;
+			state.authRefreshTokenError = authInitialState.authRefreshTokenError;
+		},
+		setAuthRefreshAccessTokenError: (state, action) => {
+			state.authRefreshTokenLoading = false;
+			state.authRefreshTokenError = action.payload;
+		},
+		
 	}
 });
 export const {
@@ -227,6 +272,11 @@ export const {
 	setUserId,
 	requestUserLogout,
 	setUserLogoutError,
-	setUserLogoutResponse
+	setUserLogoutResponse,
+	getAuthRefreshAccessTokenRequest,
+	setAuthRefreshAccessTokenError,
+	setAuthRefreshAccessTokenResponse,
+	setAuthToken,
+	 setUserPermission
 } = authSlice.actions;
 export default authSlice.reducer;

@@ -11,7 +11,10 @@ import {getFacultyDetailsRequest} from "@redux/appState/faculty/slice";
 import {RootState} from "@redux/configureStore";
 import moment from "moment";
 import {requestUserLogout} from "@redux/appState/auth/slice";
-import {getProfileImageUrlRequest, uploadProfileImageRequest} from "@redux/appState/user/slice";
+import {
+	getProfileImageUrlRequest,
+	uploadProfileImageRequest
+} from "@redux/appState/user/slice";
 import UploadProfileImage from "@shared/components/uploadProfileImage";
 
 const BankDetailsComponent = ({title}: {title: string}) => {
@@ -22,7 +25,9 @@ const FacultyProfile = () => {
 	const dispatch = useDispatch();
 	const FacultyDetailsData = useSelector(
 		(state: RootState) => state?.facultySlice?.facultyDetailsData?.result
-	);	
+	);
+	
+	
 	const profileUrl = useSelector(
 		(state: RootState) =>
 			state.userSlice.getProfileImageUrl?.result?.userPhotoUrl
@@ -70,10 +75,17 @@ const FacultyProfile = () => {
 									width={normalize(76)}
 								/>
 							)}
+							<TouchableOpacity
+								style={styles.editIconContainer}>
+								<SvgIcons.EDIT_ICON
+									height={normalize(20)}
+									width={normalize(20)}
+								/>
+							</TouchableOpacity>
 						</TouchableOpacity>
 
 						<View style={styles.userContainer}>
-							<Text numberOfLines={2} style={styles.userNameTxt}>
+							<Text numberOfLines={1} style={styles.userNameTxt}>
 								{FacultyDetailsData?.userName}
 							</Text>
 							<Text style={styles.userRoleTxt}>
@@ -81,17 +93,13 @@ const FacultyProfile = () => {
 							</Text>
 						</View>
 					</View>
-					
 				</View>
 				<TouchableOpacity
-						onPress={() => dispatch(requestUserLogout())}
-						style={styles.logoutContainer}>
-						<SvgIcons.LOGOUT_ICON
-							height={normalize(18)}
-							width={normalize(18)}
-						/>
-						<Text style={styles.logoutTxt}>{localStrings.profile.logOut}</Text>
-					</TouchableOpacity>
+					onPress={() => dispatch(requestUserLogout())}
+					style={styles.logoutContainer}>
+					<SvgIcons.LOGOUT_ICON height={normalize(18)} width={normalize(18)} />
+					<Text style={styles.logoutTxt}>{localStrings.profile.logOut}</Text>
+				</TouchableOpacity>
 			</View>
 			<ScrollView
 				contentContainerStyle={styles.scrollContainer}
@@ -100,7 +108,7 @@ const FacultyProfile = () => {
 				<View style={styles.userPersonalDetailsContainer}>
 					<View style={styles.userDetailsSubContainer}>
 						<Text style={styles.userMainTxt}>
-							{`${localStrings.profile.indiaCode}${FacultyDetailsData?.userPhone}`}
+							{`${localStrings.profile.indiaPhoneCode}${FacultyDetailsData?.userPhone}`}
 						</Text>
 						<Text style={styles.userDetailTxt}>
 							{localStrings.profile.phone}
@@ -108,10 +116,10 @@ const FacultyProfile = () => {
 					</View>
 					<View style={styles.userDetailsSubContainer}>
 						<Text style={styles.userMainTxt}>
-							{FacultyDetailsData?.totalBillingAmount}
+						₹{FacultyDetailsData?.totalBillingAmount}
 						</Text>
 						<Text style={styles.userDetailTxt}>
-							{localStrings.profile.totalEarnings}
+						{localStrings.profile.totalEarnings}
 						</Text>
 					</View>
 				</View>

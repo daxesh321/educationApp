@@ -31,7 +31,8 @@ interface Styles {
 	logoutTxt: TextStyle;
 	academicDetails: ViewStyle;
 	acdemicTxt: TextStyle;
-	profileImg:ImageStyle
+	profileImg: ImageStyle;
+	editIconContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -41,28 +42,25 @@ const styles = StyleSheet.create<Styles>({
 	},
 	headerContainer: {
 		flexDirection: "row",
-		justifyContent: "space-between",
-		alignItems: "center",
-		width: "65%"
+		alignItems: "center"
 	},
 	backIconContainer: {
 		padding: normalize(10)
 	},
-	subContainer: {
-		paddingHorizontal: normalize(10)
-	},
+	subContainer: {},
 	titleTxt: {
-		fontSize: normalize(34),
+		fontSize: normalize(24),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		color: COLORS.BLACK,
-		textAlign: "center"
+		marginLeft: normalize(10)
 	},
 	profileContainer: {
 		flexDirection: "row",
 		alignItems: "center",
 		marginTop: normalize(40),
 		width: "100%",
-		justifyContent: "space-between"
+		justifyContent: "space-between",
+		paddingHorizontal: normalize(10)
 	},
 	profileIcon: {
 		height: normalize(77),
@@ -73,7 +71,8 @@ const styles = StyleSheet.create<Styles>({
 	},
 	userNameTxt: {
 		fontSize: normalize(22),
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		color: COLORS.BLACK
 	},
 	userRoleTxt: {
 		fontSize: normalize(13),
@@ -182,6 +181,15 @@ const styles = StyleSheet.create<Styles>({
 		justifyContent: "center",
 		alignItems: "center"
 	},
-	profileImg:{height: normalize(76), width: normalize(76), borderRadius: normalize(38)}
+	profileImg: {
+		height: normalize(76),
+		width: normalize(76),
+		borderRadius: normalize(38)
+	},
+	editIconContainer: {
+		position: "absolute",
+		right: normalize(0),
+		top: normalize(0)
+	}
 });
 export default styles;

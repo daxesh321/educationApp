@@ -1,10 +1,9 @@
-import React, {memo, useEffect} from "react";
-import {FlatList, Text, View} from "react-native";
+import React, {memo, useEffect, useState} from "react";
+import {FlatList, Text, TouchableOpacity, View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import styles from "./styles";
 import {normalize} from "@utils/ResponsiveDimension";
 import {SvgIcons} from "@assets/svg/svgIcons";
-import {payFeesData} from "@utils/mockdata";
 import CustomButton from "@shared/components/customButton";
 import localStrings from "@shared/localization";
 import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
@@ -14,44 +13,62 @@ import {
 	getStudentFeesHistoryDataRequest
 } from "@redux/appState/student/slice";
 import {RootState} from "@redux/configureStore";
-import moment from "moment";
 import ordinal from "ordinal";
-import { getFormattedDate } from "@utils/dateManager";
-import { DATE_FORMAT, PAYMENT_STATUS } from "@shared/constant/appConfig";
+import {getFormattedDate} from "@utils/dateManager";
+import {DATE_FORMAT} from "@shared/constant/appConfig";
+import ListEmptyContainer from "@shared/components/listEmptyContainer";
+import StudentFeesReceiptModel from "@shared/components/studentFeesReceipts";
+import {FeeItem} from "./interface";
 
 const StudentFees = () => {
+	const [visible, setvisible] = useState(false);
+	const [selectedReceipt, setSelectedReceipt] = useState<any>(null);
 	const studentFeesData: any = useSelector(
 		(state: RootState) => state.studentSlice.studnetFeesHistoryData.result
 	);
-	const sortedStudentFeesData = [...studentFeesData].sort((a, b) => {
-		return a.installmentNo - b.installmentNo;
-	});
+
+	const sortedStudentFeesData = [...studentFeesData].sort(
+		(a, b) =>
+			new Date(a.paymentDue).getTime() - new Date(b.paymentDue).getTime()
+	);
+
 	const dispatch = useDispatch();
-	
+
 	useEffect(() => {
 		dispatch(getStudentFeesHistoryDataRequest());
-	}, []);
+	}, [dispatch]);
 
 	const handleFeesPay = (studentPaymentId: string, amount: number) => {
 		dispatch(createStudentFeesOrderIdDataRequest({studentPaymentId, amount}));
 	};
 
-	const getOridinalValue = (installmentNo:string)=>{
-		return ordinal(Number(installmentNo.trim()))
-	}
-	const renderItem = ({item}: any) => {
-		const btnDisable = item.InstalmentId === "3rd Instalment";
-		const isFeesPaid = item.paymentRemarks === PAYMENT_STATUS.PAID;
-		const paidDate = getFormattedDate(item.paymentOn,DATE_FORMAT.DDMMMYYYY);
-		const dueDate = getFormattedDate(item.paymentDue,DATE_FORMAT.DDMMMYYYY);
-		return ( 
+	const getOridinalValue = (installmentNo: string) => {
+		return `${ordinal(Number(installmentNo.trim()))} `;
+	};
+
+	// Find the nearest due date among unpaid fees
+	const nearestDueDateIndex = sortedStudentFeesData.findIndex(
+		item => item.paymentMode === null
+	);
+
+	const renderItem = ({item, index}: {item: FeeItem; index: number}) => {
+		const isFeesPaid = item.paymentMode !== null;
+		const paidDate = getFormattedDate(item.paymentOn, DATE_FORMAT.DDMMMYYYY);
+		const dueDate = getFormattedDate(item.paymentDue, DATE_FORMAT.DDMMMYYYY);
+		const isNearestDueDate = index === nearestDueDateIndex;
+
+		return (
 			<View style={styles.feesContainer}>
 				<View>
 					<View style={styles.paymentContainer}>
-						<Text style={styles.priceTxt}>{`${localStrings.studentFees.currency} ${item.payment}`}</Text>
+						<Text
+							style={
+								styles.priceTxt
+							}>{`${localStrings.studentFees.currency} ${item.payment}`}</Text>
 					</View>
 					<Text style={styles.instalmentTxt}>
-						{getOridinalValue(item.installmentNo)} {localStrings.studentFees.instalment}
+						{getOridinalValue(item.installmentNo)}
+						{localStrings.studentFees.instalment}
 					</Text>
 					{isFeesPaid ? (
 						<View style={styles.dateContainer}>
@@ -72,18 +89,27 @@ const StudentFees = () => {
 				</View>
 				<View>
 					{isFeesPaid ? (
-						<Text style={styles.receiptTxt}>
-							{localStrings.studentFees.downloadReceipt}
-						</Text>
+						<TouchableOpacity
+							style={styles.dowloadReceiptContainer}
+							onPress={() => {
+								setSelectedReceipt(item);
+								setvisible(true);
+							}}>
+							<Text style={styles.receiptTxt}>
+								{localStrings.studentFees.downloadReceipt}
+							</Text>
+						</TouchableOpacity>
 					) : (
 						<CustomButton
-							onPress={() =>
+							onPress={() => 
 								handleFeesPay(item?.studentPaymentId, item?.payment)
 							}
 							title={localStrings.studentFees.payNow}
-							btnStyle={btnDisable ? styles.payNowDisableBtn : styles.payNowBtn}
+							btnStyle={
+								isNearestDueDate ? styles.payNowBtn : styles.payNowDisableBtn
+							}
 							txtStyle={styles.payNowTxt}
-							disabled={btnDisable}
+							disabled={!isNearestDueDate}
 						/>
 					)}
 				</View>
@@ -100,14 +126,31 @@ const StudentFees = () => {
 					{localStrings.studentFees.transectionHistory}
 				</Text>
 				<FlatList
+					contentContainerStyle={styles.containContainer}
 					data={sortedStudentFeesData}
 					renderItem={renderItem}
 					ItemSeparatorComponent={() => {
 						return <View style={styles.listSepretor} />;
 					}}
+					ListEmptyComponent={() => {
+						return (
+							<ListEmptyContainer
+								subTitle={localStrings.studentFees.noFeesDataAvailable}
+								title={localStrings.studentFees.noFeesDataAvailable}
+							/>
+						);
+					}}
 				/>
+				{visible && selectedReceipt && (
+					<StudentFeesReceiptModel
+						visible={visible}
+						onIconPress={() => setvisible(false)}
+						receiptDetails={selectedReceipt} // Pass the selected receipt details
+					/>
+				)}
 			</View>
 		</SafeAreaView>
 	);
 };
+
 export default memo(StudentFees);

@@ -26,31 +26,33 @@ import NavigatorService from "@navigation/navigationService";
 import ListEmptyContainer from "@shared/components/listEmptyContainer";
 import ListSeparatorContainer from "@shared/components/listSeparator";
 
-const LectureItem = ({item}: any) => {
+const LectureItem = ({item}: any) => {	
 	return (
 		<View style={styles.eventContainer}>
 			<View style={styles.eventTimeContainer}>
 				<Text
 					style={
 						styles.eventTimeTxt
-					}>{`${item.startTime} - ${item.endTime}`}</Text>
-				{item.type && (
+					}>{`${item?.startTime} - ${item?.endTime}`}</Text>
+				{item?.type && (
 					<View style={styles.lectureContainer}>
 						<Text style={styles.lectureTxt}>
-							{item.type.replace(REG_X.REG_X_REMOVE_UNDERSCORE, " ")}
+							{item?.type?.replace(REG_X.REG_X_REMOVE_UNDERSCORE, " ")}
 						</Text>
 					</View>
 				)}
 			</View>
-			<Text style={styles.eventTitle}>
-				{item.course_modules_topic.topicName}
-			</Text>
+			{item?.course_modules_topic?.map((module:any, index:any) => (
+  				<Text key={index} style={styles.eventTitle}>
+  				  {module?.topicName}
+ 				 </Text>
+			))}
 			<View style={styles.eventLocationContainer}>
 				<Image source={Asset.BRANCH_ICON} style={styles.eventIcon} />
 				<Text
 					style={
 						styles.eventAreaTxt
-					}>{`${item.branch.area.area_name}, ${item.branch.city.city_name}`}</Text>
+					}>{`${item?.branch?.area?.area_name}, ${item?.branch?.city?.city_name}`}</Text>
 			</View>
 			<View style={styles.eventLocationContainer}>
 				<SvgIcons.CLASSROOM height={normalize(14)} width={normalize(14)} />

@@ -19,7 +19,8 @@ interface Styles {
 	attendanceContainer: ViewStyle;
 	attedanceBtn: ViewStyle;
 	attedanceTxt: TextStyle;
-	nameContainer:ViewStyle
+	nameContainer:ViewStyle;
+	disableBtn:ViewStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -57,7 +58,7 @@ const styles = StyleSheet.create<Styles>({
 	},
 	attendanceaMainContainer: {
 		paddingHorizontal: normalize(15),
-		paddingBottom: normalize(130),
+		paddingBottom: normalize(150),
 		flexGrow: 1
 	},
 	headerTxt: {
@@ -88,6 +89,10 @@ const styles = StyleSheet.create<Styles>({
 	},
 	attedanceBtn: {
 		backgroundColor: COLORS.PRIMARY_COLOR
+	},
+	disableBtn:{
+		opacity:1,
+		backgroundColor: COLORS.GRAY20
 	},
 	attedanceTxt: {
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,

@@ -13,51 +13,73 @@ import CustomButton from "@shared/components/customButton";
 import {getTakeAttendenceRequest} from "@redux/appState/faculty/slice";
 import ListEmptyContainer from "@shared/components/listEmptyContainer";
 
-const Attendance = ({route}: any) => {
+interface RouteParams {
+	timetableId: string;
+  }
+  
+  interface Student {
+	studentId: string;
+	studentName: string;
+  }
+  
+  interface AttendanceProps {
+	route: {
+	  params: RouteParams;
+	};
+  }
+  
+
+const Attendance = ({route}: AttendanceProps) => {
 	const {timetableId} = route.params;
+	const [submitting, setSubmitting] = useState(false);
 	const attendanceList = useSelector(
 		(state: RootState) =>
-			state.facultySlice.facultyAttendanceListData.result.studentList
+			state?.facultySlice?.facultyAttendanceListData?.result?.studentList
 	);
-	const [presentData, setPresentData] = useState<any[]>([]);
-	const [absentData, setAbsentData] = useState<any[]>([]);
+	const [presentData, setPresentData] = useState<string[]>([]);
+  const [absentData, setAbsentData] = useState<string[]>([]);
 	const dispatch = useDispatch();
 
 	useEffect(() => {
 		if (attendanceList && attendanceList) {
-			setPresentData(attendanceList.map((item: any) => item.studentId));
+			setPresentData(attendanceList?.map((item: Student) => item?.studentId));
 		}
 	}, [attendanceList]);
 
-	const handlePresentClick = (id: any) => {
-		setAbsentData(absentData.filter((absentId: any) => absentId !== id));
-		if (!presentData.includes(id)) {
+	const handlePresentClick = (id: string) => {
+	 setAbsentData(absentData?.filter((absentId) => absentId !== id));
+		if (!presentData?.includes(id)) {
 			setPresentData([...presentData, id]);
 		}
 	};
 
-	const handleAbsentClick = (id: any) => {
-		setPresentData(presentData.filter((presentId: any) => presentId !== id));
+	const handleAbsentClick = (id: string) => {
+		setPresentData(presentData?.filter((presentId) => presentId !== id));
 		if (!absentData.includes(id)) {
 			setAbsentData([...absentData, id]);
 		}
 	};
 
 	const handleTakeAttendance = () => {
-		const data = {
-			timetableId: timetableId,
-			absentStudentIds: absentData,
-			presentStudentIds: presentData
-		};
-		dispatch(getTakeAttendenceRequest(data));
+		if (!submitting) {
+			setSubmitting(true);
+			const data = {
+				timetableId: timetableId,
+				absentStudentIds: absentData,
+				presentStudentIds: presentData
+			};
+			dispatch(getTakeAttendenceRequest(data));
+		}
 	};
 
-	const renderItem = ({item}: any) => {
-		const isPresent = presentData.includes(item.studentId);
+	const renderItem = ({ item }: { item: Student }) => {
+		const isPresent = presentData?.includes(item.studentId);
 		return (
 			<View style={styles.attendanceaContainer}>
 				<View style={styles.nameContainer}>
-					<Text numberOfLines={1} style={styles.nameTxt}>{item.studentName}</Text>
+					<Text numberOfLines={1} style={styles.nameTxt}>
+						{item.studentName}
+					</Text>
 				</View>
 				<View style={styles.attendanceIconContainer}>
 					<TouchableOpacity
@@ -66,7 +88,7 @@ const Attendance = ({route}: any) => {
 								? styles.activeRightIconContainer
 								: styles.rightIconContainer
 						}
-						onPress={() => handlePresentClick(item.studentId)}>
+						onPress={() => handlePresentClick(item?.studentId)}>
 						<SvgIcons.RIGHT_ICON height={normalize(30)} width={normalize(30)} />
 					</TouchableOpacity>
 					<TouchableOpacity
@@ -75,7 +97,7 @@ const Attendance = ({route}: any) => {
 								? styles.wrongIconContainer
 								: styles.activeWrongIconContainer
 						}
-						onPress={() => handleAbsentClick(item.studentId)}>
+						onPress={() => handleAbsentClick(item?.studentId)}>
 						<SvgIcons.WRONG_ICON height={normalize(30)} width={normalize(30)} />
 					</TouchableOpacity>
 				</View>
@@ -104,17 +126,21 @@ const Attendance = ({route}: any) => {
 				ListEmptyComponent={() => (
 					<ListEmptyContainer
 						title={localStrings.attendance.noStudentsAvailable}
-						subTitle={localStrings.attendance.looksLikeYouDoNotHaveAnyStudentsForTheLecture}
+						subTitle={
+							localStrings.attendance
+								.looksLikeYouDoNotHaveAnyStudentsForTheLecture
+						}
 					/>
 				)}
 			/>
 			<View style={styles.attendanceContainer}>
-				<CustomButton
+			{attendanceList?.length &&	<CustomButton
 					onPress={handleTakeAttendance}
-					title={localStrings.attendance.submit}
-					btnStyle={styles.attedanceBtn}
+					title={ localStrings.attendance.submit}
+					btnStyle={submitting?styles.disableBtn:styles.attedanceBtn}
 					txtStyle={styles.attedanceTxt}
-				/>
+					disabled={submitting}
+				/>}
 			</View>
 		</SafeAreaView>
 	);

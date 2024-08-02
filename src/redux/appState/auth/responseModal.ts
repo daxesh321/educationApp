@@ -21,8 +21,10 @@ export interface VerifyRequestOtpResponse {
 			roleName: string;
 			mobileAccess: true;
 			userPermission: [];
-			userId: "";
-		}
+			
+		},
+		studentId: string;
+		facultyId: string;
 	};
 }
 

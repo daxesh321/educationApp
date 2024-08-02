@@ -3,7 +3,7 @@ import {SLICE_NAME} from "@redux/rootSliceName";
 import {ErrorsState} from "./sliceModel";
 import {
 	StudentCourseDetailsResponse,
-	StudentFeesDataResponse,
+	StudentFeesHistoryDataResponse,
 	StudentFeesOrderIdResponse,
 	StudentOnlineExamListResponse,
 	StudentOnlineExamSubmitResponse,
@@ -46,9 +46,21 @@ export interface StudentInitialState {
 	studnetFeesOrderIdLoading: boolean;
 	studnetFeesOrderIdError: ErrorsState;
 
-	studnetFeesHistoryData: StudentFeesDataResponse;
+	studnetFeesHistoryData: StudentFeesHistoryDataResponse;
 	studentFeesHistoryLoading: boolean;
 	studentFeesHistoryError: ErrorsState;
+
+	topicVideoUrlData: any;
+	topicVideoUrlLoading: boolean;
+	topicVideoUrlError: ErrorsState;
+
+	setPaymentCallbackData: any;
+	setPaymentCallbackLoading: boolean;
+	setPaymentCallbackError: ErrorsState;
+
+	setOnlineEndExamData: any;
+	setOnlineEndExamError: ErrorsState;
+	setOnlineEndExamLoading: boolean;
 }
 
 const studentInitialState: StudentInitialState = {
@@ -82,20 +94,16 @@ const studentInitialState: StudentInitialState = {
 						city_id: ""
 					}
 				},
-				course_modules_topic: {
-					course_document_urls: [],
-					course_video_urls: [],
-					topicId: "",
-					topicName: "",
-					courseDetails: {
-						courseName: "",
-						courseId: ""
-					},
-					course_module: {
-						courseModuleName: "",
-						courseModuleId: ""
+				course_modules_topic: [
+					{
+						courseDetails: [],
+						course_document_urls: [],
+						course_module: [],
+						course_video_urls: [],
+						topicId: "",
+						topicName: ""
 					}
-				},
+				],
 				branch_classroom: {
 					branchClassroomId: "",
 					classNo: 1,
@@ -273,6 +281,7 @@ const studentInitialState: StudentInitialState = {
 		code: 1,
 		message: "",
 		result: {
+			remainingTime: 1,
 			studentExamList: [
 				{
 					student_online_exam_paper_id: "",
@@ -362,12 +371,40 @@ const studentInitialState: StudentInitialState = {
 			orderId: ""
 		}
 	},
-	 studnetFeesOrderIdError:{
+	studnetFeesOrderIdError: {
 		message: "",
 		code: 0,
 		errorData: {}
 	},
-	 studnetFeesOrderIdLoading:false
+	studnetFeesOrderIdLoading: false,
+
+	topicVideoUrlData: {},
+	topicVideoUrlError: {
+		message: "",
+		code: 0,
+		errorData: {}
+	},
+	topicVideoUrlLoading: false,
+
+	setPaymentCallbackData: {
+		razorpay_order_id: "",
+		razorpay_payment_id: "",
+		razorpay_signature: "",
+		paymentOn: ""
+	},
+	setPaymentCallbackError: {
+		message: "",
+		code: 0,
+		errorData: {}
+	},
+	setPaymentCallbackLoading: false,
+	setOnlineEndExamData: {},
+	setOnlineEndExamError: {
+		message: "",
+		code: 0,
+		errorData: {}
+	},
+	setOnlineEndExamLoading: false
 };
 
 export const studentSlice = createSlice({
@@ -466,12 +503,14 @@ export const studentSlice = createSlice({
 
 		getStudentFeesHistoryDataRequest: state => {
 			state.studentFeesHistoryLoading = true;
-			state.studentFeesHistoryError = studentInitialState.studentFeesHistoryError;
+			state.studentFeesHistoryError =
+				studentInitialState.studentFeesHistoryError;
 		},
 		getStudentFeesHistoryDataResponse: (state, action) => {
 			state.studentFeesHistoryLoading = false;
 			state.studnetFeesHistoryData = action.payload;
-			state.studentFeesHistoryError = studentInitialState.studentFeesHistoryError;
+			state.studentFeesHistoryError =
+				studentInitialState.studentFeesHistoryError;
 		},
 		getStudentFeesHistoryDataError: (state, action) => {
 			state.studentFeesHistoryLoading = false;
@@ -493,20 +532,65 @@ export const studentSlice = createSlice({
 			state.studenttAcademicDetailLoading = false;
 			state.studentAcademicDetailError = action.payload;
 		},
-		createStudentFeesOrderIdDataRequest: (state,action) => {
+		createStudentFeesOrderIdDataRequest: (state, action) => {
 			state.studnetFeesOrderIdLoading = true;
-			state.studnetFeesOrderIdError = studentInitialState.studnetFeesOrderIdError;
+			state.studnetFeesOrderIdError =
+				studentInitialState.studnetFeesOrderIdError;
 		},
 		setStudentFeesOrderIdDataResponse: (state, action) => {
 			state.studnetFeesOrderIdLoading = false;
 			state.studnetFeesOrderIdData = action.payload;
-			state.studnetFeesOrderIdError = studentInitialState.studnetFeesOrderIdError;
+			state.studnetFeesOrderIdError =
+				studentInitialState.studnetFeesOrderIdError;
 		},
 		setStudentFeeOrderIdDataError: (state, action) => {
 			state.studnetFeesOrderIdLoading = false;
 			state.studnetFeesOrderIdError = action.payload;
 		},
 
+		createStudentTopicVideoUrlRequest: (state, action) => {
+			state.topicVideoUrlLoading = true;
+			state.topicVideoUrlError = studentInitialState.topicVideoUrlError;
+		},
+		setStudentTopicVideoUrlResponse: (state, action) => {
+			state.topicVideoUrlLoading = false;
+			state.topicVideoUrlData = action.payload;
+			state.topicVideoUrlError = studentInitialState.topicVideoUrlError;
+		},
+		setStudentTopicVideoUrlError: (state, action) => {
+			state.topicVideoUrlLoading = false;
+			state.topicVideoUrlError = action.payload;
+		},
+
+		setPaymentCallbackStudentRequest: (state, action) => {
+			state.setPaymentCallbackLoading = true;
+			state.setPaymentCallbackError =
+				studentInitialState.setPaymentCallbackError;
+		},
+		setPaymentCallbackStudentResponse: (state, action) => {
+			state.setPaymentCallbackLoading = false;
+			state.setPaymentCallbackData = action.payload;
+			state.setPaymentCallbackError =
+				studentInitialState.setPaymentCallbackError;
+		},
+		setPaymentCallbackStudentError: (state, action) => {
+			state.setPaymentCallbackLoading = false;
+			state.setPaymentCallbackError =
+				studentInitialState.setPaymentCallbackError;
+		},
+		setOnlineStudnetEndExamRequest: (state, action) => {
+			state.setOnlineEndExamLoading = true;
+			state.setOnlineEndExamError = studentInitialState.setOnlineEndExamError;
+		},
+		setOnlineStudnetEndExamResponse: (state, action) => {
+			state.setOnlineEndExamLoading = false;
+			state.setOnlineEndExamData = action.payload;
+			state.setOnlineEndExamError = studentInitialState.setOnlineEndExamError;
+		},
+		setOnlineStudnetEndExamError: (state, action) => {
+			state.setOnlineEndExamLoading = false;
+			state.setOnlineEndExamError = studentInitialState.setOnlineEndExamError;
+		}
 	}
 });
 
@@ -537,6 +621,15 @@ export const {
 	getStudentFeesHistoryDataResponse,
 	createStudentFeesOrderIdDataRequest,
 	setStudentFeeOrderIdDataError,
-	setStudentFeesOrderIdDataResponse
+	setStudentFeesOrderIdDataResponse,
+	createStudentTopicVideoUrlRequest,
+	setStudentTopicVideoUrlError,
+	setStudentTopicVideoUrlResponse,
+	setPaymentCallbackStudentError,
+	setPaymentCallbackStudentRequest,
+	setPaymentCallbackStudentResponse,
+	setOnlineStudnetEndExamError,
+	setOnlineStudnetEndExamRequest,
+	setOnlineStudnetEndExamResponse
 } = studentSlice.actions;
 export default studentSlice.reducer;

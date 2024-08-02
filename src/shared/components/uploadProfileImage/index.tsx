@@ -72,16 +72,13 @@ const UploadProfileImage: React.FC<Props> = ({
 	onClosePress,
 	getProfileImagePath
 }) => {
-
 	const handleOpenGallery = () => {
 		chooseImage()
 			.then(res => {
 				const imageData = res as ImageData;
 				getProfileImagePath(imageData.path);
 			})
-			.catch(err => {
-				console.log(err);
-			});
+			.catch(err => {});
 	};
 
 	const handleOpenCamera = () => {
@@ -89,9 +86,7 @@ const UploadProfileImage: React.FC<Props> = ({
 			.then(res => {
 				getProfileImagePath(res.path);
 			})
-			.catch(err => {
-				console.log(err);
-			});
+			.catch(err => {});
 	};
 	return (
 		<Modal

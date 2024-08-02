@@ -1,6 +1,8 @@
-
 import {call, put, select, takeLatest} from "redux-saga/effects";
 import {
+	setAuthRefreshAccessTokenError,
+	setAuthRefreshAccessTokenResponse,
+	setAuthToken,
 	setForgotPasswordError,
 	setForgotPasswordResponse,
 	setRoleName,
@@ -9,6 +11,7 @@ import {
 	setUserId,
 	setUserLogoutError,
 	setUserLogoutResponse,
+	setUserPermission,
 	setVerifyEmailError,
 	setVerifyEmailResponse,
 	setVerifyOtpError,
@@ -29,7 +32,7 @@ import {SCREENS} from "@shared/constant";
 import {HTTPS_STATUS_CODE} from "@services/serverErrorCode";
 import {showSnackbar} from "@shared/components/customSnackBar";
 import {PayloadAction} from "@reduxjs/toolkit";
-import { VerifyEmailState } from "./sliceModal";
+import {VerifyEmailState} from "./sliceModal";
 
 interface SendRequestOtpPayload {
 	mobileNo: string;
@@ -83,6 +86,18 @@ function* verifyRequestOtp(
 		);
 
 		if (verifyOtpResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			const {result} = verifyOtpResponse;
+			const id = result.facultyId || result.studentId;
+			yield put(setUserId(id));
+			yield put(
+				setAuthToken({
+					accessToken: result.accessToken,
+					refreshToken: result.refreshToken
+				})
+			);
+			yield put(
+				setUserPermission(result.userData.userPermission)
+			);
 			yield call(NavigatorService.reset, SCREENS.DASHBOARD);
 			yield put(setRoleName(verifyOtpResponse.result.userData.roleName));
 			yield put(setVerifyOtpResponse(verifyOtpResponse));
@@ -94,27 +109,36 @@ function* verifyRequestOtp(
 
 function* verifyRequestEmail(
 	action: PayloadAction<VerifyRequestEmailPayload>
-  ): Generator<object, void,  RequestEmailPasswordResponse> {
+): Generator<object, void, RequestEmailPasswordResponse> {
 	try {
 		const {userEmail, userPassword} = action.payload;
 		const verifyRequestEmailResponse: RequestEmailPasswordResponse = yield call(
 			authService.getVerifyEmail,
 			{userEmail, userPassword}
 		);
+
+
 		if (verifyRequestEmailResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
 			const {result} = verifyRequestEmailResponse;
 			const id = result.facultyId || result.studentId;
 			yield put(setUserId(id));
+			yield put(
+				setAuthToken({
+					accessToken: result.accessToken,
+					refreshToken: result.refreshToken
+				})
+			);
+			yield put(
+				setUserPermission(result.permissions)
+			);
 			yield put(setRoleName(result.userData.roleName));
 			yield put(setVerifyEmailResponse(verifyRequestEmailResponse));
 			yield call(NavigatorService.reset, SCREENS.DASHBOARD);
 		}
 	} catch (error) {
-	  yield put(setVerifyEmailError(error));
+		yield put(setVerifyEmailError(error));
 	}
-  }
-  
-  
+}
 
 function* forgotPasswordRequest(
 	action: PayloadAction<ForgotPasswordRequestPayload>
@@ -157,13 +181,38 @@ function* requestSignOut(): Generator<object, void, any> {
 			}
 		);
 		if (userLogoutResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
-			yield put(setUserLogoutResponse(userLogoutResponse));
-			yield put(setVerifyEmailResponse({}));
-			yield put(setVerifyOtpResponse({}));
-			yield call(NavigatorService.reset, SCREENS.LOGIN_OTP_SCREEN);
+			try {
+				yield put(setUserLogoutResponse(userLogoutResponse));
+				yield put(setVerifyEmailResponse({}));
+				yield put(setVerifyOtpResponse({}));
+				yield put(setAuthToken({}));
+				yield call(NavigatorService.reset, SCREENS.LOGIN_OTP_SCREEN);
+			} catch (err) {}
 		}
 	} catch (error) {
 		yield put(setUserLogoutError(error));
+	}
+}
+
+function* getAuthRefreshTokenData(): Generator<object, void, any> {
+	try {
+		const verifyOtpRefreshToken = yield select(
+			(state: RootState) => state.authSlice?.verifyOtpData?.result?.refreshToken
+		);
+		const verifyEmailRefreshToken = yield select(
+			(state: RootState) =>
+				state.authSlice?.verifyEmailData?.result?.refreshToken
+		);
+		const refreshToken = verifyOtpRefreshToken || verifyEmailRefreshToken;
+		const authRefreshTokenResponse: any = yield call(
+			authService.getAuthRefreshToken,
+			refreshToken
+		);
+		if (authRefreshTokenResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(setAuthRefreshAccessTokenResponse(authRefreshTokenResponse));
+		}
+	} catch (error) {
+		yield put(setAuthRefreshAccessTokenError(error));
 	}
 }
 
@@ -176,4 +225,8 @@ export function* watchGetAuth(): Generator<object, void, void> {
 		forgotPasswordRequest
 	);
 	yield takeLatest(AuthActionTypes.USER_REQUEST_LOGOUT, requestSignOut);
+	yield takeLatest(
+		AuthActionTypes.GET_AUTH_REFRESH_TOKEN_REQUEST,
+		getAuthRefreshTokenData
+	);
 }

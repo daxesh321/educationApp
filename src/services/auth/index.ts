@@ -20,7 +20,6 @@ interface LogoutPayload {
 	token: string;
 }
 
-
 const getSendOtp = async (payload: SendOtpPayload) => {
 	return new Promise(async (resolve, reject) => {
 		const mobileNo = payload.mobileNo;
@@ -109,7 +108,7 @@ const getForgotPassword = async (payload: ForgotPasswordPayload) => {
 	});
 };
 
-const userlogout = async (payload:LogoutPayload) => {
+const userlogout = async (payload: LogoutPayload) => {
 	return new Promise(async (resolve, reject) => {
 		const token = payload.token;
 		const request = {
@@ -128,11 +127,29 @@ const userlogout = async (payload:LogoutPayload) => {
 	});
 };
 
+const getAuthRefreshToken = (payload: any) => {
+	const refreshToken = payload;
+	return new Promise((resolve, reject) => {
+		const request = {
+			method: REQUEST_METHOD.POST,
+			headers: requestHeader.applicationJsonWithoutToken(),
+			data: {
+				refreshToken: refreshToken
+			}
+		};
+
+		const URL = API_URL.AUTH_REFRESH_TOKEN;
+		requestService
+			.callServiceApi(URL, request)
+			.then(response => resolve(response))
+			.catch(error => reject(error));
+	});
+};
 export const authService = {
 	getSendOtp,
 	getVerifyOtp,
 	getVerifyEmail,
 	getForgotPassword,
-	userlogout 
+	userlogout,
+	getAuthRefreshToken
 };
-

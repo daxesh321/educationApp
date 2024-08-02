@@ -19,7 +19,8 @@ interface Styles {
 	nameTxt: TextStyle;
 	safeAreaContiner: ViewStyle;
 	headerTxt: TextStyle;
-	containContiner:ViewStyle
+	containContiner: ViewStyle;
+	lineContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -34,7 +35,7 @@ const styles = StyleSheet.create<Styles>({
 		paddingHorizontal: normalize(20)
 	},
 	headerTxt: {
-		fontSize: normalize(34),
+		fontSize: normalize(20),
 		color: COLORS.BLACK,
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
 	},
@@ -63,13 +64,14 @@ const styles = StyleSheet.create<Styles>({
 	mcqTxt: {
 		fontSize: normalize(10),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		color: COLORS.WHITE
+		color: COLORS.WHITE,
+		textTransform:'uppercase'
 	},
 	activeTxt: {
 		fontSize: normalize(12),
 		color: COLORS.PRIMARY_COLOR,
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		textTransform:'capitalize'
+		textTransform: "uppercase"
 	},
 	titleTxt: {
 		fontSize: normalize(16),
@@ -92,8 +94,6 @@ const styles = StyleSheet.create<Styles>({
 	descriptionContainer: {
 		flexDirection: "row",
 		marginTop: normalize(30),
-		width: "100%",
-		justifyContent: "space-between",
 		alignItems: "center"
 	},
 	moduleContainer: {
@@ -110,8 +110,15 @@ const styles = StyleSheet.create<Styles>({
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		color: COLORS.BLACK
 	},
-	containContiner:{
+	containContiner: {
 		paddingBottom: normalize(100)
+	},
+	lineContainer: {
+		height: normalize(20),
+		width: normalize(1),
+		backgroundColor: COLORS.GRAY20,
+		alignSelf: "center",
+		marginHorizontal: normalize(10)
 	}
 });
 

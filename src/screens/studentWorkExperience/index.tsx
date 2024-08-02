@@ -24,13 +24,14 @@ const StudentWorkExperience = () => {
 				<TouchableOpacity
 					style={styles.backIconContainer}
 					onPress={() => NavigatorService.back()}>
-					<SvgIcons.BACK_ICON height={normalize(22)} width={normalize(41)} />
+					<SvgIcons.BACK_ICON height={normalize(22)} width={normalize(22)} />
 				</TouchableOpacity>
 				<Text style={styles.titleTxt}>
 					{localStrings.studentWorkExperience.workExperience}
 				</Text>
 			</View>
-			{workExperienceDetails.map((detail: any, index: number) => (
+			<View style={{paddingHorizontal:normalize(10)}}>
+			{workExperienceDetails.map((detail, index) => (
 				<ProfileDetailsComponent
 					key={`work-${index}`}
 					key1={localStrings.studentWorkExperience.companyName}
@@ -41,9 +42,11 @@ const StudentWorkExperience = () => {
 					value3={detail?.profile}
 					isExtraDetails
 					key4={localStrings.studentWorkExperience.experience}
-					value4={detail?.years}
+					value4={`${detail?.years} ${localStrings.studentWorkExperience.years}`}
 				/>
 			))}
+			</View>
+			
 		</SafeAreaView>
 	);
 };

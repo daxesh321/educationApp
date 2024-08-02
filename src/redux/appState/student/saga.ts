@@ -16,7 +16,12 @@ import {
 	setStudentPracticeExamListError,
 	setStudentPracticeExamListResponse,
 	setStudentTimeTableDataResponse,
-	setStudentTimeTableError
+	setStudentTimeTableError,
+	setPaymentCallbackStudentResponse,
+	setPaymentCallbackStudentError,
+	getStudentFeesHistoryDataRequest,
+	setOnlineStudnetEndExamResponse,
+	setOnlineStudnetEndExamError
 } from "./slice";
 import {HTTPS_STATUS_CODE} from "@services/serverErrorCode";
 import {RootState} from "@redux/configureStore";
@@ -31,10 +36,11 @@ import {StudentActionTypes} from "@redux/actionTypes";
 import {studentService} from "@services/student";
 import NavigatorService from "@navigation/navigationService";
 import {SCREENS} from "@shared/constant";
-import { showSnackbar } from "@shared/components/customSnackBar";
-import { getCurrentTime } from "@utils/dateManager";
-import { TIME_FORMAT } from "@shared/constant/appConfig";
-import { paymentRequest } from "@utils/razorpayPayment";
+import {showSnackbar} from "@shared/components/customSnackBar";
+import {getCurrentTime} from "@utils/dateManager";
+import {TIME_FORMAT} from "@shared/constant/appConfig";
+import {paymentRequest} from "@utils/razorpayPayment";
+import moment from "moment";
 
 interface GetStudentTimeTablePayload {
 	studentId: string;
@@ -91,18 +97,17 @@ function* getStudentCourseDetailsData(
 	}
 }
 
-
 function* getStudentFeesHistoryData(
 	action: PayloadAction<any>
 ): Generator<object, void, any> {
 	const studentId = yield select((state: RootState) => state.authSlice.userId);
 	try {
-		const StudentFeesHistoryDataResponse: StudentFeesHistoryDataResponse = yield call(
-			studentService.getStudentFeesDetails,
-			{studentId}
-		);			
+		const StudentFeesHistoryDataResponse: StudentFeesHistoryDataResponse =
+			yield call(studentService.getStudentFeesDetails, {studentId});
 		if (StudentFeesHistoryDataResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
-			yield put(getStudentFeesHistoryDataResponse(StudentFeesHistoryDataResponse));
+			yield put(
+				getStudentFeesHistoryDataResponse(StudentFeesHistoryDataResponse)
+			);
 		}
 	} catch (error) {
 		yield put(setStudentCourseDetailsError(error));
@@ -113,13 +118,18 @@ function* getStudentPracticeExamListData(
 	action: PayloadAction<any>
 ): Generator<object, void, any> {
 	try {
-		const practiceExamData = action.payload;
+		const practiceExamData = {
+			courseModuleIds: action.payload.selectedItems.courseModuleIds,
+			courseModuleTopicIds: action.payload.selectedItems.courseModuleTopicIds
+		};
 		const studentPracticeExamListResponse: any = yield call(
 			studentService.getPracticeExamList,
 			practiceExamData
 		);
 		if (studentPracticeExamListResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
-			yield call(NavigatorService.navigate, SCREENS.MCQ_EXAM);
+			yield call(NavigatorService.navigate, SCREENS.MCQ_EXAM, {
+				title: action.payload.selectedModuleName
+			});
 			yield put(
 				setStudentPracticeExamListResponse(studentPracticeExamListResponse)
 			);
@@ -145,8 +155,15 @@ function* getStudentOnlineExamListData(
 			studentService.getOnlineExamList,
 			reqObj
 		);
+		
+		
+		const obj = {
+			currentTime: moment(),
+			endTime: action.payload.endTime,
+			title: action.payload.title
+		};
 		if (studentOnlineExamListResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
-			yield call(NavigatorService.navigate, SCREENS.ONLINE_MCQ_EXAM);
+			yield call(NavigatorService.navigate, SCREENS.ONLINE_MCQ_EXAM, obj);
 			yield put(
 				setStudentOnlineExamListResponse(studentOnlineExamListResponse)
 			);
@@ -155,7 +172,6 @@ function* getStudentOnlineExamListData(
 		yield put(setStudentOnlineExamListError(error));
 	}
 }
-
 
 function* createStudentFeesOrderIdData(
 	action: PayloadAction<any>
@@ -178,35 +194,40 @@ function* createStudentFeesOrderIdData(
 			yield put(
 				setStudentFeesOrderIdDataResponse(createStudentFeesOrderIdResponse)
 			);
-			yield call(paymentRequest,createStudentFeesOrderIdResponse.result.orderId,amount)
+			const paymentCallback = yield call(
+				paymentRequest,
+				createStudentFeesOrderIdResponse.result.orderId,
+				amount
+			);
+			yield call(handleRezorpayPaymentCallbackData,paymentCallback);
 		}
 	} catch (error) {
 		yield put(setStudentFeeOrderIdDataError(error));
 	}
 }
-
-
-function* getStudentSubmitOnlineExamData(
-	action: PayloadAction<any>
+function* getStudentSubmitOnlinExamData(
+    action: PayloadAction<any>
 ): Generator<object, void, any> {
-	try {
-		const reqObj = {
-			timetableId: action.payload.lectureExamId,
-			startTime: action.payload.startTime,
-			answer: action.payload.answer
-		};
-		const studentOnlineSubmitExamResponse: any = yield call(
-			studentService.getOnlineExamSubmit,
-			reqObj
-		);
-		if (studentOnlineSubmitExamResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
-			yield put(
-				setStudentOnlineExamSubmitResponse(studentOnlineSubmitExamResponse)
-			);
-		}
-	} catch (error) {
-		yield put(setStudentOnlineExamSubmitError(error));
-	}
+    try {
+        const reqObj = {
+            remainingTime: action.payload.remainingTime, // Updated field
+            answerTime: action.payload.answerTime.toString(),
+            answer: action.payload.answer,
+			timetableId: action.payload.timetableId 
+        };
+
+        const studentOnlineSubmitExamResponse: any = yield call(
+            studentService.getOnlineExamSubmit,
+            reqObj
+        );	
+        if (studentOnlineSubmitExamResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+            yield put(
+                setStudentOnlineExamSubmitResponse(studentOnlineSubmitExamResponse.result)
+            );
+        }
+    } catch (error) {
+        yield put(setStudentOnlineExamSubmitError(error));
+    }
 }
 
 function* updateStudentAcademicDetailsData(
@@ -217,8 +238,8 @@ function* updateStudentAcademicDetailsData(
 			(state: RootState) => state.authSlice.userId
 		);
 		const reqObj = {
-			academicDetails:action.payload.academicDetails,
-			studentId:studentId
+			academicDetails: action.payload.academicDetails,
+			studentId: studentId
 		};
 		const updatedAcademicDetailResponse: any = yield call(
 			studentService.updateAcademicDetails,
@@ -235,6 +256,57 @@ function* updateStudentAcademicDetailsData(
 		}
 	} catch (error) {
 		yield put(setStudentAcademicDetailsDataError(error));
+	}
+}
+
+function* handleRezorpayPaymentCallbackData(
+	action: any
+): Generator<object, void, any> {
+	try {
+	
+		const reqObj = {
+			razorpay_order_id: action.razorpay_order_id,
+			razorpay_payment_id: action.razorpay_payment_id,
+			razorpay_signature: action.razorpay_signature,
+			paymentOn: moment()
+		};
+		const paymnetCallbackResponse: any = yield call(
+			studentService.handleRezorpayPaymentCallbackDetails,
+			reqObj
+		);
+		if (paymnetCallbackResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(setPaymentCallbackStudentResponse(paymnetCallbackResponse));
+			yield put(getStudentFeesHistoryDataRequest())
+			yield call(showSnackbar, {
+				title: paymnetCallbackResponse.message,
+				type: "success"
+			});
+		}
+	} catch (error) {
+		yield put(setPaymentCallbackStudentError(error));
+	}
+}
+
+
+function* handlestudnetOnlineExamData(
+	action: any
+): Generator<object, void, any> {
+	try {
+	
+		const reqObj = {
+			timetableId: action.timetableId,
+			endExam: action.endExam,
+		};
+		const studnetOnlineEndExamResponse: any = yield call(
+			studentService.handleStudentOnlineEndExam,
+			reqObj
+		);
+		if (studnetOnlineEndExamResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(setOnlineStudnetEndExamResponse(studnetOnlineEndExamResponse));
+		
+		}
+	} catch (error) {
+		yield put(setOnlineStudnetEndExamError(error));
 	}
 }
 
@@ -261,7 +333,7 @@ export function* watchGetStudent(): Generator<object, void, void> {
 	);
 	yield takeLatest(
 		StudentActionTypes.GET_STUDENT_ONLINE_EXAM_SUBMIT_REQUEST,
-		getStudentSubmitOnlineExamData
+		getStudentSubmitOnlinExamData
 	);
 	yield takeLatest(
 		StudentActionTypes.GET_UPDATE_STUDENT_ACADEMIC_DETAILS_REQUEST,
@@ -275,4 +347,14 @@ export function* watchGetStudent(): Generator<object, void, void> {
 		StudentActionTypes.CREATE_STUDENT_FEES_ORDER_ID_DATA_REQUEST,
 		createStudentFeesOrderIdData
 	);
+	yield takeLatest(
+		StudentActionTypes.SET_PAYMENT_CALLBACK_STUNDENT_REQUEST,
+		handleRezorpayPaymentCallbackData
+	);
+	yield takeLatest(
+		StudentActionTypes.SET_STUNDENT_ONLINE_END_EXAM_REQUEST,
+		handlestudnetOnlineExamData
+	);
+	
 }
+handlestudnetOnlineExamData

@@ -14,15 +14,13 @@ interface Styles {
 
 const styles = StyleSheet.create<Styles>({
 	conatiner: {
-		paddingHorizontal: normalize(20),
 		flex: 1,
 		backgroundColor: COLORS.WHITE_40
 	},
     headerContainer: {
 		flexDirection: "row",
-		justifyContent: "space-between",
 		alignItems: "center",
-		width: "90%"
+		
 	},
 	backIconContainer: {
 		padding: normalize(10)
@@ -31,7 +29,7 @@ const styles = StyleSheet.create<Styles>({
 		paddingHorizontal: normalize(10),
 	},
 	titleTxt: {
-		fontSize: normalize(25),
+		fontSize: normalize(20),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		color: COLORS.BLACK,
 		textAlign: "center"

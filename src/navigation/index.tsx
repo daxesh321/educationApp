@@ -24,6 +24,9 @@ import OnlineMcqExam from "@screens/onlineExam";
 import Attendance from "@screens/attendance";
 import StudentAcademicDetails from "@screens/studentAcademicDetails";
 import StudentWorkExperience from "@screens/studentWorkExperience";
+import CourseDetails from "@screens/courseDetails";
+import DocumentOpen from "@screens/documentOpen";
+import TopicVideo from "@screens/topicsVideo";
 
 export type RootStackParamList = {
 	LoginOtp: undefined;
@@ -43,7 +46,10 @@ export type RootStackParamList = {
 	OnlineMcqExam:undefined;
 	Attendance:undefined
 	StudentAcademicDetails:undefined;
-	StudentWorkExperience:undefined
+	StudentWorkExperience:undefined;
+	CourseDetails:undefined;
+	DocumentOpen:undefined;
+	TopicVideo:undefined
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -120,6 +126,18 @@ const Navigation = () => {
 <Stack.Screen
 					name={SCREENS.STUDENT_WORK_EXPERIENCE}
 					component={StudentWorkExperience}
+				/>
+				<Stack.Screen
+					name={SCREENS.STUDENT_COURSE_DETAILS}
+					component={CourseDetails}
+				/>
+					<Stack.Screen
+					name={SCREENS.DOCUMENT_OPEN}
+					component={DocumentOpen}
+				/>
+				<Stack.Screen
+					name={SCREENS.TOPIC_VIDEO}
+					component={TopicVideo}
 				/>
 			</Stack.Navigator>
 		</NavigationContainer>

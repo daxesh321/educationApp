@@ -50,11 +50,12 @@ const StudentProfile = () => {
 			<AppPlaceholderIcon />
 			<View style={styles.subContainer}>
 				<View style={styles.headerContainer}>
-					<TouchableOpacity
+					 <TouchableOpacity
 						style={styles.backIconContainer}
 						onPress={() => NavigatorService.navigate(SCREENS.DASHBOARD)}>
-						<SvgIcons.BACK_ICON height={normalize(22)} width={normalize(41)} />
-					</TouchableOpacity>
+						<SvgIcons.BACK_ICON height={normalize(22)} width={normalize(10)} />
+					</TouchableOpacity> 
+					
 					<Text style={styles.titleTxt}>{localStrings.profile.profile}</Text>
 				</View>
 				<View style={styles.profileContainer}>
@@ -72,17 +73,22 @@ const StudentProfile = () => {
 									width={normalize(76)}
 								/>
 							)}
+							<TouchableOpacity style={styles.editIconContainer}>
+								<SvgIcons.EDIT_ICON height={normalize(20)} width={normalize(20)}/>
+							</TouchableOpacity>
 						</TouchableOpacity>
-
+							
 						<View style={styles.userContainer}>
-							<Text style={styles.userNameTxt}>
+							<Text style={styles.userNameTxt} numberOfLines={1}>
 								{studentDetailsData?.user?.userName}
 							</Text>
 							<Text style={styles.userRoleTxt}>{localStrings.stundentProfile.student}</Text>
 						</View>
 					</View>
-
-					<TouchableOpacity
+				</View>
+			</View>
+			<View style={{padding:10}}>
+			<TouchableOpacity
 						onPress={() => dispatch(requestUserLogout())}
 						style={styles.logoutContainer}>
 						<SvgIcons.LOGOUT_ICON
@@ -91,8 +97,8 @@ const StudentProfile = () => {
 						/>
 						<Text style={styles.logoutTxt}>{localStrings.stundentProfile.logout}</Text>
 					</TouchableOpacity>
-				</View>
 			</View>
+			
 			<ScrollView
 				contentContainerStyle={styles.scrollContainer}
 				showsVerticalScrollIndicator={false}>

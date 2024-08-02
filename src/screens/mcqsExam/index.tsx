@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef, useCallback } from "react";
-import { FlatList, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { Alert, BackHandler, FlatList, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import styles from "./styles";
 import CustomButton from "@shared/components/customButton";
@@ -11,6 +11,7 @@ import { SvgIcons } from "@assets/svg/svgIcons";
 import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 import { useSelector } from "react-redux";
 import { RootState } from "@redux/configureStore";
+import { REG_X } from "@shared/constant/appConfig";
 
 interface Question {
   answer: string;
@@ -25,8 +26,13 @@ interface Question {
   question: string;
 }
 
-const OnlineMcqExam = () => {
+interface Option {
+  option: string;
+  correct: boolean; // Indicates if the option is the correct answer
+}
 
+const McqExam = (props: { route: { params: { title: string } } })=> {
+    const title = props.route.params.title
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [correct, setCorrect] = useState(0);
@@ -38,8 +44,8 @@ const OnlineMcqExam = () => {
   const questionStartTime = useRef(totalTime);
 
   const startTimer = useCallback(() => {
-    if (intervalRef.current) {
-      clearInterval(intervalRef.current);
+    if (intervalRef?.current) {
+      clearInterval(intervalRef?.current);
     }
     intervalRef.current = setInterval(() => {
       setTotalTime(prevTotalTime => {
@@ -53,6 +59,22 @@ const OnlineMcqExam = () => {
       });
     }, 1000);
   }, []);
+
+  useEffect(() => {
+    const backAction = () => {
+        setShowModal(true)
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction,
+    );
+
+    return () => backHandler.remove();
+  }, []);
+
+
 
   useEffect(() => {
     startTimer();
@@ -109,16 +131,15 @@ const OnlineMcqExam = () => {
   const renderItem = ({ item }: { item: Question }) => {
     const optionLabels = ["A", "B", "C", "D"];
     const options = [
-      { option: item.option1, correct: item.option1 === item.answer },
-      { option: item.option2, correct: item.option2 === item.answer },
-      { option: item.option3, correct: item.option3 === item.answer },
-      { option: item.option4, correct: item.option4 === item.answer },
+      { option: item?.option1, correct: item?.option1 === item?.answer },
+      { option: item?.option2, correct: item?.option2 === item?.answer },
+      { option: item?.option3, correct: item?.option3 === item?.answer },
+      { option: item?.option4, correct: item?.option4 === item?.answer },
     ];
-
+    const formattedQuestion = item?.question.replace(REG_X.REG_X_REMOVE_QUESTION_NUMBER_MCQ, '').trim();
     return (
       <View style={styles.renderContainer}>
-        <Text style={styles.questionTxt}>{item.question}</Text>
-        <View style={styles.opationsMainContainer} />
+        <Text style={styles.questionTxt}>{formattedQuestion}</Text>
         <FlatList
           data={options}
           renderItem={({ item: option, index }) => (
@@ -130,7 +151,7 @@ const OnlineMcqExam = () => {
                 style={[
                   styles.OptionsContainer,
                   selectedOption && option.option === selectedOption
-                    ? option.correct
+                    ? option?.correct
                       ? styles.rightOptionsContainer
                       : styles.wrongOptionsContainer
                     : styles.OptionsContainer
@@ -155,9 +176,9 @@ const OnlineMcqExam = () => {
   };
 
   const questions = useSelector(
-    (state: RootState) => state.studentSlice.studentPracticeExamListData.result
+    (state: RootState) => state?.studentSlice?.studentPracticeExamListData?.result
   ) as Question[];
-
+    
   // Set total time dynamically based on the number of questions
   useEffect(() => {
     if (questions && questions.length > 0) {
@@ -183,7 +204,7 @@ const OnlineMcqExam = () => {
       <ScrollView style={styles.scrollContainer}>
         <View style={styles.detailsContainer}>
           <Text style={styles.headerTxt}>
-            {localStrings.onlineExam.usAccounting}
+            {title}
           </Text>
           <View style={styles.questionContainer}>
             <View style={styles.questionRoundContainer}>
@@ -251,4 +272,4 @@ const OnlineMcqExam = () => {
   );
 };
 
-export default OnlineMcqExam;
+export default McqExam;

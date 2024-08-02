@@ -21,7 +21,9 @@ interface Styles {
 	lectureContainer: ViewStyle;
 	lectureTxt: TextStyle;
 	attendanceConatiner: ViewStyle;
+	disableContainer:ViewStyle
 	attendanceTxt: TextStyle;
+	disableTxt:TextStyle;
 	monthConatiner: ViewStyle;
 	monthNameTxt: TextStyle;
 	monthDateTxt: TextStyle;
@@ -42,6 +44,7 @@ interface Styles {
 	classroomTxt: TextStyle;
 	headerIconContainer: ViewStyle;
 	iconContainer: ViewStyle;
+	profileImage:ImageStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -141,11 +144,25 @@ const styles = StyleSheet.create<Styles>({
 		borderRadius: normalize(5),
 		marginTop: normalize(10)
 	},
+	disableContainer:{
+		justifyContent: "center",
+		alignItems: "center",
+		backgroundColor: COLORS.BORDER_COLOR10,
+		padding: normalize(10),
+		borderRadius: normalize(5),
+		marginTop: normalize(10)
+	},
 	attendanceTxt: {
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		fontSize: normalize(16),
 		padding: normalize(5),
 		color: COLORS.PRIMARY_COLOR
+	},
+	disableTxt:{
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		fontSize: normalize(16),
+		padding: normalize(5),
+		color: COLORS.WHITE
 	},
 	monthConatiner: {
 		margin: normalize(12),
@@ -237,7 +254,7 @@ const styles = StyleSheet.create<Styles>({
 		flexGrow: normalize(1)
 	},
 	profileIconContainer: {
-		alignSelf: "center"
+		alignSelf: "center",
 	},
 	profileIcon: {
 		height: normalize(38),
@@ -263,6 +280,11 @@ const styles = StyleSheet.create<Styles>({
 		width: "100%",
 		alignItems: "center",
 		marginTop: normalize(10)
+	},
+	 profileImage:{
+		height: normalize(38),
+		width: normalize(38),
+		borderRadius: normalize(19)
 	}
 });
 export default styles;

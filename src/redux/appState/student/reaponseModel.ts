@@ -28,20 +28,16 @@ export interface StudentTimeTableResponse {
 					city_id: string;
 				};
 			};
-			course_modules_topic: {
-				course_document_urls: [];
-				course_video_urls: [];
-				topicId: string;
-				topicName: string;
-				courseDetails: {
-					courseName: string;
-					courseId: string;
-				};
-				course_module: {
-					courseModuleName: string;
-					courseModuleId: string;
-				};
-			};
+			course_modules_topic: [
+				{
+					courseDetails: [];
+					course_document_urls: [];
+					course_module: [];
+					course_video_urls: [];
+					topicId: string;
+					topicName: string;
+				}
+			];
 			branch_classroom: {
 				branchClassroomId: string;
 				classNo: number;
@@ -217,6 +213,7 @@ export interface StudentOnlineExamListResponse {
 	code: number;
 	message: string;
 	result: {
+		remainingTime: number;
 		studentExamList: [
 			{
 				student_online_exam_paper_id: string;
@@ -247,7 +244,7 @@ export interface StudentFeesOrderIdResponse {
 	code: number;
 	message: string;
 	data: {
-		orderId:string
+		orderId: string;
 	};
 }
 

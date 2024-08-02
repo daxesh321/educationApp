@@ -14,7 +14,8 @@ const styles = StyleSheet.create({
   modalContent: {
     backgroundColor: COLORS.WHITE,
     padding:normalize(20),
-    borderRadius: normalize(10),
+    borderTopLeftRadius:normalize(10),
+    borderTopRightRadius:normalize(10),
     width: '100%',
     maxHeight:'70%',
   },

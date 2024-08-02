@@ -17,7 +17,11 @@ enum AuthActionTypes {
 
 	USER_REQUEST_LOGOUT = "auth/requestUserLogout",
 	SET_USER_LOGOUT_RESPONSE = "auth/setUserLogoutResponse",
-	SET_USER_LOGOUT_ERROR = "auth/setUserLogoutError"
+	SET_USER_LOGOUT_ERROR = "auth/setUserLogoutError",
+
+	GET_AUTH_REFRESH_TOKEN_REQUEST = "auth/getAuthRefreshAccessTokenRequest",
+	SET_AUTH_REFRESH_TOKEN_RESPONSE = "auth/setAuthRefreshAccessTokenResponse",
+	SET_AUTH_REFRESH_TOKEN_ERROR = "auth/setAuthRefreshAccessTokenError",
 }
 
 enum FacultyActionTypes {
@@ -72,10 +76,21 @@ enum StudentActionTypes{
 	SET_STUDENT_FEES_ORDER_IDDATA_RESPONSE = "student/getStudentFeesHistoryDataResponse",
 	SET_STUDENT_FEES_ORDER_ID_DATA_ERROR = "student/setStudentFeeOrderIdDataError",
 
+	CREATE_STUDENT_TOPIC_VIDEO_REQUEST = "student/createStudentTopicVideoUrlRequest",
+	SET_STUDENT_TOPIC_VIDEO_RESPONSE = "student/setStudentTopicVideoUrlResponse",
+	SET_STUDENT_TOPIC_VIDEO_ERROR = "student/setStudentTopicVideoUrlError",
+
 	GET_UPDATE_STUDENT_ACADEMIC_DETAILS_REQUEST = "student/updateStudentAcademicDetailsDataRequest",
 	SET_STUDENT_ACADEMIC_DETAILS_RESPONSE = "student/setStudentAcademicDetailsDataResponse",
 	SET_STUDENT_ACADEMIC_DETAILS_ERROR = "student/setStudentAcademicDetailsDataError",
 
+	SET_PAYMENT_CALLBACK_STUNDENT_REQUEST = "student/setPaymentCallbackStudentRequest",
+	SET_PAYMENT_CALLBACK_STUNDENT_RESPONSE = "student/setPaymentCallbackStudentResponse",
+	SET_PAYMENT_CALLBACK_STUNDENT_ERROR = "student/setPaymentCallbackStudentError",
+
+SET_STUNDENT_ONLINE_END_EXAM_REQUEST = "student/setOnlineStudnetEndExamRequest",
+SET_STUNDENT_ONLINE_END_EXAM_RESPONSE = "student/setOnlineStudnetEndExamResponse",
+SET_STUNDENT_ONLINE_END_EXAM_ERROR = "student/setOnlineStudnetEndExamError",
 }
 
 enum UserDataByIdActionTypes {

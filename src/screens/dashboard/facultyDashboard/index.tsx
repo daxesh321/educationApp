@@ -32,6 +32,7 @@ import {
 } from "@redux/appState/faculty/slice";
 import {getProfileImageUrlRequest} from "@redux/appState/user/slice";
 import {LectureItemProps} from "./inteface";
+import CustomButton from "@shared/components/customButton";
 
 const FacultyDashboard = () => {
 	const [selectedItem, setSelectedItem] = useState<string>("");
@@ -39,10 +40,12 @@ const FacultyDashboard = () => {
 		useState<boolean>(false);
 	const [selectedDate, setSelectedDate] = useState<Date>(new Date());
 	const dispatch = useDispatch();
-
+	const flatlistRef = useRef<FlatList>(null);
 	const facultyTimeTableData = useSelector(
 		(state: RootState) => state.facultySlice?.facultyTimeTableData?.result
 	);
+	const [list, setList] = useState<any>(facultyTimeTableData);
+
 	useFocusEffect(
 		useCallback(() => {
 			dispatch(getFacultyTimeTableByIdRequest());
@@ -54,16 +57,15 @@ const FacultyDashboard = () => {
 		moment(selectedDate).format(DATE_FORMAT.MMM).toUpperCase(),
 		moment(selectedDate).format(DATE_FORMAT.YYYY).toUpperCase()
 	);
+
 	const currentDate = getFormattedDate(
 		getCurrentDate(),
 		DATE_FORMAT.YYYY_MM_DD
 	);
-	const flatlistRef = useRef<FlatList>(null);
 
-	const [list, setList] = useState<any>(facultyTimeTableData);
 	useEffect(() => {
 		if (currentDate) {
-			const index = eventsMonthData.indexOf(currentDate);
+			const index = eventsMonthData?.indexOf(currentDate);
 			if (index !== -1) {
 				const date = eventsMonthData[index];
 				setSelectedItem(date);
@@ -72,9 +74,8 @@ const FacultyDashboard = () => {
 	}, [currentDate]);
 
 	useEffect(() => {
-		const filteredData = facultyTimeTableData.filter(
-			(item: any) =>
-				moment(item.date).format(DATE_FORMAT.YYYY_MM_DD) === selectedItem
+		const filteredData = facultyTimeTableData?.filter(
+			item => moment(item.date)?.format(DATE_FORMAT.YYYY_MM_DD) === selectedItem
 		);
 		setList(filteredData);
 		flatlistRef.current?.scrollToItem({item: selectedItem});
@@ -85,24 +86,51 @@ const FacultyDashboard = () => {
 			getFacultyAttendanceListRequest({timeTableId: item.lectureTimeTableId})
 		);
 		NavigatorService.navigate(SCREENS.ATTENDANCE_SCREEN, {
-			timetableId: item.lectureTimeTableId
+			timetableId: item?.lectureTimeTableId
 		});
 	};
 
 	const LectureItem: React.FC<LectureItemProps> = ({
 		item
 	}: LectureItemProps) => {
+		const currentDate = moment().format(DATE_FORMAT.YYYY_MM_DD);
+		const [isButtonEnabled, setIsButtonEnabled] = useState(false);
+
+		useEffect(() => {
+			const startDateTime = moment(
+				`${item.date} ${item.startTime}`,
+				`${DATE_FORMAT.YYYY_MM_DD} ${DATE_FORMAT.HH_MM}`
+			);
+			const endDateTime = moment(
+				`${item.date} ${item.endTime}`,
+				`${DATE_FORMAT.YYYY_MM_DD} ${DATE_FORMAT.HH_MM}`
+			);
+
+			const checkTime = () => {
+				const now = moment();
+
+				if (now.isBetween(startDateTime, endDateTime)) {
+					setIsButtonEnabled(true);
+				} else {
+					setIsButtonEnabled(false);
+				}
+			};
+
+			checkTime();
+			const interval = setInterval(checkTime, 1000);
+			return () => clearInterval(interval);
+		}, [item.date, item.startTime, item.endTime]);
+
 		return (
 			<View style={styles.eventContainer}>
 				<View style={styles.eventTimeContainer}>
-					<Text
-						style={
-							styles.eventTimeTxt
-						}>{`${item.startTime} - ${item.endTime}`}</Text>
-					{item.type && (
+					<Text style={styles.eventTimeTxt}>
+						{`${item?.startTime} - ${item?.endTime}`}
+					</Text>
+					{item?.type && (
 						<View style={styles.lectureContainer}>
 							<Text style={styles.lectureTxt}>
-								{item.type.replace(REG_X.REG_X_REMOVE_UNDERSCORE, " ")}
+								{item?.type?.replace(REG_X.REG_X_REMOVE_UNDERSCORE, " ")}
 							</Text>
 						</View>
 					)}
@@ -110,15 +138,19 @@ const FacultyDashboard = () => {
 				<Text style={styles.eventTitle}>{item?.courseModule?.moduleName}</Text>
 				<View style={styles.eventLocationContainer}>
 					<SvgIcons.BRACN_ICON height={normalize(13)} width={normalize(14)} />
-					<Text
-						style={
-							styles.eventAreaTxt
-						}>{`${item.branch.area.area_name}, ${item.branch.city.city_name}`}</Text>
+					<Text style={styles.eventAreaTxt}>
+						{`${item?.branch?.area?.area_name}, ${item?.branch?.city?.city_name}`}
+					</Text>
 				</View>
-				{item.type && item.type === EVENT_TYPE.LECTURE && (
+				{item?.type && item?.type === EVENT_TYPE?.LECTURE && currentDate && (
 					<TouchableOpacity
-						style={styles.attendanceConatiner}
-						onPress={() => handleTakeAttendance(item)}>
+						style={
+							!isButtonEnabled
+								? styles.disableContainer
+								: styles.attendanceConatiner
+						}
+						onPress={() => handleTakeAttendance(item)}
+						disabled={!isButtonEnabled}>
 						<Text style={styles.attendanceTxt}>
 							{localStrings.dashBoard.takeAttendance}
 						</Text>
@@ -188,9 +220,9 @@ const FacultyDashboard = () => {
 					</TouchableOpacity>
 					<FlatList
 						ref={flatlistRef}
-						ItemSeparatorComponent={() => {
-							return <View style={styles.itemSeparatorContainer} />;
-						}}
+						ItemSeparatorComponent={() => (
+							<View style={styles.itemSeparatorContainer} />
+						)}
 						data={eventsMonthData}
 						renderItem={renderItem}
 						showsHorizontalScrollIndicator={false}

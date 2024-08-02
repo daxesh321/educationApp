@@ -13,7 +13,8 @@ const styles = StyleSheet.create<Style>({
 	emtyContainer: {
 		justifyContent: "center",
 		alignItems: "center",
-		flex: 1
+		flex: 1,
+		
 	},
 	emtyTxt: {
 		color: COLORS.BLACK,
