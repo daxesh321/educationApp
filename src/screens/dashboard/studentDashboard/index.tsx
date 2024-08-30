@@ -47,7 +47,8 @@ const StudentDashboard = () => {
 	const profileUrl = useSelector(
 		(state: RootState) => state?.userSlice?.getProfileImageUrl?.result?.userPhotoUrl
 	);
-
+	console.log("profileUrl",profileUrl);
+	
 	const onStartExamPress = (item: any) => {		
 		dispatch(
 			getStudentOnlineExamListRequest({

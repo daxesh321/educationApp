@@ -55,7 +55,7 @@ const fetchProfileImage = (payload: fetchProfileImagPayload) => {
 			default:
 				URL = "";
 				break;
-		}
+			}
 		requestService
 			.callServiceApi(URL, request)
 			.then(response => resolve(response))

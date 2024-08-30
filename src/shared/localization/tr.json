@@ -182,7 +182,8 @@
 		"dueAt": "Sebebiyle ",
 		"currency": "₺",
 		"noFeesDataAvailable": "noFeesDataMevcut",
-		"cancelPayment": "İptalÖdeme"
+		"cancelPayment": "İptalÖdeme",
+		"download":"indirmek"
 	},
 	"mcqs": {
 		"mcq": "MCQ",
@@ -220,23 +221,38 @@
 		"pages": "Sayfalar",
 		"min": "dk"
 	},
+	"adminDashboard": {
+		"telephonicInquiry": "telefonlaSorgulama",
+		"walkInInquiry": "walkInInquiry",
+		"enrolments": "kayıtlar",
+		"telephonicFollowups": "telefonlaTakipler",
+		"walkInFollowups": "walkInTakipler",
+		"totalStudents": "toplamÖğrenci",
+		"totalFeesDue": "Toplam Ödenecek Ücretler",
+		"totalFaculty": "toplamFakülte",
+		"feesDuesInNext3Days": "Önümüzdeki 3 gün içinde ücret ödemeleri",
+		"dashboard": "Gösterge Paneli",
+		"collectionOverview": "Collection Overview",
+		"monthlyWiseTotalCollection": "Aylık - Wise Toplam Tahsilat",
+		"monthWiseEnrolmentCount": "Ay bazında kayıt sayısı"
+	},
 	"documentOpen": {
 		"fileDownloadSuccessfully": "Dosya Başarıyla İndirildi",
 		"somethingWentWrong": "Bir şeyler yanlış gitti"
 	},
-	"studnetFeesReceiptModel":{
-		"downloadReceipt":"Makbuzu İndir",
-		"studentName":"Öğrenci adı",
-		"studentEmail":"Student Email",
-		"totalAmount":"Öğrenci E-postası",
-		"paymentDate":"Ödeme tarihi"
+	"studnetFeesReceiptModel": {
+		"downloadReceipt": "Makbuzu İndir",
+		"studentName": "Öğrenci adı",
+		"studentEmail": "Student Email",
+		"totalAmount": "Öğrenci E-postası",
+		"paymentDate": "Ödeme tarihi"
 	},
-	"rezorPayPayment":{
-		"paymentSuccess":"Başarılı ödeme",
-		"yourPaymentWassuccessful":"Ödemeniz başarılı oldu",
-		"paymentCancelled":"Ödeme İptal Edildi",
-		"youHaveCancelledThePayment":"Ödemeyi iptal ettiniz",
-		"PaymentError":"Ödeme hatası",
-		"anErrorOccurredDuringThePaymentProcess":"Ödeme işlemi sırasında bir hata oluştu"
+	"rezorPayPayment": {
+		"paymentSuccess": "Başarılı ödeme",
+		"yourPaymentWassuccessful": "Ödemeniz başarılı oldu",
+		"paymentCancelled": "Ödeme İptal Edildi",
+		"youHaveCancelledThePayment": "Ödemeyi iptal ettiniz",
+		"PaymentError": "Ödeme hatası",
+		"anErrorOccurredDuringThePaymentProcess": "Ödeme işlemi sırasında bir hata oluştu"
 	}
 }

@@ -1,4 +1,6 @@
 import {Asset} from "@assets/images";
+import {SvgIcons} from "@assets/svg/svgIcons";
+import {COLORS} from "@shared/theme/colors";
 
 export const FacultyeventMothData = [
 	{
@@ -1029,3 +1031,164 @@ export const courseData = [
 		]
 	}
 ];
+
+export const adminDashboardData = [
+	{
+		id: "1",
+		icon: SvgIcons.TELEPHONY_ICON,
+		count: "65",
+		description: "Telephonic Followups"
+	},
+	{
+		id: "2",
+		icon: SvgIcons.WALKING_ICON,
+		count: "43",
+		description: "Walk-In Followups"
+	},
+	{
+		id: "3",
+		icon: SvgIcons.TOTAL_STUDENT_ICON,
+		count: "256",
+		description: "Total Students"
+	},
+	{
+		id: "4",
+		icon: SvgIcons.FEES_DEADLINE_ICON,
+		count: "₹5.5k",
+		description: "Fees dues in next 3 days"
+	},
+	{
+		id: "5",
+		icon: SvgIcons.TOTAL_FEES_ICON,
+		count: "₹60k",
+		description: "Total Fees Due"
+	},
+	{
+		id: "6",
+		icon: SvgIcons.FACULTY_ICON,
+		count: "20",
+		description: "Total Faculty"
+	}
+];
+
+export const monthlyErnollmentData = [
+	{
+		month: "July 2023",
+		total_collection: 0
+	},
+	{
+		month: "August 2023",
+		total_collection: 0
+	},
+	{
+		month: "September 2023",
+		total_collection: 0
+	},
+	{
+		month: "October 2023",
+		total_collection: 0
+	},
+	{
+		month: "November 2023",
+		total_collection: 0
+	},
+	{
+		month: "December 2023",
+		total_collection: 0
+	},
+	{
+		month: "January 2024",
+		total_collection: 0
+	},
+	{
+		month: "February 2024",
+		total_collection: 0
+	},
+	{
+		month: "March 2024",
+		total_collection: 0
+	},
+	{
+		month: "April 2024",
+		total_collection: 0
+	},
+	{
+		month: "May 2024",
+		total_collection: 0
+	},
+	{
+		month: "June 2024",
+		total_collection: 0
+	},
+	{
+		month: "July 2024",
+		total_collection: "2.7k"
+	}
+];
+
+export const InquiryData = [
+	{
+		value: 40,
+		label: "Jan",
+		spacing: 2,
+		labelWidth: 30,
+		labelTextStyle: {color: "gray"},
+		frontColor: COLORS.PRIMARY_COLOR
+	},
+	{value: 20, frontColor: COLORS.BLACK, spacing: 2},
+	{value: 50, frontColor: COLORS.GRAY20},
+	{
+		value: 50,
+		label: "Feb",
+		spacing: 2,
+		labelWidth: 30,
+		labelTextStyle: {color: "gray"},
+		frontColor: COLORS.PRIMARY_COLOR
+	},
+	{value: 40, frontColor: COLORS.BLACK, spacing: 2},
+	{value: 45, frontColor: COLORS.GRAY20},
+	{
+		value: 75,
+		label: "Mar",
+		spacing: 2,
+		labelWidth: 30,
+		labelTextStyle: {color: "gray"},
+		frontColor: COLORS.PRIMARY_COLOR
+	},
+	{value: 25, frontColor: COLORS.BLACK, spacing: 2},
+	{value: 55, frontColor: COLORS.GRAY20},
+	{
+		value: 30,
+		label: "Apr",
+		spacing: 2,
+		labelWidth: 30,
+		labelTextStyle: {color: "gray"},
+		frontColor: COLORS.PRIMARY_COLOR
+	},
+	{value: 20, frontColor: COLORS.BLACK, spacing: 2},
+	{value: 35, frontColor: COLORS.GRAY20},
+	{
+		value: 60,
+		label: "May",
+		spacing: 2,
+		labelWidth: 30,
+		labelTextStyle: {color: "gray"},
+		frontColor: COLORS.PRIMARY_COLOR
+	},
+	{value: 40, frontColor: COLORS.BLACK, spacing: 2},
+	{value: 55, frontColor: COLORS.GRAY20},
+	{
+		value: 65,
+		label: "Jun",
+		spacing: 2,
+		labelWidth: 30,
+		labelTextStyle: {color: "gray"},
+		frontColor: COLORS.PRIMARY_COLOR
+	},
+	{value: 30, frontColor: COLORS.BLACK, spacing: 2},
+	{value: 20, frontColor: COLORS.GRAY20}
+];
+
+export const yAxisLabelTextData = ["0k", "1k", "2k", "3k", "4k", "5k", "6k"];
+
+export const inquiryOverViewData = ["0", "0.5", "1", "1.5", "2", "2.5", "3"];

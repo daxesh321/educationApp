@@ -31,6 +31,7 @@ const CalenderComponet: React.FC<CalenderDemoProps> = ({
                         date={date}
                         onDateChange={onDateChange}
                         mode="date"
+                        theme="light"
                     />
                 </View>
             </View>

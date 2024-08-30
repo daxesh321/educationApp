@@ -1,224 +1,228 @@
-import React, {memo, useEffect, useRef, useState} from "react";
-import {FlatList, Image, Text, TouchableOpacity, View} from "react-native";
-import {SafeAreaView} from "react-native-safe-area-context";
+import { COLORS } from "@shared/theme/colors";
+import React, { memo, useCallback } from "react";
+import { FlatList, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { BarChart } from "react-native-gifted-charts";
+import { SafeAreaView } from "react-native-safe-area-context";
 import styles from "./styles";
-import {useDispatch} from "react-redux";
-import {EVENT_TYPE, SCREENS} from "@shared/constant";
+import { useDispatch, useSelector } from "react-redux";
+import { useFocusEffect } from "@react-navigation/native";
+import { getadminDashboardRequest } from "@redux/appState/admin/slice";
+import { RootState } from "@redux/configureStore";
+import { normalize } from "@utils/ResponsiveDimension";
+import AdminList from "@shared/components/adminlistcomponet";
+import { SvgIcons } from "@assets/svg/svgIcons";
 import localStrings from "@shared/localization";
-import {Asset} from "@assets/images";
-import {
-	getCurrentDate,
-	getDateMonthYear,
-	getDaysArray,
-	getFormattedDate
-} from "@utils/dateManager";
-import {
-	DATE_FORMAT,
-	DATE_MONTH_YEAR_FORMAT_TYPE,
-	REG_X
-} from "@shared/constant/appConfig";
-import moment from "moment";
-import {SvgIcons} from "@assets/svg/svgIcons";
-import {normalize} from "@utils/ResponsiveDimension";
-import CalenderComponet from "@shared/components/calenderComponent";
-import {StudentTimeTableData} from "@utils/mockdata";
-import NavigatorService from "@navigation/navigationService";
-import ListEmptyContainer from "@shared/components/listEmptyContainer";
-import ListSeparatorContainer from "@shared/components/listSeparator";
-
-const LectureItem = ({item}: any) => {	
-	return (
-		<View style={styles.eventContainer}>
-			<View style={styles.eventTimeContainer}>
-				<Text
-					style={
-						styles.eventTimeTxt
-					}>{`${item?.startTime} - ${item?.endTime}`}</Text>
-				{item?.type && (
-					<View style={styles.lectureContainer}>
-						<Text style={styles.lectureTxt}>
-							{item?.type?.replace(REG_X.REG_X_REMOVE_UNDERSCORE, " ")}
-						</Text>
-					</View>
-				)}
-			</View>
-			{item?.course_modules_topic?.map((module:any, index:any) => (
-  				<Text key={index} style={styles.eventTitle}>
-  				  {module?.topicName}
- 				 </Text>
-			))}
-			<View style={styles.eventLocationContainer}>
-				<Image source={Asset.BRANCH_ICON} style={styles.eventIcon} />
-				<Text
-					style={
-						styles.eventAreaTxt
-					}>{`${item?.branch?.area?.area_name}, ${item?.branch?.city?.city_name}`}</Text>
-			</View>
-			<View style={styles.eventLocationContainer}>
-				<SvgIcons.CLASSROOM height={normalize(14)} width={normalize(14)} />
-				<Text style={styles.classroomTxt}>Class Room</Text>
-			</View>
-
-			{item.type && item.type !== EVENT_TYPE.LECTURE && (
-				<TouchableOpacity
-					style={styles.attendanceConatiner}
-					onPress={() => NavigatorService.navigate(SCREENS.ONLINE_MCQ_EXAM)}>
-					<Text style={styles.attendanceTxt}>
-						{localStrings.dashBoard.startExam}
-					</Text>
-				</TouchableOpacity>
-			)}
-		</View>
-	);
-};
+import { yAxisLabelTextData } from "@utils/mockdata";
+import { requestUserLogout } from "@redux/appState/auth/slice";
 
 const AdminDashboard = () => {
-	const [selectedItem, setSelectedItem] = useState<string>("");
-	const [isDatePickerVisible, setIsDatePickerVisible] =
-		useState<boolean>(false);
-	const [selectedDate, setSelectedDate] = useState<Date>(new Date());
-	const dispatch = useDispatch();
-	const eventsMonthData = getDaysArray(
-		moment(selectedDate).format(DATE_FORMAT.MMM).toUpperCase(),
-		moment(selectedDate).format(DATE_FORMAT.YYYY).toUpperCase()
-	);
-	const currentDate = getFormattedDate(
-		getCurrentDate(),
-		DATE_FORMAT.YYYY_MM_DD
-	);
-	const flatlistRef = useRef<FlatList>(null);
+  const dispatch = useDispatch();
+  useFocusEffect(
+    useCallback(() => {
+      dispatch(getadminDashboardRequest());
+    }, [dispatch])
+  );
 
-	const [list, setList] = useState<Array<object>>(StudentTimeTableData);
+  const adminData = useSelector(
+    (state: RootState) => state?.adminSlice?.adminDashboardData?.result
+  );
+  
+  const momnthData=useSelector((state:RootState)=>state.adminSlice.adminDashboardData.result.courseWiseEnrollment)
+  const courseWiseEnrollmentdata = adminData?.inquiriesMonthWise || [];
+  const totalCollectionMonthWise = adminData?.totalCollectionMonthWise || [];
 
-	useEffect(() => {
-		if (currentDate) {
-			const index = eventsMonthData.indexOf(currentDate);
-			if (index !== -1) {
-				const date = eventsMonthData[index];
-				setSelectedItem(date);
-			}
-		}
-	}, [currentDate]);
+  const renderTitle = () => {
+    return (
+      <View style={styles.renderTitleContainer}>
+        <View style={styles.renderTitleSubConatiner}>
+          <View style={[styles.descriptionContainer, { backgroundColor: COLORS.PRIMARY_COLOR }]} />
+          <Text style={styles.descriptioTxt}>{localStrings.adminDashboard.telephonicInquiry}</Text>
+        </View>
+        <View style={styles.renderTitleSubConatiner}>
+          <View style={[styles.descriptionContainer, { backgroundColor: COLORS.GRAY20 }]} />
+          <Text style={styles.descriptioTxt}>{localStrings.adminDashboard.walkInInquiry}</Text>
+        </View>
+        <View style={styles.renderTitleSubConatiner}>
+          <View style={[styles.descriptionContainer, { backgroundColor: COLORS.BLACK }]} />
+          <Text style={styles.descriptioTxt}>{localStrings.adminDashboard.enrolments}</Text>
+        </View>
+      </View>
+    );
+  };
 
-	useEffect(() => {
-		const filteredData = StudentTimeTableData.filter(
-			(item: any) =>
-				moment(item.date).format(DATE_FORMAT.YYYY_MM_DD) === selectedItem
-		);
-		setList(filteredData);
-		flatlistRef.current?.scrollToItem({item: selectedItem});
-	}, [selectedItem]);
+  const transformData = (data:any) => {
+    return data.map((item:any) => {
+      const [month, year] = item.month?.split(" ");
+      const abbreviatedMonth = month?.substring(0, 3);
+      const formattedYear = year?.substring(2);
 
-	const renderItem = ({item}: any) => {
-		const day = getDateMonthYear(item, DATE_MONTH_YEAR_FORMAT_TYPE.DAY);
-		const date = getDateMonthYear(item, DATE_MONTH_YEAR_FORMAT_TYPE.DATE);
-		const isSelected = selectedItem === item;
-		return (
+      let totalCollection = item?.total_collection;
+      if (typeof totalCollection === "string" && totalCollection?.endsWith("k")) {
+        totalCollection = parseFloat(totalCollection) * 1000;
+      } else {
+        totalCollection = parseFloat(totalCollection);
+      }
+
+      if (isNaN(totalCollection)) {
+        totalCollection = 0;
+      }
+
+      return {
+        value: totalCollection,
+        label: `${abbreviatedMonth} ${formattedYear}`,
+        frontColor: COLORS.PRIMARY_COLOR,
+        gradientColor: COLORS.PRIMARY_COLOR,
+      };
+    });
+  };
+
+  const convertData = (data:any) => {
+    const colorMapping = [COLORS.BLACK, COLORS.PRIMARY_COLOR, COLORS.GRAY];
+
+    return data.flatMap((item:any) => {
+      const { enrollments_count, month, telephonic_inquiries_count, walkin_inquiries_count } = item;
+      const value1 = parseInt(enrollments_count, 10) * 1000 || 0;
+      const value2 = parseInt(telephonic_inquiries_count, 10) * 1000 || 0;
+      const value3 = parseInt(walkin_inquiries_count, 10) * 1000 || 0;
+
+      const monthLabel = month?.split(" ")[0].slice(0, 3) + " " + month?.split(" ")[1]?.slice(-2);
+
+      return [
+        { value: value1, frontColor: colorMapping[0], gradientColor: COLORS.BLACK, spacing: 6, label: monthLabel },
+        { value: value2, frontColor: colorMapping[1], gradientColor: COLORS.PRIMARY_COLOR, spacing: 6 },
+        { value: value3, frontColor: colorMapping[2], gradientColor: COLORS.GRAY },
+      ];
+    });
+  };
+
+  const renderMonthData = ({ item }: any) => {  
+    return (
+      <View style={styles.monthlyContainer}>
+        <Text style={styles.monthlyCountTxt}>{item?.enrollment_count}</Text>
+        <Text style={styles.monthlyTopicTxt}>{item?.course_name}</Text>
+      </View>
+    );
+  };
+
+
+
+
+  return (
+    <SafeAreaView style={styles.conatiner}>
+       <View style={{padding:10,flexDirection:'row',justifyContent:'space-between',alignItems:'center',width:"100%"}}>
+      <Text style={styles.headerTxt}>{localStrings.adminDashboard.dashboard}</Text>
+     
 			<TouchableOpacity
-				onPress={() => {
-					setSelectedItem(item);
-				}}
-				style={styles.monthConatiner}>
-				<Text style={styles.monthDayTxt}>{day}</Text>
-
-				<View
-					style={
-						isSelected
-							? styles.selectedEventContainer
-							: styles.unSelectedEventContainer
-					}>
-					<Text
-						style={
-							isSelected ? styles.seletdMonthDateTxt : styles.monthDateTxt
-						}>
-						{date}
-					</Text>
-				</View>
-
-				{isSelected && <View style={styles.selectedContainer} />}
-				<View />
-			</TouchableOpacity>
-		);
-	};
-
-	const handleDateChange = (date: Date) => {
-		setSelectedDate(date);
-		const formattedDate = moment(date).format(DATE_FORMAT.YYYY_MM_DD);
-		setSelectedItem(formattedDate);
-	};
-
-	return (
-		<View style={styles.conatiner}>
-			<SafeAreaView style={styles.headerContainer}>
-				<View style={styles.iconContainer}>
-					<SvgIcons.APP_NEW_LOGO
-						height={normalize(51)}
-						width={normalize(183)}
-					/>
-					<TouchableOpacity
-						style={styles.profileIconContainer}
-						onPress={() => NavigatorService.navigate(SCREENS.STUDENT_PROFILE)}>
-						<Image source={Asset.AVATAR} style={styles.profileIcon} />
+						onPress={() => dispatch(requestUserLogout())}
+						style={styles.logoutContainer}>
+						<SvgIcons.LOGOUT_ICON
+							height={normalize(22)}
+							width={normalize(22)}
+						/>
+						<Text style={styles.logoutTxt}>{localStrings.stundentProfile.logout}</Text>
 					</TouchableOpacity>
-				</View>
-				<View style={styles.monthMainConatiner}>
-					<TouchableOpacity
-						style={styles.currentMonthContainer}
-						onPress={() => setIsDatePickerVisible(true)}>
-						<Text style={styles.monthTxt}>
-							{moment(selectedDate).format(DATE_FORMAT.MMM)}
-						</Text>
-						<Text style={styles.yearTxt}>
-							{moment(selectedDate).format(DATE_FORMAT.YYYY)}
-						</Text>
-					</TouchableOpacity>
-					<FlatList
-						ref={flatlistRef}
-						ItemSeparatorComponent={() => {
-							return <View style={styles.itemSeparatorContainer} />;
-						}}
-						data={eventsMonthData}
-						renderItem={renderItem}
-						showsHorizontalScrollIndicator={false}
-						horizontal
-						onScrollToIndexFailed={info => {
-							const wait = new Promise(resolve => setTimeout(resolve, 500));
-							wait.then(() => {
-								flatlistRef.current?.scrollToIndex({
-									index: info.index,
-									animated: true
-								});
-							});
-						}}
-						keyExtractor={(item, index) => `${item}-${index}`}
-					/>
-				</View>
-			</SafeAreaView>
-			<View style={styles.scheduleContainer}>
-				<Text style={styles.scheduleTxt}>
-					{localStrings.dashBoard.todaySchedule}
-				</Text>
-				<FlatList
-					ListEmptyComponent={() => <ListEmptyContainer title={localStrings.dashBoard.noEventsareAvailable} subTitle={localStrings.dashBoard.noEventsareAvailable}/>}
-					contentContainerStyle={styles.contentContainer}
-					showsVerticalScrollIndicator={false}
-					data={list}
-					ItemSeparatorComponent={() => <ListSeparatorContainer/>}
-					keyExtractor={(item, index) => index.toString()}
-					renderItem={({item}) => <LectureItem item={item} />}
-				/>
 			</View>
-			<CalenderComponet
-				date={selectedDate}
-				isDatePickerVisible={isDatePickerVisible}
-				onDateChange={handleDateChange}
-				onPress={() => {
-					flatlistRef.current?.scrollToItem({item: selectedItem});
-					setIsDatePickerVisible(false);
-				}}
-			/>
+      <ScrollView contentContainerStyle={styles.scrollContainer}>
+        <View style={styles.adminListContainer}>
+          <AdminList
+            children={<SvgIcons.TELEPHONY_ICON height={normalize(28)} width={normalize(28)} />}
+            countTxt={65}
+            descriptionTxt={localStrings.adminDashboard.telephonicFollowups}
+          />
+          <AdminList
+            children={<SvgIcons.WALKING_ICON height={normalize(28)} width={normalize(28)} />}
+            countTxt={adminData?.walkinFollowUpsCount}
+            descriptionTxt={localStrings.adminDashboard.walkInFollowups}
+          />
+          <AdminList
+            children={<SvgIcons.TOTAL_STUDENT_ICON height={normalize(28)} width={normalize(28)} />}
+            countTxt={adminData?.totalStudentsCount}
+            descriptionTxt={localStrings.adminDashboard.totalStudents}
+          />
+          <AdminList
+            children={<SvgIcons.FEES_DEADLINE_ICON height={normalize(28)} width={normalize(28)} />}
+            countTxt={adminData?.totalFeesDueCount}
+            descriptionTxt={localStrings.adminDashboard.feesDuesInNext3Days}
+          />
+          <AdminList
+            children={<SvgIcons.TOTAL_FEES_ICON height={normalize(28)} width={normalize(28)} />}
+            countTxt={adminData?.totalFeesDueCount}
+            descriptionTxt={localStrings.adminDashboard.totalFeesDue}
+          />
+          <AdminList
+            children={<SvgIcons.FACULTY_ICON height={normalize(28)} width={normalize(28)} />}
+            countTxt={adminData?.totalFacultyCount}
+            descriptionTxt={localStrings.adminDashboard.totalFaculty}
+          />
+        </View>
+
+        <Text style={styles.titleTxt}>{localStrings.adminDashboard.collectionOverview}</Text>
+        <View style={styles.monthGraphContainer}>
+          <BarChart
+            yAxisAtTop
+            data={transformData(totalCollectionMonthWise)}
+            barWidth={3}
+            initialSpacing={5}
+            spacing={25}
+            barBorderRadius={4}
+            horizontal
+            disableScroll
+            yAxisThickness={1}
+            xAxisColor={COLORS.BLACK}
+            yAxisTextStyle={styles.graphTxt}
+            xAxisLabelsVerticalShift={10}
+            stepValue={1000}
+            maxValue={6000}
+            labelWidth={10}
+            xAxisLabelTextStyle={styles.graphTxt}
+            yAxisLabelTexts={yAxisLabelTextData}
+          />
+		
+        </View>
+		<View style={styles.monthContaier}>
+		<View style={styles.renderTitleSubConatiner}>
+          <View style={[styles.descriptionContainer, { backgroundColor: COLORS.PRIMARY_COLOR }]} />
+          <Text style={styles.descriptioTxt}>{localStrings.adminDashboard.monthlyWiseTotalCollection}</Text>
+        </View>
 		</View>
-	);
+		
+        <View style={styles.collectionContainer}>
+          <BarChart
+            yAxisAtTop
+            data={convertData(courseWiseEnrollmentdata)}
+            barWidth={3}
+            initialSpacing={10}
+            spacing={25}
+            barBorderRadius={4}
+            horizontal
+            disableScroll
+            yAxisThickness={1}
+            xAxisColor={COLORS.BLACK}
+            yAxisTextStyle={styles.yAxisTxt}
+            xAxisLabelsVerticalShift={10}
+            stepValue={500}
+            maxValue={3000}
+            noOfSections={12}
+            labelWidth={25}
+            xAxisLabelTextStyle={styles.yAxisTxt}
+            yAxisLabelTexts={["0", "0.5", "1", "1.5", "2", "2.5", "3"]}
+          />
+        </View>
+		<View style={{backgroundColor:COLORS.WHITE}}>
+		{renderTitle()}
+		</View>
+        <View >
+          <Text style={styles.titleTxt}>{localStrings.adminDashboard.monthWiseEnrolmentCount}</Text>
+          <FlatList
+            data={momnthData}
+            keyExtractor={(item) => item.month}
+            renderItem={renderMonthData}
+            numColumns={2}
+          />
+        </View>
+      </ScrollView>
+    </SafeAreaView>
+  );
 };
 
 export default memo(AdminDashboard);

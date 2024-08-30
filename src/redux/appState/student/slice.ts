@@ -238,13 +238,15 @@ const studentInitialState: StudentInitialState = {
 								courseModuleTopicId: "",
 								courseModuleTopicName: "",
 								courseDocumentUrls: [],
-								courseVideoUrls: []
+								courseVideoUrls: [],
+								isAccessible:false
 							},
 							{
 								courseModuleTopicId: "",
 								courseModuleTopicName: "",
 								courseDocumentUrls: [],
-								courseVideoUrls: []
+								courseVideoUrls: [],
+								isAccessible:false
 							}
 						],
 						topicCount: 2,

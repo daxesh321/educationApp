@@ -161,12 +161,14 @@ export interface StudentCourseDetailsResponse {
 							courseModuleTopicId: string;
 							courseModuleTopicName: string;
 							courseDocumentUrls: [];
+							isAccessible: boolean;
 							courseVideoUrls: [];
 						},
 						{
 							courseModuleTopicId: string;
 							courseModuleTopicName: string;
 							courseDocumentUrls: [];
+							isAccessible: boolean;
 							courseVideoUrls: [];
 						}
 					];

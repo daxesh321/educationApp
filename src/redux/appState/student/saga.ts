@@ -21,7 +21,9 @@ import {
 	setPaymentCallbackStudentError,
 	getStudentFeesHistoryDataRequest,
 	setOnlineStudnetEndExamResponse,
-	setOnlineStudnetEndExamError
+	setOnlineStudnetEndExamError,
+	setStudentTopicVideoUrlResponse,
+	setStudentTopicVideoUrlError
 } from "./slice";
 import {HTTPS_STATUS_CODE} from "@services/serverErrorCode";
 import {RootState} from "@redux/configureStore";
@@ -62,6 +64,29 @@ function* getStudentTimeTableData(): Generator<object, void, any> {
 		yield put(setStudentTimeTableError(error));
 	}
 }
+
+function* getStudentCourseVideoUrlData(
+	action: PayloadAction<any>
+): Generator<object, void, any> {
+	try {
+		const studentTopicVideoUrlata = {
+			shortID: action.payload,
+		};	
+		const studentCourseVideoUrlResponse: any = yield call(
+			studentService.getStudentCourseVideoUrl,
+			studentTopicVideoUrlata
+		);
+		if (studentCourseVideoUrlResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield call(NavigatorService.navigate, SCREENS.TOPIC_VIDEO);
+			yield put(
+				setStudentTopicVideoUrlResponse(studentCourseVideoUrlResponse)
+			);
+		}
+	} catch (error) {
+		yield put(setStudentTopicVideoUrlError(error));
+	}
+}
+
 
 function* getStudentDetailsData(
 	action: PayloadAction<GetStudentTimeTablePayload>
@@ -355,6 +380,9 @@ export function* watchGetStudent(): Generator<object, void, void> {
 		StudentActionTypes.SET_STUNDENT_ONLINE_END_EXAM_REQUEST,
 		handlestudnetOnlineExamData
 	);
+	yield takeLatest(
+		StudentActionTypes.CREATE_STUDENT_TOPIC_VIDEO_REQUEST,
+		getStudentCourseVideoUrlData
+	);
 	
 }
-handlestudnetOnlineExamData

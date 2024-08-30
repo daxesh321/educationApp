@@ -1,5 +1,5 @@
 import React, {memo, useMemo, useState} from "react";
-import {Text, TouchableOpacity, View} from "react-native";
+import {ScrollView, Text, TouchableOpacity, View} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import styles from "./styles";
 import {normalize} from "@utils/ResponsiveDimension";
@@ -131,7 +131,6 @@ const StudentAcademicDetails = () => {
 		const updatedResult = result.map((res: ResultDetails) =>
 			res?.academicDetails ? {...res, academicDetails: mappedData} : res
 		);
-
 		dispatch(
 			setStudentDetailsResponse({
 				...studentAcademicData,
@@ -157,25 +156,27 @@ const StudentAcademicDetails = () => {
 					isEditIcon
 					key={`academic-${index}`}
 					key1={localStrings.stundentAcademicDetails.degree}
-					value1={detail.degree}
+					value1={detail.degree || "N/A"}
 					key2={localStrings.stundentAcademicDetails.schoolName}
-					value2={detail.institution}
+					value2={detail.institution || "N/A"}
 					key3={localStrings.stundentAcademicDetails.stream}
-					value3={detail.stream}
+					value3={detail.stream || "N/A"}
 					isExtraDetails
 					key4={localStrings.stundentAcademicDetails.completionYear}
-					value4={detail.completionYear}
+					value4={detail.completionYear || "N/A"}
 					additionalKey
 					key5={localStrings.stundentAcademicDetails.percentage}
-					value5={`${detail?.percentage}%`}
+					value5={detail?.percentage ? `${detail.percentage}%` : "N/A"}
 				/>
 			)),
 		[studentData]
 	);
+	
 
 	return (
 		<SafeAreaView style={styles.conatiner}>
 			<AppPlaceholderIcon />
+			
 			<View style={styles.headerContainer}>
 				<TouchableOpacity
 					style={styles.backIconContainer}
@@ -186,18 +187,12 @@ const StudentAcademicDetails = () => {
 					{localStrings.stundentAcademicDetails.academicDetails}
 				</Text>
 			</View>
+			<ScrollView style={{paddingBottom:40}} >
 			<View style={{paddingHorizontal:normalize(10)}}>
 			{renderAcademicDetails}
-			<CustomButton
-				title={localStrings.stundentAcademicDetails.saveDetails}
-				btnStyle={!hasModifed ? styles.btnEnable : styles.btnDisable}
-				disabled={hasModifed}
-				txtStyle={styles.btnTxt}
-				onPress={handleOnSaveDetails}
-				shadow={!hasModifed ?true:false}
-			/>
+			
 			</View>		
-			{visible && (
+			{visible && acedemicInfo &&  (
 				<StudentEditDetailsModel
 					title={localStrings.stundentAcademicDetails.editAcedemicDetails}
 					onSave={data => handleSaveDetails(data)}
@@ -207,6 +202,15 @@ const StudentAcademicDetails = () => {
 					onPressOutside={() => setVisible(false)}		
 				/>
 			)}
+			</ScrollView>
+			<CustomButton
+				title={localStrings.stundentAcademicDetails.saveDetails}
+				btnStyle={!hasModifed ? styles.btnEnable : styles.btnDisable}
+				disabled={hasModifed}
+				txtStyle={styles.btnTxt}
+				onPress={handleOnSaveDetails}
+				shadow={!hasModifed ?true:false}
+			/>
 		</SafeAreaView>
 	);
 };

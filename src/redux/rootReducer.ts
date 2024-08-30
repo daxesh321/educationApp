@@ -5,6 +5,7 @@ import loaderWrapperSlice from "./appState/loaderWrapper/slice";
 import facultySlice from "./appState/faculty/slice";
 import studentSlice from "@appState/student/slice"
 import userSlice from "./appState/user/slice";
+import  adminSlice from "./appState/admin/slice";
 
 const combinedReducers = combineReducers({
 	authSlice,
@@ -12,7 +13,8 @@ const combinedReducers = combineReducers({
 	loaderWrapperSlice,
 	facultySlice,
 	userSlice,
-	studentSlice
+	studentSlice,
+	adminSlice
 });
 
 export default combinedReducers;

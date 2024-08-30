@@ -36,12 +36,17 @@ const styles = StyleSheet.create<Styles>({
 		color: COLORS.BLACK,
 	},
 	btnEnable:{
-		marginTop: normalize(20),
-		backgroundColor: COLORS.PRIMARY_COLOR
+		margin: normalize(20),
+		backgroundColor: COLORS.PRIMARY_COLOR,
+		width:"60%",
+		alignSelf:'center',
+		
 	},
 	btnDisable:{
-		marginTop: normalize(20),
-		backgroundColor: COLORS.GRAY
+		margin: normalize(20),
+		backgroundColor: COLORS.GRAY,
+		width:"60%",
+		alignSelf:'center',
 	},
 	btnTxt:{color: COLORS.WHITE}
 });

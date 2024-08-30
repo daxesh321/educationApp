@@ -93,6 +93,14 @@ SET_STUNDENT_ONLINE_END_EXAM_RESPONSE = "student/setOnlineStudnetEndExamResponse
 SET_STUNDENT_ONLINE_END_EXAM_ERROR = "student/setOnlineStudnetEndExamError",
 }
 
+enum AdminActionTypes{
+	GET_ADMIN_DASHBOARD_DATA_REQUEST = "admin/getadminDashboardRequest",
+	SET_ADMIN_DASHBOARD_DATA_RESPONSE = "admin/setadminDashboardDataResponse",
+	SET_ADMIN_DASHBOARD_ERROR = "admin/setadminDashboardDataError",
+
+	
+
+}
 enum UserDataByIdActionTypes {
 	SET_PROFILE_IMAGE_REQUEST = "user/uploadProfileImageRequest",
 	SET_PROFILE_IMAGE_RESPONSE = "user/setProfileImageResponse",
@@ -119,5 +127,6 @@ export {
 	LoaderWrapperActionTypes,
 	FacultyActionTypes,
 	UserDataByIdActionTypes,
-	StudentActionTypes
+	StudentActionTypes,
+	AdminActionTypes
 };

@@ -13,6 +13,8 @@ import studentFees from "@screens/studentFees";
 import mcqs from "@screens/mcqs";
 import {APP_PERMISSION, LOGIN_ROLE_ID_TYPE} from "@shared/constant/appConfig";
 import {store} from "@redux/configureStore";
+import {createStackNavigator} from "@react-navigation/stack";
+import adminDashboard from "@screens/dashboard/adminDashboard";
 
 interface TabBarIconProps {
 	focused: boolean;
@@ -24,6 +26,7 @@ interface TabBarIconProps {
 }
 
 const Tab = createBottomTabNavigator();
+const Stack = createStackNavigator();
 
 const TabBarIcon: React.FC<TabBarIconProps> = ({focused, icon, label}) => (
 	<View style={styles.tabBarIconContainer}>
@@ -45,19 +48,12 @@ export const getTabScreens = (userRole: string) => {
 	switch (userRole) {
 		case LOGIN_ROLE_ID_TYPE.ADMIN:
 			return (
-				<Tab.Screen
-					name={SCREENS.ADMIN_DASHBOARD}
-					component={DashboardStack}
-					options={{
-						tabBarIcon: ({focused}) => (
-							<TabBarIcon
-								focused={focused}
-								icon={TAB_BAR_ICON.DASHBOARD}
-								label={localStrings.bottomTabBar.dashboard}
-							/>
-						)
-					}}
-				/>
+				<Stack.Navigator>
+					<Stack.Screen
+						name={SCREENS.ADMIN_DASHBOARD}
+						component={adminDashboard}
+					/>
+				</Stack.Navigator>
 			);
 		case LOGIN_ROLE_ID_TYPE.FACULTY:
 			return (
@@ -98,47 +94,53 @@ export const getTabScreens = (userRole: string) => {
 		case LOGIN_ROLE_ID_TYPE.STUDENT:
 			return (
 				<>
-					{hasPermission(APP_PERMISSION.STUDENT_DASHBOARD) &&<Tab.Screen
-						name={SCREENS.STUDENT_DASHBOARD}
-						component={DashboardStack}
-						options={{
-							tabBarIcon: ({focused}) => (
-								<TabBarIcon
-									focused={focused}
-									icon={TAB_BAR_ICON.DASHBOARD}
-									label={localStrings.bottomTabBar.dashboard}
-								/>
-							)
-						}}
-					/>}
+					{hasPermission(APP_PERMISSION.STUDENT_DASHBOARD) && (
+						<Tab.Screen
+							name={SCREENS.STUDENT_DASHBOARD}
+							component={DashboardStack}
+							options={{
+								tabBarIcon: ({focused}) => (
+									<TabBarIcon
+										focused={focused}
+										icon={TAB_BAR_ICON.DASHBOARD}
+										label={localStrings.bottomTabBar.dashboard}
+									/>
+								)
+							}}
+						/>
+					)}
 
-				{hasPermission(APP_PERMISSION.VIEW_COURSE_DETAIL)&&	<Tab.Screen
-						name={SCREENS.COURSE}
-						component={course}
-						options={{
-							tabBarIcon: ({focused}) => (
-								<TabBarIcon
-									focused={focused}
-									icon={TAB_BAR_ICON.COURSE}
-									label={localStrings.bottomTabBar.myCourse}
-								/>
-							)
-						}}
-					/>}
+					{hasPermission(APP_PERMISSION.VIEW_COURSE_DETAIL) && (
+						<Tab.Screen
+							name={SCREENS.COURSE}
+							component={course}
+							options={{
+								tabBarIcon: ({focused}) => (
+									<TabBarIcon
+										focused={focused}
+										icon={TAB_BAR_ICON.COURSE}
+										label={localStrings.bottomTabBar.myCourse}
+									/>
+								)
+							}}
+						/>
+					)}
 
-					{hasPermission(APP_PERMISSION.VIEW_STUDENT_FEES)&&<Tab.Screen
-						name={SCREENS.STUDENT_FEES}
-						component={studentFees}
-						options={{
-							tabBarIcon: ({focused}) => (
-								<TabBarIcon
-									focused={focused}
-									icon={TAB_BAR_ICON.FEES}
-									label={localStrings.bottomTabBar.fees}
-								/>
-							)
-						}}
-					/>}
+					{hasPermission(APP_PERMISSION.VIEW_STUDENT_FEES) && (
+						<Tab.Screen
+							name={SCREENS.STUDENT_FEES}
+							component={studentFees}
+							options={{
+								tabBarIcon: ({focused}) => (
+									<TabBarIcon
+										focused={focused}
+										icon={TAB_BAR_ICON.FEES}
+										label={localStrings.bottomTabBar.fees}
+									/>
+								)
+							}}
+						/>
+					)}
 
 					<Tab.Screen
 						name={SCREENS.MCQS}

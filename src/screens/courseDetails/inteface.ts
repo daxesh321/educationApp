@@ -2,6 +2,7 @@ export interface CourseDocumentUrl {
 	url: string;
 	pages: number;
 	originalPath: string;
+	shortId:string;
 }
 
 export interface CourseVideoUrl {
@@ -10,6 +11,7 @@ export interface CourseVideoUrl {
 	shortId: string;
 	originalUrl: string;
 	isExpired: boolean;
+	isAccessible:boolean
 }
 
 export interface CourseModuleTopic {

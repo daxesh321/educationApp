@@ -7,7 +7,6 @@ import localStrings from "@shared/localization";
 export const paymentRequest = async (orderId: string, amount: number) => {
   const options: CheckoutOptions = {
     description: "Credits towards consultation",
-    image: "https://i.imgur.com/3g7nmJC.jpg",
     currency: "INR",
     key: RAZORPAY_KEY_ID,
     name: "Accquaint",

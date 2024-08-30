@@ -16,6 +16,7 @@ export const API_URL = {
 	STUDENT_ATTDENDANCE_LIST:`${BASE_URL}faculty/take-attendance`,
 	USER_LOGOUT:`${BASE_URL}auth/logout`,
 	STUDENT_PRACTICE_EXAM_TOPIC_LIST:`${BASE_URL}student/practice-exam`,
+	STUDENT_COURSE_VIDEO_URL:`${BASE_URL}/course/module/topic/upload-video/`,
 	STUDENT_ONLINE_EXAM_LIST:`${BASE_URL}student/exam-list/`,
 	STUDENT_ONLINE_EXAM_SUBMIT:`${BASE_URL}student/online-exam/`,
 	STUDENT_UPDATE_ACADEMIC_DETAILS:`${BASE_URL}student/`,
@@ -27,5 +28,6 @@ export const API_URL = {
 	GET_FACULTY_PROFILE_PHOTO:`${BASE_URL}faculty/`,
 	FACULTY_TAKE_ATTENDANCE:`${BASE_URL}faculty/take-attendance`,
 	HANDLE_RAZORPAY_PAYMNET_CALL_BACK:`${BASE_URL}student/payment-callback`,
+	ADMIN_DASHBAORD_DATA:`${BASE_URL}dashboard/count`,
 	HANDLE_STUDENT_ONLINE_EXAM:`${BASE_URL}end-exam`,
 };

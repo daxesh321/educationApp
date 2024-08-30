@@ -53,7 +53,6 @@ export function* getUserProfilePicture(): Generator<object, void, any> {
 		const userRole: string = yield select(
 			(state: RootState) => state.authSlice.roleName
 		);
-
 		const studentId = yield select(
 			(state: RootState) => state.authSlice.userId
 		);

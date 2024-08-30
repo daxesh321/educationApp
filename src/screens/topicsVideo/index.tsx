@@ -8,6 +8,8 @@ import {SvgIcons} from "@assets/svg/svgIcons";
 import {normalize} from "@utils/ResponsiveDimension";
 import NavigatorService from "@navigation/navigationService";
 import { RouteProp } from "@react-navigation/native";
+import { useSelector } from "react-redux";
+import { RootState } from "@redux/configureStore";
 
 
 type TopicVideoProps = {
@@ -15,8 +17,11 @@ type TopicVideoProps = {
 };
 
 const TopicVideo: React.FC<TopicVideoProps> = (props) => {
-  const {videoUrl} = props.route.params
   
+  const videoUrl = useSelector(
+    (state: RootState) => state?.studentSlice?.topicVideoUrlData?.result?.s3Url
+  );
+
     useEffect(() => {
         Orientation.unlockAllOrientations();
         return ()=>{

@@ -1,6 +1,7 @@
 import {requestHeader} from "@services/requestHeader";
 import {REQUEST_METHOD, requestService} from "@services/requestService";
 import {API_URL} from "@shared/constant/apiConstants";
+import { BASE_URL } from "@shared/constant/appConfig";
 
 interface StudentTimeTablePayload {
 	studentId: string;
@@ -100,6 +101,21 @@ const getPracticeExamList = (payload: StudentPracticeExamListPayload) => {
 		};
 		requestService
 			.callServiceApi(API_URL.STUDENT_PRACTICE_EXAM_TOPIC_LIST, request)
+			.then(response => resolve(response))
+			.catch(error => reject(error));
+	});
+};
+
+const getStudentCourseVideoUrl = (payload: any) => {
+	return new Promise((resolve, reject) => {
+	
+		const request = {
+			method: REQUEST_METHOD.GET,
+			headers: requestHeader.applicationJsonWithoutToken(),
+		};
+		const URL = `${BASE_URL}course/module/topic/upload-video/${payload.shortID}?isMobile=true`
+		requestService
+			.callServiceApi(URL, request)
 			.then(response => resolve(response))
 			.catch(error => reject(error));
 	});
@@ -231,5 +247,6 @@ export const studentService = {
 	getStudentFeesDetails,
 	createStudentFeesOrderId,
 	 handleRezorpayPaymentCallbackDetails,
-	handleStudentOnlineEndExam
+	handleStudentOnlineEndExam,
+	getStudentCourseVideoUrl
 };

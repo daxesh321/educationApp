@@ -5,11 +5,12 @@ import {StyleSheet, TextStyle, ViewStyle} from "react-native";
 
 interface Styles {
 	container: ViewStyle;
-	headerContainer: ViewStyle;	
+	headerContainer: ViewStyle;
 	headerTxt: TextStyle;
-    safeAreaContiner:ViewStyle;
-	headerIconContainer:ViewStyle;
-	pdfContainer:ViewStyle
+	safeAreaContiner: ViewStyle;
+	headerIconContainer: ViewStyle;
+	pdfContainer: ViewStyle;
+	loaderContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -27,22 +28,26 @@ const styles = StyleSheet.create<Styles>({
 		fontSize: normalize(20),
 		color: COLORS.BLACK,
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		width:'50%'
+		width: "50%"
 	},
 	headerContainer: {
 		width: "100%",
 		padding: normalize(2),
 		justifyContent: "space-between",
 		alignItems: "center",
-		flexDirection: "row",
+		flexDirection: "row"
 	},
-	headerIconContainer:{
-		padding:normalize(10)
+	headerIconContainer: {
+		padding: normalize(10)
 	},
-	pdfContainer:{
-		flex: 1 
+	pdfContainer: {
+		flex: 1
+	},
+	loaderContainer: {
+		flex: 1,
+		justifyContent: "center",
+		alignItems: "center"
 	}
-	
 });
 
 export default styles;

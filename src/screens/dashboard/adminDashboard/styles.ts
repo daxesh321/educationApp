@@ -5,263 +5,199 @@ import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from "react-native";
 
 interface Styles {
 	conatiner: ViewStyle;
-	headerContainer: ViewStyle;
-	brachNameTxt: TextStyle;
-	brachContainer: ViewStyle;
-	scheduleContainer: ViewStyle;
-	scheduleTxt: TextStyle;
-	eventContainer: ViewStyle;
-	eventTimeTxt: TextStyle;
-	eventTitle: TextStyle;
-	eventLocationContainer: ViewStyle;
-	eventIcon: ImageStyle;
-	eventAreaTxt: TextStyle;
-	eventCityTXt: TextStyle;
-	eventTimeContainer: ViewStyle;
-	lectureContainer: ViewStyle;
-	lectureTxt: TextStyle;
-	attendanceConatiner: ViewStyle;
-	attendanceTxt: TextStyle;
-	monthConatiner: ViewStyle;
-	monthNameTxt: TextStyle;
-	monthDateTxt: TextStyle;
-	seletdMonthDateTxt: TextStyle;
-	monthDayTxt: TextStyle;
-	selectedEventContainer: ViewStyle;
-	selectedContainer: ViewStyle;
-	unSelectedContainer: ViewStyle;
-	monthMainConatiner: ViewStyle;
-	currentMonthContainer: ViewStyle;
-	monthTxt: TextStyle;
-	yearTxt: TextStyle;
-	itemSeparatorContainer: ViewStyle;
-	contentContainer: ViewStyle;
-	unSelectedEventContainer: ViewStyle;
-	profileIconContainer: ViewStyle;
-	profileIcon: ImageStyle;
-	classroomTxt: TextStyle;
-	headerIconContainer: ViewStyle;
+	headerTxt: TextStyle;
+	scrollContainer: ViewStyle;
+	detailsMainContainer: ViewStyle;
+	countTxt: TextStyle;
+	detailsTxt: TextStyle;
+	leftIconContainer: ViewStyle;
+	userContainer: ViewStyle;
 	iconContainer: ViewStyle;
+	barchartContainer: ViewStyle;
+	titleTxt: TextStyle;
+	monthlyCountTxt: TextStyle;
+	monthlyTopicTxt: TextStyle;
+	monthlyContainer: ViewStyle;
+	inquireManiContainer: ViewStyle;
+	descriptioTxt: TextStyle;
+	renderTitleContainer: ViewStyle;
+	renderTitleSubConatiner: ViewStyle;
+	descriptionContainer: ViewStyle;
+	container: ViewStyle;
+	xAxisLabelTextStyle: TextStyle;
+	monthGraphContainer: ViewStyle;
+	monthContaier: ViewStyle;
+	collectionContainer: ViewStyle;
+	adminListContainer: ViewStyle;
+	logoutContainer: ViewStyle;
+	graphTxt: TextStyle;
+	yAxisTxt: TextStyle;
+	logoutTxt: TextStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
 	conatiner: {
 		flex: 1,
-		backgroundColor: COLORS.WHITE20
+		backgroundColor: COLORS.WHITE_40,
+		paddingHorizontal: normalize(10)
 	},
-	headerContainer: {
-		paddingHorizontal: normalize(15),
-		borderBottomLeftRadius: normalize(10),
-		borderBottomRightRadius: normalize(10),
-		backgroundColor: COLORS.WHITE
-	},
-	brachNameTxt: {
-		fontSize: normalize(34),
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		color: COLORS.BLACK
-	},
-	brachContainer: {
-		backgroundColor: COLORS.WHITE20,
-		flex: 1
-	},
-	scheduleContainer: {
-		paddingHorizontal: normalize(15),
-		backgroundColor: COLORS.WHITE20,
-		flex: 1
-	},
-	scheduleTxt: {
+	headerTxt: {
 		fontSize: normalize(22),
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		color: COLORS.BLACK,
-		marginVertical: normalize(20)
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
 	},
-	eventContainer: {
-		padding: normalize(10),
-		backgroundColor: COLORS.WHITE,
-		borderRadius: normalize(10)
-	},
-	eventTimeTxt: {
-		fontSize: normalize(12),
-		fontFamily: FONT_FAMILY.MONTSERRAT_MEDIUM,
-		color: COLORS.BLACK
-	},
-	eventTitle: {
-		marginTop: normalize(10),
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		color: COLORS.BLACK,
-		fontSize: normalize(16),
-		textTransform: "capitalize"
-	},
-	eventLocationContainer: {
-		width: "55%",
-		marginTop: normalize(10),
+	scrollContainer: {flexGrow: 1, paddingBottom: 40},
+	detailsMainContainer: {
 		flexDirection: "row",
-		alignItems: "center"
-	},
-	eventIcon: {
-		height: normalize(14),
-		width: normalize(14),
-	},
-	eventAreaTxt: {
-		marginLeft: normalize(10),
-		color: COLORS.GRAY20,
-		fontSize: normalize(13),
-		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD
-	},
-	eventCityTXt: {
-		marginTop: normalize(10),
-		marginBottom: normalize(10),
-		marginLeft: normalize(5),
-		color: COLORS.GRAY20,
-		fontSize: normalize(13),
-		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD
-	},
-	eventTimeContainer: {
 		justifyContent: "space-between",
 		alignItems: "center",
-		flexDirection: "row"
-	},
-	lectureContainer: {
-		alignItems: "center",
-		backgroundColor: COLORS.PRIMARY_COLOR,
-		padding: normalize(4),
-		borderRadius: normalize(2)
-	},
-	lectureTxt: {
-		fontSize: normalize(10),
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		color: COLORS.WHITE,
-		textTransform: "uppercase"
-	},
-	attendanceConatiner: {
-		justifyContent: "center",
-		alignItems: "center",
-		backgroundColor: COLORS.LIGHT_RED,
+		width: "100%",
+		backgroundColor: COLORS.WHITE,
 		padding: normalize(10),
-		borderRadius: normalize(5),
-		marginTop: normalize(10)
+		borderRadius: normalize(10),
+		margin: normalize(5)
 	},
-	attendanceTxt: {
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		fontSize: normalize(16),
-		padding: normalize(5),
-		color: COLORS.PRIMARY_COLOR
-	},
-	monthConatiner: {
-		margin: normalize(12),
-		justifyContent: "center",
-		alignItems: "center",
-	},
-	monthNameTxt: {
-		fontSize: normalize(13),
-		fontFamily: FONT_FAMILY.MONTSERRAT_MEDIUM,
-		color: COLORS.GRAY20,
-		textTransform: "uppercase"
-	},
-	monthDateTxt: {
-		fontSize: normalize(22),
+	countTxt: {
+		fontSize: normalize(24),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		color: COLORS.BLACK
 	},
-	seletdMonthDateTxt: {
-		fontSize: normalize(22),
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		color: COLORS.WHITE
-	},
-	monthDayTxt: {
-		fontSize: normalize(10),
-		fontFamily: FONT_FAMILY.MONTSERRAT_MEDIUM,
+	detailsTxt: {
+		fontSize: normalize(14),
+		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR,
 		color: COLORS.GRAY20
 	},
-	selectedEventContainer: {
-		backgroundColor: COLORS.PRIMARY_COLOR,
-		padding: normalize(5),
-		borderRadius: normalize(20),
-		height: normalize(40),
-		width: normalize(40),
-		justifyContent: "center",
-		alignItems: "center"
-	},
-	unSelectedEventContainer: {
-		padding: normalize(5),
-		height: normalize(40),
-		width: normalize(40),
-		justifyContent: "center",
-		alignItems: "center"
-	},
-	selectedContainer: {
-		width: normalize(30),
-		height: normalize(3),
-		borderRadius: normalize(3),
-		backgroundColor: COLORS.PRIMARY_COLOR,
-		marginTop: normalize(5)
-	},
-	unSelectedContainer: {
-		width: normalize(6),
-		height: normalize(6),
-		borderRadius: normalize(3),
+	leftIconContainer: {
+		padding: normalize(10),
 		backgroundColor: COLORS.WHITE,
-		marginTop: normalize(5)
+		borderRadius: normalize(5),
+		borderWidth: normalize(1),
+		borderColor: COLORS.GRAY_30,
+		marginRight: normalize(5)
 	},
-	monthMainConatiner: {
+	userContainer: {
 		flexDirection: "row",
-		alignItems: "center",
-		marginTop: normalize(15)
-	},
-	currentMonthContainer: {
-		backgroundColor: COLORS.PRIMARY_COLOR,
-		alignItems: "center",
-		height: normalize(68),
-		width: normalize(64),
 		justifyContent: "center",
-		borderRadius: normalize(5)
-	},
-	monthTxt: {
-		color: COLORS.WHITE,
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		fontSize: normalize(14)
-	},
-	yearTxt: {
-		color: COLORS.WHITE,
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		fontSize: normalize(14)
-	},
-	itemSeparatorContainer: {
-		height: normalize(30),
-		backgroundColor: COLORS.PRIMARY_COLOR,
-		width: normalize(1),
-		alignSelf: "center"
-	},
-	contentContainer: {
-		paddingBottom: normalize(120),
-		flexGrow: normalize(1)
-	},
-	profileIconContainer: {
-		alignSelf: "flex-end"
-	},
-	profileIcon: {
-		height: normalize(31),
-		width: normalize(32)
-	},
-	classroomTxt: {
-		fontSize: normalize(13),
-		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
-		color: COLORS.GRAY20,
-		marginLeft: normalize(10)
-	},
-	headerIconContainer: {
-		flexDirection: "row",
-		justifyContent: "space-between",
-		width: "100%",
-		alignItems: "center",
-		marginTop: normalize(10)
+		alignItems: "center"
 	},
 	iconContainer: {
-		flexDirection: "row",
-		justifyContent: "space-between",
-		width: "100%",
+		marginRight: normalize(20),
+		width: normalize(59),
+		height: normalize(59),
+		backgroundColor: COLORS.PRIMARY_COLOR_20,
+		borderRadius: normalize(30),
 		alignItems: "center",
+		justifyContent: "center"
+	},
+	barchartContainer: {
+		marginTop: normalize(5),
+		alignSelf: "center"
+	},
+	titleTxt: {
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		color: COLORS.BLACK,
+		fontSize: normalize(22),
+		marginTop: normalize(20)
+	},
+	monthlyCountTxt: {
+		fontSize: normalize(24),
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		color: COLORS.BLACK
+	},
+	monthlyTopicTxt: {
+		color: COLORS.GRAY20,
+		fontSize: normalize(14),
+		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR,
+		marginTop: normalize(5)
+	},
+	monthlyContainer: {
+		backgroundColor: COLORS.WHITE,
+		margin: normalize(10),
+		padding: normalize(10),
+		width: "45%",
+		height: "80%",
+		borderRadius: normalize(10)
+	},
+	inquireManiContainer: {
+		backgroundColor: COLORS.WHITE,
+		paddingBottom: 40,
+		borderRadius: 10,
+		padding: 10
+	},
+	descriptioTxt: {
+		fontSize: normalize(10),
+		color: COLORS.INPUT_COLOR,
+		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR
+	},
+	renderTitleContainer: {
+		flexDirection: "row",
+		padding: 5,
+		width: "100%",
+		justifyContent: "space-between"
+	},
+	renderTitleSubConatiner: {
+		flexDirection: "row",
+		alignItems: "center"
+	},
+	descriptionContainer: {
+		height: 12,
+		width: 12,
+		borderRadius: 6,
+		marginRight: 8
+	},
+	container: {
+		flex: 1,
+		justifyContent: "center",
+		alignItems: "center"
+	},
+	xAxisLabelTextStyle: {
+		color: "black",
+		textAlign: "center",
+		transform: [{rotate: "90deg"}]
+	},
+	monthGraphContainer: {
+		height: normalize(450),
+		backgroundColor: COLORS.WHITE,
+		borderRadius: normalize(10),
+		marginTop: normalize(20)
+	},
+	monthContaier: {
+		backgroundColor: COLORS.WHITE,
+		justifyContent: "center",
+		alignItems: "center",
+		padding: normalize(5)
+	},
+	collectionContainer: {
+		height: normalize(700),
+		backgroundColor: COLORS.WHITE,
+		borderRadius: normalize(10),
+		marginTop: normalize(20)
+	},
+	adminListContainer: {
 		marginTop: normalize(10)
+	},
+	graphTxt: {
+		color: COLORS.BLACK,
+		fontSize: normalize(8)
+	},
+	yAxisTxt: {
+		color: COLORS.BLACK,
+		fontSize: 8,
+		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR
+	},
+	logoutContainer: {
+		flexDirection: "row",
+		backgroundColor: COLORS.LIGHT_PINK_20,
+		padding: normalize(10),
+		justifyContent: "center",
+		alignItems: "center",
+		borderRadius: normalize(5)
+	},
+	logoutTxt: {
+		fontSize: normalize(20),
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		color: COLORS.PRIMARY_COLOR,
+		marginLeft: normalize(20)
 	}
 });
 export default styles;

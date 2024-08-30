@@ -67,8 +67,9 @@ const StudentFees = () => {
 							}>{`${localStrings.studentFees.currency} ${item.payment}`}</Text>
 					</View>
 					<Text style={styles.instalmentTxt}>
-						{getOridinalValue(item.installmentNo)}
-						{localStrings.studentFees.instalment}
+						{item.installmentNo === "Full payment"
+							? item.installmentNo 
+							: `${getOridinalValue(item.installmentNo)} ${localStrings.studentFees.instalment}`}
 					</Text>
 					{isFeesPaid ? (
 						<View style={styles.dateContainer}>
@@ -101,7 +102,7 @@ const StudentFees = () => {
 						</TouchableOpacity>
 					) : (
 						<CustomButton
-							onPress={() => 
+							onPress={() =>
 								handleFeesPay(item?.studentPaymentId, item?.payment)
 							}
 							title={localStrings.studentFees.payNow}

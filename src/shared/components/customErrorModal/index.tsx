@@ -6,6 +6,8 @@ import {getRequestHideModal} from "@redux/appState/modalWrapper/slice";
 import {RootState} from "@redux/configureStore";
 import {Asset} from "@assets/images/index";
 import localStrings from "@shared/localization";
+import NavigatorService from "@navigation/navigationService";
+import { AUTH_ERROR_TYPE, SCREENS } from "@shared/constant";
 
 const CustomErrorModal = () => {
 	const {isShowModal, errorData} = useSelector(
@@ -15,12 +17,35 @@ const CustomErrorModal = () => {
 	const errorMessage = errorData?.message
 		? errorData?.message
 		: localStrings.errorModel.somethingWentWrong
+
+		const handleOnPress = ()=>{
+			switch (errorMessage) {
+				case 'Session has expired':
+					NavigatorService.reset(SCREENS.LOGIN_OTP_SCREEN);
+					dispatch(getRequestHideModal())
+					break;
+			
+				default:
+					dispatch(getRequestHideModal())
+					break;
+			}
+		}
+
+		const renderButtonTitle = ()=>{
+			switch (errorMessage) {
+				case AUTH_ERROR_TYPE.SESSION_HAS_EXPIRED:
+					return AUTH_ERROR_TYPE.BACK_TO_LOGIN
+				default:
+					return localStrings.customErrorModal.okay
+			}
+		}
+		
 	return (
 		<Modal
 			visible={isShowModal}
 			statusBarTranslucent={true}
 			transparent={true}
-			onRequestClose={() => dispatch(getRequestHideModal())}>
+			onRequestClose={handleOnPress}>
 			<View style={styles.container}>
 				<View style={styles.innerContainer}>
 					<View style={styles.circle}>
@@ -36,9 +61,9 @@ const CustomErrorModal = () => {
 					<Text style={styles.contentTextStyle}>{errorMessage}</Text>
 					<TouchableOpacity
 						style={styles.okayButtonStyle}
-						onPress={() => dispatch(getRequestHideModal())}>
+						onPress={handleOnPress}>
 						<Text style={styles.okayTextStyle}>
-							{localStrings.customErrorModal.okay}
+							{renderButtonTitle()}
 						</Text>
 					</TouchableOpacity>
 				</View>

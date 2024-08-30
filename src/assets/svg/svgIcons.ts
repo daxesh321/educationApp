@@ -43,6 +43,12 @@ import CameraIcon from "@assets/svg/cameraIcon.svg"
 import GallaryIcon from "@assets/svg/gallryIcon.svg"
 import CloseIcon from "@assets/svg/closeIcon.svg"
 import LeftIcon from "@assets/svg/leftIcon.svg"
+import TelephonyIcon  from "@assets/svg/telephonyIcon.svg"
+import FacultyIcon from "@assets/svg/facultyIcon.svg"
+import FessDeadlineIcon from "@assets/svg/feesDeadlineIcon.svg"
+import TotalFeesIcon from "@assets/svg/totalFessIcon.svg"
+import TotalStudentIcon  from "@assets/svg/totalStudentIcon.svg"
+import WalkingIcon from "@assets/svg/walkingIcon.svg"
 import LineIcon from "@assets/svg/lineIcon.svg"
 import VideoIcon from "@assets/svg/videoIcon.svg"
 import PdfIcon from "@assets/svg/pdfIcon.svg"
@@ -97,6 +103,12 @@ export const SvgIcons = {
 	GALLARY_ICON:GallaryIcon,
 	CLOSE_ICON:CloseIcon,
 	LEFT_ICON:LeftIcon,
+	TELEPHONY_ICON:TelephonyIcon,
+	FACULTY_ICON:FacultyIcon,
+	FEES_DEADLINE_ICON:FessDeadlineIcon,
+	TOTAL_FEES_ICON:TotalFeesIcon,
+	TOTAL_STUDENT_ICON:TotalStudentIcon,
+	WALKING_ICON:WalkingIcon,
 	LINE_ICON:LineIcon,
 	VIDEO_ICON:VideoIcon,
 	PDF_ICON:PdfIcon,

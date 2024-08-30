@@ -1,21 +1,21 @@
 import React, { useCallback, useEffect, useState } from "react";
-import { FlatList, Text, TouchableOpacity, View } from "react-native";
+import { FlatList, Image, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { normalize } from "@utils/ResponsiveDimension";
 import { SvgIcons } from "@assets/svg/svgIcons";
 import NavigatorService from "@navigation/navigationService";
 import { useDispatch, useSelector } from "react-redux";
-import { getStudentCourseDetailsRequest } from "@redux/appState/student/slice";
+import { createStudentTopicVideoUrlRequest, getStudentCourseDetailsRequest } from "@redux/appState/student/slice";
 import { RootState } from "@redux/configureStore";
 import styles from "./styles";
 import { BASE_URL, REG_X } from "@shared/constant/appConfig";
 import { SCREENS } from "@shared/constant";
-import Video from "react-native-video";
 import localStrings from "@shared/localization";
 import { CourseDetailsData, ExpandedModules, ExpandedTopics } from "./inteface";
 import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 import { formatDuration } from "@utils/index";
 import { useFocusEffect } from "@react-navigation/native";
+import { Asset } from "@assets/images";
 
 const CourseDetails = () => {
   const dispatch = useDispatch();
@@ -31,7 +31,6 @@ const CourseDetails = () => {
   const courseDetailsData = useSelector(
     (state: RootState) => state?.studentSlice?.studentCourseDetailsData?.result
   );
-
   useEffect(() => {
     if (courseDetailsData?.length > 0) {
       const firstModuleId = courseDetailsData[0]?.modules[0]?.courseModuleId;
@@ -126,14 +125,13 @@ const CourseDetails = () => {
                   )}
                 </View>
 
-                {module?.topics?.length - 1 && (
+                {module?.topics?.length >0 && (
                   <View style={styles.listSepretorContainer} />
                 )}
                 {module?.topics?.map(topic => {
                   const pdfDocuments = topic?.courseDocumentUrls?.filter(doc =>
-                    doc?.url?.endsWith(".pdf")
+                    doc.originalPath?.endsWith(".pdf")
                   );
-
                   const isExpanded =
                     expandedTopics[topic?.courseModuleTopicId] || false;
                   return (
@@ -195,38 +193,22 @@ const CourseDetails = () => {
                               ""
                             );
                             const duration = formatDuration(video.duration);
-                            const videoUrl = `${updatedBaseUrl}uploads/${video?.originalUrl}`;
-
+            
                             return (
                               <React.Fragment key={index}>
                                 <View style={styles.topicMainContainer}>
                                   <View style={styles.topicContainer}>
-                                    <View style={styles.topicDetailsContainer}>
-                                      <View
-                                        style={styles.topicDetailsSubContainer}>
-                                        <SvgIcons.VIDEO_ICON
-                                          height={normalize(21)}
-                                          width={normalize(21)}
-                                        />
-                                        <Text
-                                          style={styles.moduleTopicNameTxt}
-                                          numberOfLines={1}>
-                                          {videoName}
-                                        </Text>
-                                      </View>
-                                      <Text
-                                        style={styles.moduleTopicTiminingTxt}>
-                                        {duration}
-                                      </Text>
-                                    </View>
                                   </View>
                                   <View>
                                     <View style={styles.videoMainContainer}>
-                                      {!video?.isExpired && video?.shortId ? (
+                                      {!video?.isExpired && video?.shortId  && video?.isAccessible ? (
                                         <View style={styles.videoContainer}>
+											<View style={{flexDirection:"row"}}>
+												
                                           <SvgIcons.LOCK_OPEN_ICON
                                             height={normalize(14)}
                                             width={normalize(16)}
+											style={styles.lockOpenImage}
                                           />
                                           <Text style={styles.videoTxt}>
                                             {
@@ -234,9 +216,14 @@ const CourseDetails = () => {
                                                 .unlockedFor48Hours
                                             }
                                           </Text>
+										  </View>
+										  <Text
+                                        style={styles.moduleTopicTiminingTxt}>
+                                        {duration}
+                                      </Text>
                                         </View>
                                       ) : (
-                                        <View style={styles.videoContainer}>
+                                        <View style={styles.lockOpenContainer}>
                                           <SvgIcons.LockIcon
                                             height={normalize(14)}
                                             width={normalize(16)}
@@ -253,30 +240,18 @@ const CourseDetails = () => {
                                   </View>
                                 </View>
                                 <View style={styles.videoDisplayContainer}>
-                                  {!video?.isExpired && video?.shortId ? (
+                                  {!video?.isExpired && video?.shortId && video?.isAccessible ? (
                                     <View
-                                      style={styles.videoDisplaysubContainer}>
-                                      <Video
-                                        source={{ uri: videoUrl }}
-                                        style={styles.videoViewContainer}
-                                        paused
-                                      />
+                                      style={styles.videoDisplaysubContainer}
+                                      >
                                       <TouchableOpacity
-                                        style={styles.topicVideoConatiner}
                                         onPress={() =>
-                                          NavigatorService.navigate(
-                                            SCREENS.TOPIC_VIDEO,
-                                            {
-                                              shortId: video.shortId,
-                                              videoUrl: videoUrl
-                                            }
-                                          )
+                                        	dispatch(createStudentTopicVideoUrlRequest(video.shortId))
                                         }>
-                                        <SvgIcons.PLAY_ICON
-                                          height={normalize(20)}
-                                          width={normalize(20)}
-                                        />
+                                      <Image source={Asset.VIDEO_THUMB_NAIL_ICON} style={{height:100,width:180,borderRadius:10}} resizeMode="contain"/>
                                       </TouchableOpacity>
+                                      
+                                     
                                     </View>
                                   ) : (
                                     <View style={styles.videoExpireContainer}>
@@ -290,16 +265,16 @@ const CourseDetails = () => {
                               </React.Fragment>
                             );
                           })}
-                          {topic?.courseDocumentUrls?.map((document, index) => {
+                           {topic?.courseDocumentUrls?.map((document, index) => {   
                             const encodedPath = encodeURIComponent(
-                              document.originalPath
+                              document?.originalPath
                             );
-                            const pdfName = document?.url;
+                            const pdfName = document?.originalPath;
                             const PDF_URL = `${updatedBaseUrl}uploads/${encodedPath}`;
-                            const documentName = document?.url?.replace(
+                            const documentName = document?.originalPath?.replace(
                               REG_X.REG_X_REMOVE_PDF_EXTENSTION,
                               ""
-                            );
+                            );                              
                             return (
                               <View
                                 style={styles.topicMainContainer}
@@ -309,10 +284,10 @@ const CourseDetails = () => {
                                   onPress={() =>
                                     NavigatorService.navigate(
                                       SCREENS.DOCUMENT_OPEN,
-                                      { pdfUrl: PDF_URL, docName: documentName }
+                                      { pdfUrl: PDF_URL, documentName: pdfName,shortId:document.shortId }
                                     )
                                   }>
-                                  {pdfName.endsWith(".pdf") && (
+                                  {pdfName?.endsWith(".pdf") && (
                                     <View style={styles.videoDisplayContainer}>
                                       <View
                                         style={styles.pdfDispalaySubContainer}>
@@ -323,7 +298,7 @@ const CourseDetails = () => {
                                         <Text
                                           style={styles.moduleTopicNameTxt}
                                           numberOfLines={1}>
-                                          {documentName}
+                                          {pdfName}
                                         </Text>
                                       </View>
                                       <Text
@@ -337,7 +312,9 @@ const CourseDetails = () => {
                             );
                           })}
                         </View>
+                        
                       )}
+                     
                       {topic?.courseModuleTopicName?.length - 1 && (
                         <View style={styles.listSepretorContainer} />
                       )}

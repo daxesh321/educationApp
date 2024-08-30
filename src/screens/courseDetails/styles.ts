@@ -38,9 +38,11 @@ interface Styles {
 	videoDisplaysubContainer: ViewStyle;
 	videoExpireContainer: ViewStyle;
 	pdfDispalayContainer: ViewStyle;
-	pdfDispalaySubContainer:ViewStyle;
-	backIconContainer:ViewStyle;
-	topicNameContainer:ViewStyle
+	pdfDispalaySubContainer: ViewStyle;
+	backIconContainer: ViewStyle;
+	topicNameContainer: ViewStyle;
+	lockOpenImage: ImageStyle;
+	lockOpenContainer: ViewStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -63,7 +65,7 @@ const styles = StyleSheet.create<Styles>({
 		marginTop: normalize(10),
 		backgroundColor: COLORS.WHITE,
 		borderRadius: normalize(10),
-		padding:normalize(10),
+		padding: normalize(10)
 	},
 	contentTxt: {
 		fontSize: normalize(16),
@@ -86,14 +88,14 @@ const styles = StyleSheet.create<Styles>({
 	listSepretorContainer: {
 		height: normalize(1),
 		width: "100%",
-		backgroundColor:COLORS.LIGHT_PRIMARY_COLOR,
+		backgroundColor: COLORS.LIGHT_PRIMARY_COLOR,
 		marginVertical: normalize(10)
 	},
 	topicNameTxt: {
 		fontSize: normalize(14),
 		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR,
 		color: COLORS.BLACK,
-		textTransform: "capitalize"	
+		textTransform: "capitalize"
 	},
 	topicmaterialContainer: {
 		flexDirection: "row",
@@ -153,7 +155,8 @@ const styles = StyleSheet.create<Styles>({
 	videoContainer: {
 		flexDirection: "row",
 		alignItems: "center",
-		marginTop: normalize(5)
+		width: "100%",
+		justifyContent: "space-between"
 	},
 	topicCountDetailsContainer: {
 		flexDirection: "row",
@@ -170,10 +173,10 @@ const styles = StyleSheet.create<Styles>({
 		padding: normalize(10)
 	},
 	downIconConatiner: {
-		transform: [{ rotate: '0deg' }]
+		transform: [{rotate: "0deg"}]
 	},
 	upIconContainer: {
-		transform: [{ rotate: '180deg' }]
+		transform: [{rotate: "180deg"}]
 	},
 	listIconContainer: {
 		padding: normalize(10)
@@ -181,17 +184,22 @@ const styles = StyleSheet.create<Styles>({
 	topicDetailsContainer: {
 		flexDirection: "row",
 		justifyContent: "space-between",
-		width: "100%"
+		width: "100%",
+		position: "absolute",
+		top: 70,
+		right: 10
 	},
 	topicDetailsSubContainer: {
-		flexDirection: "row"
+		flexDirection: "row",
+		alignItems: "center",
+		justifyContent: "center"
 	},
 	videoDisplayContainer: {
 		marginLeft: normalize(40),
-		margin: normalize(20),
-		flexDirection:'row',
-		width:'80%',
-		justifyContent:'space-between'
+		margin: normalize(10),
+		flexDirection: "row",
+		width: "80%",
+		justifyContent: "space-between"
 	},
 	videoDisplaysubContainer: {
 		justifyContent: "center",
@@ -200,28 +208,35 @@ const styles = StyleSheet.create<Styles>({
 		borderRadius: normalize(5)
 	},
 	videoExpireContainer: {
-		height: normalize(96),
-		width: normalize(155),
+		height: normalize(100),
+		width: normalize(180),
 		backgroundColor: COLORS.GRAY_30,
 		opacity: 1,
 		alignItems: "center",
 		justifyContent: "center",
 		alignSelf: "flex-start",
-		borderRadius: normalize(5)
+		borderRadius: normalize(10)
 	},
 	pdfDispalayContainer: {
 		flexDirection: "row",
 		justifyContent: "space-between",
 		width: "100%"
 	},
-	pdfDispalaySubContainer:{
+	pdfDispalaySubContainer: {
 		flexDirection: "row"
 	},
-	backIconContainer:{
+	backIconContainer: {
 		padding: normalize(10)
 	},
-	topicNameContainer:{
+	topicNameContainer: {
 		width: "85%"
+	},
+	lockOpenImage: {
+		marginRight: normalize(10)
+	},
+	lockOpenContainer: {
+		flexDirection: "row",
+		width: "80%"
 	}
 });
 

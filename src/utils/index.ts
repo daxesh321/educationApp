@@ -100,18 +100,11 @@ export const isTokenExpired = (token:any) => {
 	return `${formattedDuration} ${localStrings.courseDetails.min}`;
 };
 
-export const downloadFile = async (url: string) => {
+export const downloadFile = async (url: string,documentName:string) => {
     try {
-        // Extract the file name from the URL
-        const fileName = url.split('/').pop();
-        if (!fileName) {
-            throw new Error('Invalid URL: Unable to extract file name');
-        }
-
-        // Define folder and file paths
         const mainDir = getMainDocumentDirectoryFS();
         const folderPath = `${mainDir}/Accquaint`;
-        const filePath = `${folderPath}/${fileName}`;
+        const filePath = `${folderPath}/${documentName}`;
 
         // Ensure the directory exists
         if (!(await RNFS.exists(folderPath))) {
@@ -126,11 +119,9 @@ export const downloadFile = async (url: string) => {
             discretionary: true
         }).promise;
 
-        // Notify user of success
         showSnackbar({ title: "File Downloaded Successfully", type: "success" });
 
     } catch (error) {
-        // Notify user of failure
         showSnackbar({ title: "Something Went Wrong", type: "warning" });
     }
 };

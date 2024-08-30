@@ -32,19 +32,20 @@ const StudentWorkExperience = () => {
 			</View>
 			<View style={{paddingHorizontal:normalize(10)}}>
 			{workExperienceDetails.map((detail, index) => (
-				<ProfileDetailsComponent
-					key={`work-${index}`}
-					key1={localStrings.studentWorkExperience.companyName}
-					value1={detail?.companyName}
-					key2={localStrings.studentWorkExperience.designation}
-					value2={detail?.designation}
-					key3={localStrings.studentWorkExperience.profile}
-					value3={detail?.profile}
-					isExtraDetails
-					key4={localStrings.studentWorkExperience.experience}
-					value4={`${detail?.years} ${localStrings.studentWorkExperience.years}`}
-				/>
-			))}
+	<ProfileDetailsComponent
+		key={`work-${index}`}
+		key1={localStrings.studentWorkExperience.companyName}
+		value1={detail?.companyName || "N/A"}  
+		key2={localStrings.studentWorkExperience.designation}
+		value2={detail?.designation || "N/A"} 
+		key3={localStrings.studentWorkExperience.profile}
+		value3={detail?.profile || "N/A"} 
+		isExtraDetails
+		key4={localStrings.studentWorkExperience.experience}
+		value4={`${detail?.years ? detail.years : "N/A"} ${localStrings.studentWorkExperience.years}`} // Display "N/A years" if years is empty or undefined
+	/>
+))}
+
 			</View>
 			
 		</SafeAreaView>

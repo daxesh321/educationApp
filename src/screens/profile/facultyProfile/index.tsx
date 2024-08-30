@@ -75,12 +75,8 @@ const FacultyProfile = () => {
 									width={normalize(76)}
 								/>
 							)}
-							<TouchableOpacity
-								style={styles.editIconContainer}>
-								<SvgIcons.EDIT_ICON
-									height={normalize(20)}
-									width={normalize(20)}
-								/>
+							<TouchableOpacity style={styles.editIconContainer} onPress={() => setProfileVisible(true)}>
+								<SvgIcons.EDIT_ICON height={normalize(20)} width={normalize(20)}/>
 							</TouchableOpacity>
 						</TouchableOpacity>
 

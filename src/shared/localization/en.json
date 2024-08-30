@@ -183,7 +183,8 @@
 		"dueAt":"Due at ",
 		"currency":"₹",
 		"noFeesDataAvailable":"No Fees Data Available",
-		"cancelPayment":"cancelPayment"
+		"cancelPayment":"cancelPayment",
+		"download":"Download"
 	},
 	"mcqs": {
 		"mcq": "MCQ",
@@ -221,6 +222,21 @@
 		"pages":"Pages",
 		"min":"min"
 	},
+	"adminDashboard":{
+		"telephonicInquiry":"Telephonic Inquiry",
+		"walkInInquiry":"Walk-in Inquiry",
+		"enrolments":"Enrolments",
+		"telephonicFollowups":"Telephonic Followups",
+		"walkInFollowups":"Walk-In Followups",
+		"totalStudents":"Total Students",
+		"totalFeesDue":"Total Fees Due",
+		"totalFaculty":"Total Faculty",
+		"feesDuesInNext3Days":"Fees dues in next 3 days",
+		"dashboard":"Dashboard",
+		"collectionOverview":"Collection Overview",
+		"monthlyWiseTotalCollection":"Monthly - Wise Total Collection",
+		"monthWiseEnrolmentCount":"Month wise enrolment count"
+},
 	"documentOpen":{
 		"fileDownloadSuccessfully":"File Download Successfully",
 		"somethingWentWrong":"Something Went Wrong"

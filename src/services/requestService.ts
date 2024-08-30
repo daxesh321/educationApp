@@ -35,7 +35,6 @@ const dispatch = getErrorDispatch();
 axios.interceptors.request.use(
 	(config: InternalAxiosRequestConfig): InternalAxiosRequestConfig => {
 		const loginToken = store.getState().authSlice.authToken;
-		
 		// You can modify the request config here (e.g., adding headers, logging)
 		if (loginToken) {
 			config.headers.Authorization = `Bearer ${loginToken.accessToken}`;
@@ -56,6 +55,7 @@ axios.interceptors.response.use(
 		return response;
 	},
 	error => {
+		dispatch(getRequestHideLoader());
 		const loginToken = store.getState().authSlice.authToken.refreshToken;
 		if (error.response.data.message === ERROR_TYPE.AUTH_TOKEN_EXPIRED) {
 			authService

@@ -66,3 +66,8 @@ export enum EVENT_TYPE {
 	ONLINE_EXAM="online_exam",
 	OFFLINE_EXAM="online_exam",
 }
+
+export  enum AUTH_ERROR_TYPE{
+	SESSION_HAS_EXPIRED="Session has expired",
+	BACK_TO_LOGIN="Back to login"
+}
