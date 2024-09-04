@@ -183,7 +183,10 @@
 		"currency": "₺",
 		"noFeesDataAvailable": "noFeesDataMevcut",
 		"cancelPayment": "İptalÖdeme",
-		"download":"indirmek"
+		"download":"indirmek",
+		"receiptDownloadedSuccessfully":"Makbuz başarıyla indirildi",
+		"errorFailedToDownloadReceipt":"Hata Makbuz indirilemedi",
+		"failedToCreatePdfFile":"Failed to create PDF file"
 	},
 	"mcqs": {
 		"mcq": "MCQ",

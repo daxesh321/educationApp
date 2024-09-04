@@ -5,7 +5,6 @@ import {
 	TouchableWithoutFeedback,
 	View,
 	PermissionsAndroid,
-	Platform,
 	Alert,
 	TouchableOpacity
 } from "react-native";
@@ -30,44 +29,19 @@ interface ReceiptDetails {
 interface Props {
 	visible: boolean;
 	receiptDetails: ReceiptDetails;
-	onClose?: () => void;
 	onPressOutside?: () => void;
-	title?: string;
 	onIconPress?: () => void;
 }
 
 const StudentFeesReceiptModel: React.FC<Props> = ({
 	visible,
 	receiptDetails,
-	onClose,
 	onPressOutside,
 	onIconPress,
-	title
 }) => {
 
 	const handleDownloadReceipt = async () => {
 		try {
-			if (isAndroid()) {
-				const granted = await PermissionsAndroid.request(
-					PermissionsAndroid.PERMISSIONS.WRITE_EXTERNAL_STORAGE,
-					{
-						title: "Storage Permission Required",
-						message: "This app needs access to your storage to download files",
-						buttonNeutral: "Ask Me Later",
-						buttonNegative: "Cancel",
-						buttonPositive: "OK"
-					}
-				);
-
-				if (granted !== PermissionsAndroid.RESULTS.GRANTED) {
-					Alert.alert(
-						"Permission Denied",
-						"Storage permission is required to download the receipt."
-					);
-					return;
-				}
-			}
-
 			// Generate PDF content
 			const htmlContent = `
         <html>
@@ -99,20 +73,20 @@ const StudentFeesReceiptModel: React.FC<Props> = ({
 			// Create PDF
 			const file = await RNHTMLtoPDF.convert(options);
 			if (!file.filePath) {
-				throw new Error("Failed to create PDF file");
+				throw new Error(localStrings.studentFees.failedToCreatePdfFile);
 			}
 
 			// Define the destination path
-			const destinationPath = `${getMainDocumentDirectoryFS()}/down.pdf`;
+			const destinationPath = `${getMainDocumentDirectoryFS()}/FeesReceipt.pdf`;
 
 			// Move the file to the desired location on Android
 			if (isAndroid()) {
 				await RNFS.moveFile(file.filePath, destinationPath);
 			}
 
-			Alert.alert("Receipt downloaded successfully");
+			Alert.alert(localStrings.studentFees.receiptDownloadedSuccessfully);
 		} catch (error) {
-			Alert.alert("Error", "Failed to download receipt.");
+			Alert.alert(localStrings.studentFees.errorFailedToDownloadReceipt);
 		}
 	};
 

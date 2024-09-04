@@ -26,8 +26,6 @@ const FacultyProfile = () => {
 	const FacultyDetailsData = useSelector(
 		(state: RootState) => state?.facultySlice?.facultyDetailsData?.result
 	);
-	
-	
 	const profileUrl = useSelector(
 		(state: RootState) =>
 			state.userSlice.getProfileImageUrl?.result?.userPhotoUrl
@@ -133,19 +131,23 @@ const FacultyProfile = () => {
 						{localStrings.profile.aboutMe}
 					</Text>
 				</View>
-				<View style={styles.userEmailDetailsContainer}>
-					<Text style={styles.userMainTxt}>
-						{localStrings.profile.billingInformation}
-					</Text>
-					<Text
-						style={
-							styles.userDetailTxt
-						}>{`₹${FacultyDetailsData?.faculty_billings[0]?.amount}${localStrings.profile.hour}`}</Text>
-					<Text
-						style={
-							styles.userDetailTxt
-						}>{`${localStrings.profile.applicableFrom} ${billingDate}`}</Text>
-				</View>
+				
+				{FacultyDetailsData?.faculty_billings?.length > 0 && (
+  <View style={styles.userEmailDetailsContainer}>
+    <Text style={styles.userMainTxt}>
+      {localStrings.profile.billingInformation}
+    </Text>
+    <Text style={styles.userDetailTxt}>
+      {`₹${FacultyDetailsData?.faculty_billings[0]?.amount}${localStrings.profile.hour}`}
+    </Text>
+    <Text style={styles.userDetailTxt}>
+      {`${localStrings.profile.applicableFrom} ${billingDate}`}
+    </Text>
+  </View>
+)}
+
+
+
 				<View style={styles.userEmailDetailsContainer}>
 					<Text style={styles.userMainTxt}>
 						{localStrings.profile.bankInformation}

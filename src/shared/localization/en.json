@@ -184,7 +184,10 @@
 		"currency":"₹",
 		"noFeesDataAvailable":"No Fees Data Available",
 		"cancelPayment":"cancelPayment",
-		"download":"Download"
+		"download":"Download",
+		"receiptDownloadedSuccessfully":"Receipt downloaded successfully",
+		"errorFailedToDownloadReceipt":"Error Failed to download receipt",
+		"failedToCreatePdfFile":"Failed to create PDF file"
 	},
 	"mcqs": {
 		"mcq": "MCQ",

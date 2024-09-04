@@ -145,12 +145,12 @@ const FacultyDashboard = () => {
 				{item?.type && item?.type === EVENT_TYPE?.LECTURE && currentDate && (
 					<TouchableOpacity
 						style={
-							!isButtonEnabled
+							isButtonEnabled
 								? styles.disableContainer
 								: styles.attendanceConatiner
 						}
 						onPress={() => handleTakeAttendance(item)}
-						disabled={!isButtonEnabled}>
+						disabled={isButtonEnabled}>
 						<Text style={styles.attendanceTxt}>
 							{localStrings.dashBoard.takeAttendance}
 						</Text>
