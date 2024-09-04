@@ -30,7 +30,7 @@ import EditIcon from "@assets/svg/editIcon.svg";
 import AppNewLogo from "@assets/svg/appNewLogo.svg";
 import ClassRoom from "@assets/svg/classroom.svg"
 import DownIcon from "@assets/svg/downArrow.svg";
-import CourseDeActiveIcon from "@assets/svg/courseDeactiveIcon.svg"
+import CourseDeActiveIcon from "@assets/svg/courseInActiveIcon.svg"
 import CourseActiveIcon from "@assets/svg/courseActiveIcon.svg"
 import McqActiveIcon from "@assets/svg/mcqActiveIcon.svg"
 import CrossIcon from "@assets/svg/crossIcon.svg"

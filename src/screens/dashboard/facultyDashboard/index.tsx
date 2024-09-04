@@ -32,7 +32,6 @@ import {
 } from "@redux/appState/faculty/slice";
 import {getProfileImageUrlRequest} from "@redux/appState/user/slice";
 import {LectureItemProps} from "./inteface";
-import CustomButton from "@shared/components/customButton";
 
 const FacultyDashboard = () => {
 	const [selectedItem, setSelectedItem] = useState<string>("");
@@ -79,7 +78,7 @@ const FacultyDashboard = () => {
 		);
 		setList(filteredData);
 		flatlistRef.current?.scrollToItem({item: selectedItem});
-	}, [selectedItem]);
+	}, [selectedItem,facultyTimeTableData]);
 
 	const handleTakeAttendance = (item: any) => {
 		dispatch(
