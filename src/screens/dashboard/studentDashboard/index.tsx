@@ -94,7 +94,7 @@ const StudentDashboard = () => {
 		);
 		setList(filteredData);
 		flatlistRef.current?.scrollToItem({item: selectedItem});
-	}, [selectedItem]);
+	}, [selectedItem,studentTimeTableData]);
 
 	const LectureItem: React.FC<LectureItemProps> = ({item}) => {
 		
