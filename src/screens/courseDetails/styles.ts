@@ -65,7 +65,8 @@ const styles = StyleSheet.create<Styles>({
 		marginTop: normalize(10),
 		backgroundColor: COLORS.WHITE,
 		borderRadius: normalize(10),
-		padding: normalize(10)
+		padding: normalize(10),
+		marginBottom:60
 	},
 	contentTxt: {
 		fontSize: normalize(16),
