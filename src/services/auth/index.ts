@@ -3,7 +3,7 @@ import {REQUEST_METHOD, requestService} from "@services/requestService";
 import {API_URL} from "@shared/constant/apiConstants";
 
 interface SendOtpPayload {
-	mobileNo: string;
+	emailId: string;
 }
 interface VerifyOtpPayload {
 	otpNo: string;
@@ -22,12 +22,12 @@ interface LogoutPayload {
 
 const getSendOtp = async (payload: SendOtpPayload) => {
 	return new Promise(async (resolve, reject) => {
-		const mobileNo = payload.mobileNo;
+		const emailId = payload.emailId;
 		const request = {
 			method: REQUEST_METHOD.POST,
 			headers: requestHeader.applicationJsonWithoutToken(),
 			data: {
-				phone: mobileNo
+				email: emailId
 			}
 		};
 		return requestService

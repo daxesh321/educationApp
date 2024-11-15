@@ -32,12 +32,14 @@ import {
 } from "@redux/appState/faculty/slice";
 import {getProfileImageUrlRequest} from "@redux/appState/user/slice";
 import {LectureItemProps} from "./inteface";
+import { COLORS } from "@shared/theme/colors";
 
 const FacultyDashboard = () => {
 	const [selectedItem, setSelectedItem] = useState<string>("");
 	const [isDatePickerVisible, setIsDatePickerVisible] =
 		useState<boolean>(false);
 	const [selectedDate, setSelectedDate] = useState<Date>(new Date());
+	const [isButtonEnabled, setIsButtonEnabled] = useState(false);
 	const dispatch = useDispatch();
 	const flatlistRef = useRef<FlatList>(null);
 	const facultyTimeTableData = useSelector(
@@ -61,7 +63,7 @@ const FacultyDashboard = () => {
 		getCurrentDate(),
 		DATE_FORMAT.YYYY_MM_DD
 	);
-
+	
 	useEffect(() => {
 		if (currentDate) {
 			const index = eventsMonthData?.indexOf(currentDate);
@@ -82,10 +84,11 @@ const FacultyDashboard = () => {
 
 	const handleTakeAttendance = (item: any) => {
 		dispatch(
-			getFacultyAttendanceListRequest({timeTableId: item.lectureTimeTableId})
+			getFacultyAttendanceListRequest({timeTableId: item?.lectureTimeTableId,batchId:item?.batch?.batchId})
 		);
 		NavigatorService.navigate(SCREENS.ATTENDANCE_SCREEN, {
-			timetableId: item?.lectureTimeTableId
+			timetableId: item?.lectureTimeTableId,
+			batchId: item?.batch?.batchId
 		});
 	};
 
@@ -93,32 +96,21 @@ const FacultyDashboard = () => {
 		item
 	}: LectureItemProps) => {
 		const currentDate = moment().format(DATE_FORMAT.YYYY_MM_DD);
-		const [isButtonEnabled, setIsButtonEnabled] = useState(false);
-
+		
 		useEffect(() => {
-			const startDateTime = moment(
-				`${item.date} ${item.startTime}`,
-				`${DATE_FORMAT.YYYY_MM_DD} ${DATE_FORMAT.HH_MM}`
-			);
-			const endDateTime = moment(
-				`${item.date} ${item.endTime}`,
-				`${DATE_FORMAT.YYYY_MM_DD} ${DATE_FORMAT.HH_MM}`
-			);
-
+			const itemDate = moment(item.date); // Parse item.date into a moment object
+		
 			const checkTime = () => {
 				const now = moment();
-
-				if (now.isBetween(startDateTime, endDateTime)) {
-					setIsButtonEnabled(true);
-				} else {
-					setIsButtonEnabled(false);
-				}
+				const isSameDate = now.isSame(itemDate, 'day');
+				setIsButtonEnabled(isSameDate); 
 			};
-
+		
 			checkTime();
 			const interval = setInterval(checkTime, 1000);
 			return () => clearInterval(interval);
-		}, [item.date, item.startTime, item.endTime]);
+		}, [item.date]);
+		
 
 		return (
 			<View style={styles.eventContainer}>
@@ -141,16 +133,16 @@ const FacultyDashboard = () => {
 						{`${item?.branch?.area?.area_name}, ${item?.branch?.city?.city_name}`}
 					</Text>
 				</View>
-				{item?.type && item?.type === EVENT_TYPE?.LECTURE && currentDate && (
+				{item?.type === EVENT_TYPE?.LECTURE && currentDate && (
 					<TouchableOpacity
 						style={
-							isButtonEnabled
-								? styles.disableContainer
-								: styles.attendanceConatiner
+							isButtonEnabled?
+							styles.attendanceConatiner:
+								 styles.disableContainer
 						}
 						onPress={() => handleTakeAttendance(item)}
-						disabled={isButtonEnabled}>
-						<Text style={styles.attendanceTxt}>
+						disabled={!isButtonEnabled}>
+						<Text style={[styles.attendanceTxt,{color:isButtonEnabled?COLORS.PRIMARY_COLOR:COLORS.WHITE}]}>
 							{localStrings.dashBoard.takeAttendance}
 						</Text>
 					</TouchableOpacity>

@@ -17,9 +17,7 @@ const ExamModel: React.FC<Props> = ({visible, onPress, onClose}) => {
 			animationType="slide"
 			visible={visible}
 			transparent>
-			<TouchableWithoutFeedback onPress={onClose}>
-				<View style={styles.modalContainer}>
-					<TouchableWithoutFeedback>
+			<View style={styles.modalContainer}>
 						<View style={styles.modalContent}>
 							<Text style={styles.modalTitle}>
 								{localStrings.examModule.yourExamIsOver}
@@ -31,9 +29,7 @@ const ExamModel: React.FC<Props> = ({visible, onPress, onClose}) => {
 								title={localStrings.examModule.backToDashboard}
 							/>
 						</View>
-					</TouchableWithoutFeedback>
 				</View>
-			</TouchableWithoutFeedback>
 		</Modal>
 	);
 };

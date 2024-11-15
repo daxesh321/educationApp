@@ -10,140 +10,147 @@ import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 import {RootState} from "@redux/configureStore";
 import {useDispatch, useSelector} from "react-redux";
 import CustomButton from "@shared/components/customButton";
-import {getTakeAttendenceRequest} from "@redux/appState/faculty/slice";
+import {getFacultyAttendanceListRequest, getFacultyAttendanceUpdateListRequest, getTakeAttendenceRequest } from "@redux/appState/faculty/slice";
 import ListEmptyContainer from "@shared/components/listEmptyContainer";
 
 interface RouteParams {
 	timetableId: string;
-  }
-  
-  interface Student {
+	batchId:string
+}
+
+interface Student {
 	studentId: string;
 	studentName: string;
-  }
-  
-  interface AttendanceProps {
+	isPresent?: boolean; 
+}
+
+interface AttendanceProps {
 	route: {
 	  params: RouteParams;
 	};
-  }
+}
+
+const Attendance = ({ route }: AttendanceProps) => {
+	const { timetableId, batchId } = route.params;
   
-
-const Attendance = ({route}: AttendanceProps) => {
-	const {timetableId} = route.params;
 	const [submitting, setSubmitting] = useState(false);
-	const attendanceList = useSelector(
-		(state: RootState) =>
-			state?.facultySlice?.facultyAttendanceListData?.result?.studentList
-	);
-	const [presentData, setPresentData] = useState<string[]>([]);
-  const [absentData, setAbsentData] = useState<string[]>([]);
-	const dispatch = useDispatch();
-
+	const [changedAttendance, setChangedAttendance] = useState<{ studentId: string; isPresent: boolean }[]>([]);
+  
+	const originalAttendanceList = useSelector((state: RootState) => state?.facultySlice?.facultyAttendanceListData?.result?.studentList);
+  
+	const takeAttendance = useSelector((state: RootState) => state?.facultySlice?.facultyAttendanceListData?.result?.takeAttendance);
+  
+	const [attendanceList, setAttendanceList] = useState<Student[]>([]);
+  
 	useEffect(() => {
-		if (attendanceList && attendanceList) {
-			setPresentData(attendanceList?.map((item: Student) => item?.studentId));
-		}
-	}, [attendanceList]);
-
+	  if (originalAttendanceList) {
+		const updatedList = originalAttendanceList.map((student: Student) => ({
+		  ...student,
+		  isPresent: takeAttendance ? student.isPresent : true,
+		}));
+		setAttendanceList(updatedList);
+	  }
+	}, [originalAttendanceList, takeAttendance]);
+  
+	const dispatch = useDispatch();
+  
 	const handlePresentClick = (id: string) => {
-	 setAbsentData(absentData?.filter((absentId) => absentId !== id));
-		if (!presentData?.includes(id)) {
-			setPresentData([...presentData, id]);
-		}
-	};
-
-	const handleAbsentClick = (id: string) => {
-		setPresentData(presentData?.filter((presentId) => presentId !== id));
-		if (!absentData.includes(id)) {
-			setAbsentData([...absentData, id]);
-		}
-	};
-
-	const handleTakeAttendance = () => {
-		if (!submitting) {
-			setSubmitting(true);
-			const data = {
-				timetableId: timetableId,
-				absentStudentIds: absentData,
-				presentStudentIds: presentData
-			};
-			dispatch(getTakeAttendenceRequest(data));
-		}
-	};
-
-	const renderItem = ({ item }: { item: Student }) => {
-		const isPresent = presentData?.includes(item.studentId);
-		return (
-			<View style={styles.attendanceaContainer}>
-				<View style={styles.nameContainer}>
-					<Text numberOfLines={1} style={styles.nameTxt}>
-						{item.studentName}
-					</Text>
-				</View>
-				<View style={styles.attendanceIconContainer}>
-					<TouchableOpacity
-						style={
-							isPresent
-								? styles.activeRightIconContainer
-								: styles.rightIconContainer
-						}
-						onPress={() => handlePresentClick(item?.studentId)}>
-						<SvgIcons.RIGHT_ICON height={normalize(30)} width={normalize(30)} />
-					</TouchableOpacity>
-					<TouchableOpacity
-						style={
-							isPresent
-								? styles.wrongIconContainer
-								: styles.activeWrongIconContainer
-						}
-						onPress={() => handleAbsentClick(item?.studentId)}>
-						<SvgIcons.WRONG_ICON height={normalize(30)} width={normalize(30)} />
-					</TouchableOpacity>
-				</View>
-			</View>
+	  if (takeAttendance) {
+		setChangedAttendance([...changedAttendance, { studentId: id, isPresent: true }]);
+		dispatch(getFacultyAttendanceUpdateListRequest({ timetableId, studentId: id, isPresent: true }));
+  
+		setTimeout(() => {
+		  dispatch(getFacultyAttendanceListRequest({ timeTableId: timetableId, batchId }));
+		}, 500);
+	  } else {
+		setAttendanceList(prev =>
+		  prev.map(student => (student.studentId === id ? { ...student, isPresent: true } : student))
 		);
+	  }
 	};
-
-	return (
-		<SafeAreaView style={styles.conatiner}>
-			<AppPlaceholderIcon />
-			<View style={styles.headerContainer}>
-				<TouchableOpacity
-					style={styles.backIconContainer}
-					onPress={() => NavigatorService.back()}>
-					<SvgIcons.BACK_ICON height={normalize(22)} width={normalize(41)} />
-				</TouchableOpacity>
-				<Text style={styles.headerTxt}>
-					{localStrings.attendance.attendance}
-				</Text>
-			</View>
-			<FlatList
-				contentContainerStyle={styles.attendanceaMainContainer}
-				data={attendanceList}
-				renderItem={renderItem}
-				keyExtractor={item => item.studentId}
-				ListEmptyComponent={() => (
-					<ListEmptyContainer
-						title={localStrings.attendance.noStudentsAvailable}
-						subTitle={
-							localStrings.attendance
-								.looksLikeYouDoNotHaveAnyStudentsForTheLecture
-						}
-					/>
-				)}
-			/>
-			<View style={styles.attendanceContainer}>
-			{attendanceList?.length &&	<CustomButton
-					onPress={handleTakeAttendance}
-					title={ localStrings.attendance.submit}
-					btnStyle={submitting?styles.disableBtn:styles.attedanceBtn}
-					txtStyle={styles.attedanceTxt}
-					disabled={submitting}
-				/>}
-			</View>
-		</SafeAreaView>
+  
+	const handleAbsentClick = (id: string) => {
+	  if (takeAttendance) {
+		setChangedAttendance([...changedAttendance, { studentId: id, isPresent: false }]);
+		dispatch(getFacultyAttendanceUpdateListRequest({ timetableId, studentId: id, isPresent: false }));
+  
+		setTimeout(() => {
+		  dispatch(getFacultyAttendanceListRequest({ timeTableId: timetableId, batchId }));
+		}, 500);
+	  } else {
+		setAttendanceList(prev =>
+		  prev.map(student => (student.studentId === id ? { ...student, isPresent: false } : student))
+		);
+	  }
+	};
+  
+	const handleTakeAttendance = () => {
+	  setSubmitting(true);
+	  const data = {
+		timetableId,
+		absentStudentIds: attendanceList.filter(student => !student.isPresent).map(student => student.studentId),
+		presentStudentIds: attendanceList.filter(student => student.isPresent).map(student => student.studentId),
+	  };
+	  dispatch(getTakeAttendenceRequest(data));
+	};
+  
+	const renderItem = ({ item }: { item: Student }) => (
+	  <View style={styles.attendanceaContainer}>
+		<View style={styles.nameContainer}>
+		  <Text numberOfLines={1} style={styles.nameTxt}>{item.studentName}</Text>
+		</View>
+		<View style={styles.attendanceIconContainer}>
+		  <TouchableOpacity
+			style={item.isPresent ? styles.activeRightIconContainer : styles.rightIconContainer}
+			onPress={() => handlePresentClick(item.studentId)}
+		  >
+			<SvgIcons.RIGHT_ICON height={normalize(30)} width={normalize(30)} />
+		  </TouchableOpacity>
+		  <TouchableOpacity
+			style={!item.isPresent ? styles.activeWrongIconContainer : styles.wrongIconContainer}
+			onPress={() => handleAbsentClick(item.studentId)}
+		  >
+			<SvgIcons.WRONG_ICON height={normalize(30)} width={normalize(30)} />
+		  </TouchableOpacity>
+		</View>
+	  </View>
 	);
-};
-
-export default memo(Attendance);
+  
+	return (
+	  <SafeAreaView style={styles.conatiner}>
+		<AppPlaceholderIcon />
+		<View style={styles.headerContainer}>
+		  <TouchableOpacity style={styles.backIconContainer} onPress={() => NavigatorService.back()}>
+			<SvgIcons.BACK_ICON height={normalize(22)} width={normalize(41)} />
+		  </TouchableOpacity>
+		  <Text style={styles.headerTxt}>{localStrings.attendance.attendance}</Text>
+		</View>
+		<FlatList
+		  contentContainerStyle={styles.attendanceaMainContainer}
+		  data={attendanceList}
+		  renderItem={renderItem}
+		  keyExtractor={item => item.studentId}
+		  ListEmptyComponent={() => (
+			<ListEmptyContainer
+			  title={localStrings.attendance.noStudentsAvailable}
+			  subTitle={localStrings.attendance.looksLikeYouDoNotHaveAnyStudentsForTheLecture}
+			/>
+		  )}
+		/>
+		<View style={styles.attendanceContainer}>
+		  {attendanceList?.length > 0 && (
+			<CustomButton
+			  onPress={takeAttendance ? () => NavigatorService.back() : handleTakeAttendance}
+			  title={localStrings.attendance.submit}
+			  btnStyle={submitting ? styles.disableBtn : styles.attedanceBtn}
+			  txtStyle={styles.attedanceTxt}
+			
+			/>
+		  )}
+		</View>
+	  </SafeAreaView>
+	);
+  };
+  
+  export default memo(Attendance);
+  

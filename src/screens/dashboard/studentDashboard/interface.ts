@@ -89,6 +89,14 @@ export interface listPayload {
 			city_id: string;
 		};
 	};
+	student_attendances: [
+		{
+			is_present: boolean;
+			student: {
+				studentName: string;
+			};
+		}
+	];
 	course_modules_topic: [
 		{
 			course_document_urls: [
@@ -155,13 +163,13 @@ export interface LectureItemProps {
 	item: {
 		batch: {
 			batchId: string;
-			batchNo:string;
+			batchNo: string;
 		};
 		branch: {
 			area: {
 				area_id: string;
 				area_name: string;
-				city_id:string;
+				city_id: string;
 			};
 			branchId: string;
 			branchName: string;
@@ -172,9 +180,17 @@ export interface LectureItemProps {
 			};
 			state: {
 				state_id: string;
-				state_name:string;
+				state_name: string;
 			};
 		};
+		student_attendances: [
+			{
+				is_present: boolean;
+				student: {
+					studentName: string;
+				};
+			}
+		];
 		branch_classroom: {
 			branchClassroomId: string;
 			className: string;
@@ -186,7 +202,7 @@ export interface LectureItemProps {
 		};
 		courseModuleTopicsCount: number;
 		courseModulesCount: number;
-		course_module_topic_id:string;
+		course_module_topic_id: string;
 		course_modules_topic: [
 			{
 				courseDetails: [];
@@ -194,8 +210,8 @@ export interface LectureItemProps {
 				course_module: [];
 				course_video_urls: [];
 				topicId: string;
-				topicName:string;
-			},
+				topicName: string;
+			}
 		];
 		date: string;
 		documentUrlsCount: number;
@@ -204,11 +220,11 @@ export interface LectureItemProps {
 		faculty: {
 			facultyId: string;
 			user: {
-				userName:string;
+				userName: string;
 			};
 		};
-		lectureTimeTableId:string;
-		startTime:string;
+		lectureTimeTableId: string;
+		startTime: string;
 		type: string;
 		videoUrlsCount: number;
 	};

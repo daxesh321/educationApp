@@ -1,10 +1,9 @@
-import React, {useEffect} from "react";
+import React, {useEffect, useState} from "react";
 import {
 	Modal,
 	Text,
 	TouchableWithoutFeedback,
 	View,
-	PermissionsAndroid,
 	Alert,
 	TouchableOpacity
 } from "react-native";
@@ -13,17 +12,75 @@ import styles from "./styles";
 import RNFS from "react-native-fs";
 import RNHTMLtoPDF from "react-native-html-to-pdf";
 import {SvgIcons} from "@assets/svg/svgIcons";
-import {getMainDocumentDirectoryFS} from "@utils/index";
 import {isAndroid} from "@utils/deviceInfo";
 import {useDispatch, useSelector} from "react-redux";
 import {RootState} from "@redux/configureStore";
-import {getStudentDetailsRequest} from "@redux/appState/student/slice";
+import {
+	getStudentDetailsRequest,
+	getStudentFeesHistoryDataRequest
+} from "@redux/appState/student/slice";
 import {normalize} from "@utils/ResponsiveDimension";
 import localStrings from "@shared/localization";
+import moment from "moment";
+import { DATE_FORMAT } from "@shared/constant/appConfig";
+import { getRecepitHtml } from "@utils/recepitFile";
 
-interface ReceiptDetails {
-	payment: string;
+
+interface DueDetails
+    {
+        address: string;
+        areaName: string;
+        batchNo: string;
+        branchCin: string;
+        branchEmail: string;
+        branchName: string;
+        branchPhone: string;
+        cityName: string;
+        courseName: string;
+        createdAt: string; 
+        feesStructure: string;
+        installmentNo: string;
+        payment: number;
+        paymentDue: string; 
+        paymentGatewayId: string;
+        paymentInWords: string;
+        paymentMode: string | null; 
+        paymentOn: string | null; 
+        paymentRemarks: string | null; 
+        regPaymentMode: string;
+        regPaymentOn: string; 
+        regPaymentRemarks: string;
+        registrationAmount: string;
+        registrationAmountInWord: string;
+        stateName: string;
+        studentCourseId: string;
+        studentId: string;
+        studentPaymentId: string;
+        totalDueFees: number;
+    }
+
+export interface ReceiptDetails {
+	studentPaymentId: string;
+	payment: number;
+	installmentNo: string;
+	paymentMode: string | null;
 	paymentOn: string;
+	paymentDue: string;
+	registrationAmount: string; // Add other fields as necessary
+	branchName: string;
+	batchNo: string;
+	courseName: string;
+	branchPhone: string;
+	branchEmail: string;
+	branchCin: string;
+	address: string;
+	paymentInWords: string;
+	totalDueFees: number;
+    createdAt:string
+    ReceiptDetails:string;
+    registration:string;
+    regPaymentMode:string;
+    dueDetails:Array<DueDetails|any>
 }
 
 interface Props {
@@ -33,39 +90,41 @@ interface Props {
 	onIconPress?: () => void;
 }
 
+
+
 const StudentFeesReceiptModel: React.FC<Props> = ({
 	visible,
 	receiptDetails,
 	onPressOutside,
 	onIconPress,
+    
 }) => {
+	const [filePath, setFilePath] = useState<string | null>(null); // State for file path
+
+	const dispatch = useDispatch();
+	useEffect(() => {
+		dispatch(getStudentDetailsRequest());
+	}, [dispatch]);
+
+	useEffect(() => {
+		dispatch(getStudentFeesHistoryDataRequest());
+	}, [dispatch]);
+
+	const studentDetailsData = useSelector(
+		(state: RootState) => state?.studentSlice?.studentDetailsData?.result[0]
+	);
+
+	const iosDevicePath = "Files/OnMyiPhone/Accquaint/FeesReceipt.pdf";
+	const androidDevicePath = "";
 
 	const handleDownloadReceipt = async () => {
 		try {
-			// Generate PDF content
-			const htmlContent = `
-        <html>
-          <head>
-            <style>
-              body { font-family: Arial, sans-serif; }
-              h1 { text-align: center; }
-              p { margin: 10px 0; }
-            </style>
-          </head>
-          <body>
-            <h1>Receipt</h1>
-            <p><strong>Amount:</strong> ${receiptDetails.payment}</p>
-            <p><strong>Date:</strong> ${new Date(receiptDetails.paymentOn).toLocaleDateString()}</p>
-            <p><strong>Name:</strong> ${userName || "N/A"}</p>
-            <p><strong>Email:</strong> ${userEmail || "N/A"}</p>
-          </body>
-        </html>
-      `;
+			const htmlContent = getRecepitHtml(receiptDetails)
 
 			// Define PDF options
 			const options = {
-				html: htmlContent,
-				fileName: "receipt",
+				html: htmlContent, // Pass the generated HTML string
+				fileName: "FeesReceipt",
 				directory: isAndroid() ? "Download" : "Documents",
 				base64: true
 			};
@@ -77,27 +136,20 @@ const StudentFeesReceiptModel: React.FC<Props> = ({
 			}
 
 			// Define the destination path
-			const destinationPath = `${getMainDocumentDirectoryFS()}/FeesReceipt.pdf`;
+			const destinationPath = `${isAndroid()?androidDevicePath:iosDevicePath}/FeesReceipt.pdf`;
 
 			// Move the file to the desired location on Android
 			if (isAndroid()) {
 				await RNFS.moveFile(file.filePath, destinationPath);
 			}
 
+			// Set the file path to state
+			setFilePath(destinationPath);
 			Alert.alert(localStrings.studentFees.receiptDownloadedSuccessfully);
 		} catch (error) {
 			Alert.alert(localStrings.studentFees.errorFailedToDownloadReceipt);
 		}
 	};
-
-	const dispatch = useDispatch();
-	useEffect(() => {
-		dispatch(getStudentDetailsRequest());
-	}, [dispatch]);
-
-	const studentDetailsData = useSelector(
-		(state: RootState) => state?.studentSlice?.studentDetailsData?.result[0]
-	);
 
 	const userEmail = studentDetailsData?.user?.email;
 	const userName = studentDetailsData?.user?.userName;
@@ -147,7 +199,6 @@ const StudentFeesReceiptModel: React.FC<Props> = ({
 										</Text>
 										<Text style={styles.valueTxt}>
 											{receiptDetails.payment.toString()}
-											
 										</Text>
 									</View>
 								)}
@@ -159,6 +210,13 @@ const StudentFeesReceiptModel: React.FC<Props> = ({
 										<Text style={styles.valueTxt}>
 											{new Date(receiptDetails?.paymentOn).toLocaleDateString()}
 										</Text>
+									</View>
+								)}
+								{/* Show the file path if available */}
+								{filePath && (
+									<View style={styles.detailContainer}>
+										<Text style={styles.detailTxt}>{localStrings.studnetFeesReceiptModel.receiptLocation}</Text>
+										<Text style={styles.valueTxt}>{filePath}</Text>
 									</View>
 								)}
 								<CustomButton

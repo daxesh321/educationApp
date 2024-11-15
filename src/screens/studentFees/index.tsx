@@ -26,12 +26,10 @@ const StudentFees = () => {
 	const studentFeesData: any = useSelector(
 		(state: RootState) => state.studentSlice.studnetFeesHistoryData.result
 	);
-
 	const sortedStudentFeesData = [...studentFeesData].sort(
 		(a, b) =>
 			new Date(a.paymentDue).getTime() - new Date(b.paymentDue).getTime()
 	);
-
 	const dispatch = useDispatch();
 
 	useEffect(() => {
@@ -41,10 +39,7 @@ const StudentFees = () => {
 	const handleFeesPay = (studentPaymentId: string, amount: number) => {
 		dispatch(createStudentFeesOrderIdDataRequest({studentPaymentId, amount}));
 	};
-
-	const getOridinalValue = (installmentNo: string) => {
-		return `${ordinal(Number(installmentNo.trim()))} `;
-	};
+	let dueDetails = studentFeesData && studentFeesData?.filter((val:any) => val?.paymentOn == null)
 
 	// Find the nearest due date among unpaid fees
 	const nearestDueDateIndex = sortedStudentFeesData.findIndex(
@@ -57,20 +52,27 @@ const StudentFees = () => {
 		const dueDate = getFormattedDate(item.paymentDue, DATE_FORMAT.DDMMMYYYY);
 		const isNearestDueDate = index === nearestDueDateIndex;
 
+		// Determine display text for installmentNo
+		let installmentText: string;
+
+		if (item.installmentNo === "registration") {
+			installmentText = localStrings.studentFees.registrationFee; // Display registration fee text
+		} else {
+			installmentText = `${item.installmentNo}`;
+		}
+
 		return (
 			<View style={styles.feesContainer}>
 				<View>
 					<View style={styles.paymentContainer}>
-						<Text
-							style={
-								styles.priceTxt
-							}>{`${localStrings.studentFees.currency} ${item.payment}`}</Text>
+						<Text style={styles.priceTxt}>
+							{`${localStrings.studentFees.currency} ${item.payment}`}
+						</Text>
 					</View>
 					<Text style={styles.instalmentTxt}>
-						{item.installmentNo === "Full payment"
-							? item.installmentNo 
-							: `${getOridinalValue(item.installmentNo)} ${localStrings.studentFees.instalment}`}
+						{installmentText}
 					</Text>
+
 					{isFeesPaid ? (
 						<View style={styles.dateContainer}>
 							<SvgIcons.RIGHT_ICON
@@ -93,7 +95,27 @@ const StudentFees = () => {
 						<TouchableOpacity
 							style={styles.dowloadReceiptContainer}
 							onPress={() => {
-								setSelectedReceipt(item);
+								setSelectedReceipt({
+									payment: item.payment,
+									registrationAmount: item.registrationAmount,
+									branchName: item.branchName,
+									batchNo: item.batchNo,
+									paymentMode: item.paymentMode,
+									installmentNo: item.installmentNo,
+									paymentOn: item.paymentOn,
+									courseName: item.courseName,
+									address: item.address,
+									branchPhone: item.branchPhone,
+									branchEmail: item.branchEmail,
+									branchCin: item.branchCin,
+									paymentInWords: item.paymentInWords,
+									totalDueFees: item.totalDueFees,
+									paymentDue: item.paymentDue,
+									createdAt: item.createdAt,
+									registration: item.installmentNo,
+									dueDetails:dueDetails,
+									regPaymentMode:item.regPaymentMode
+								});
 								setvisible(true);
 							}}>
 							<Text style={styles.receiptTxt}>

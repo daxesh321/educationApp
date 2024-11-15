@@ -8,10 +8,10 @@
 		"loginWithOtp": "OTP ile Giriş yap"
 	},
 	"loginOtp": {
-		"enterYourMobileNumber": "Cep Telefon Numaranızı Girin",
+		"enterYourEmailAddress": "E-posta adresinizi girin",
 		"sendOtp": "OTP Gönder",
 		"or": "YA DA",
-		"loginWithEmail": "E-posta ile Giriş Yap"
+		"loginWithEmailPassword": "E-posta ve şifre ile giriş yapın"
 	},
 	"verifyOtp": {
 		"dontGetOtp": "Otp Almadınız mı?",
@@ -115,7 +115,12 @@
 		"applicableFrom": "uygulanabilirBaşlangıç",
 		"indiaCode": "+91 - ",
 		"indiaPhoneCode": "+91-",
-		"hour": "/saat"
+		"hour": "/saat",
+		"thereIsNoDataForThisMonth":"Bu Ay İçinVeri Yok",
+		"totalLectures":"toplamdersler:",
+		"failedToCreatePdfFile:":"PdfDosyası Oluşturulamadı",
+		"totalAmount":"toplam Tutar:",
+		"totalHours":"ToplamSaat:"
 	},
 	"studentMcq": {
 		"selectModule": "Modül Seç",
@@ -139,7 +144,8 @@
 		"courseExpectation": "Kurs Beklentisi",
 		"branch": "Bölüm",
 		"batch": "Sınıf",
-		"studentCode": "Öğrenci Kodu"
+		"studentCode": "Öğrenci Kodu",
+		"studnetMark":"Öğrenci İşareti"
 	},
 	"stundentAcademicDetails": {
 		"degree": "Diploma",
@@ -175,6 +181,7 @@
 	"studentFees": {
 		"payFees": "ücret öde",
 		"transectionHistory": "transeksiyonTarihi",
+		"registrationFee":"registrationFee",
 		"payNow": "Şimdi öde",
 		"instalment": "Taksit",
 		"downloadReceipt": "indirMakbuz",
@@ -199,7 +206,11 @@
 		"next": "Sonraki",
 		"endExam": "sınav sonu",
 		"noMcqAvailable": "no Mcq Mevcut",
-		"endPractice": "Uygulamayı Bitir"
+		"endPractice": "Uygulamayı Bitir",
+		"holdOn":"devam etmek",
+		"areYouSureYouWantToExit":"Çıkmak istediğinizden emin misiniz?",
+		"cancel":"İptal etmek",
+		"yes":"evet"
 	},
 	"practiceExam": {
 		"usAccounting": "ABD Muhasebesi",
@@ -248,7 +259,8 @@
 		"studentName": "Öğrenci adı",
 		"studentEmail": "Student Email",
 		"totalAmount": "Öğrenci E-postası",
-		"paymentDate": "Ödeme tarihi"
+		"paymentDate": "Ödeme tarihi",
+		"receiptLocation":"Makbuz Konumu"
 	},
 	"rezorPayPayment": {
 		"paymentSuccess": "Başarılı ödeme",
@@ -257,5 +269,15 @@
 		"youHaveCancelledThePayment": "Ödemeyi iptal ettiniz",
 		"PaymentError": "Ödeme hatası",
 		"anErrorOccurredDuringThePaymentProcess": "Ödeme işlemi sırasında bir hata oluştu"
+	},
+	"studentMarkDetails":{
+		"marks":"İşaretler",
+		"course":"Kurs",
+		"type":"Tip",
+		"date":"tarih",
+		"checkedBy":"kontrol eden",
+		"result":"sonuç",
+		"studentMarkDetails":"Öğrenci İşareti Detayları"
+		
 	}
 }

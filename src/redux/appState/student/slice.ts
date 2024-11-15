@@ -5,6 +5,7 @@ import {
 	StudentCourseDetailsResponse,
 	StudentFeesHistoryDataResponse,
 	StudentFeesOrderIdResponse,
+	StudentMarkResponse,
 	StudentOnlineExamListResponse,
 	StudentOnlineExamSubmitResponse,
 	StudentPracticeExamListResponse,
@@ -17,6 +18,10 @@ export interface StudentInitialState {
 	studentTimeTableData: StudentTimeTableResponse;
 	studentTimeTableLoading: boolean;
 	studentTimeTableError: ErrorsState;
+
+	studentMarkData: StudentMarkResponse;
+	studentMarkLoading: boolean;
+	studentMarkError: ErrorsState;
 
 	studentDetailsData: StudentProfileResponse;
 	studentDetailsLoading: boolean;
@@ -94,6 +99,14 @@ const studentInitialState: StudentInitialState = {
 						city_id: ""
 					}
 				},
+				student_attendances: [
+					{
+						is_present: false,
+						student: {
+							studentName:"",
+						},
+					}
+				],
 				course_modules_topic: [
 					{
 						courseDetails: [],
@@ -406,7 +419,35 @@ const studentInitialState: StudentInitialState = {
 		code: 0,
 		errorData: {}
 	},
-	setOnlineEndExamLoading: false
+	setOnlineEndExamLoading: false,
+	studentMarkData:{
+		status: false,
+		code: 0,
+		message: "",
+		result: [
+			{
+				studentExamResultId:   "",
+				timetableId:   "",
+				studentId:  "",
+				resultStatus:   "",
+				marks: 0,
+				type: "",
+				date:  "",
+				courseModuleName:  "",
+				courseModuleId:  "",
+				courseName:  "",
+				courseId:  "",
+				facultyName:   "",
+				userId:  "",
+			}
+		],
+	},
+	studentMarkError:{
+		message: "",
+		code: 0,
+		errorData: {}
+	},
+	studentMarkLoading:false
 };
 
 export const studentSlice = createSlice({
@@ -426,6 +467,20 @@ export const studentSlice = createSlice({
 			state.studentTimeTableLoading = false;
 			state.studentTimeTableError = action.payload;
 		},
+		getStudentMarkRequest: state => {
+			state.studentMarkLoading = true;
+			state.studentMarkError = studentInitialState.studentMarkError;
+		},
+		setStudentMarkDataResponse: (state, action) => {
+			state.studentMarkLoading = false;
+			state.studentMarkData = action.payload;
+			state.studentMarkError = studentInitialState.studentMarkError;
+		},
+		setStudentMarkError: (state, action) => {
+			state.studentMarkLoading = false;
+			state.studentMarkError = action.payload;
+		},
+
 		getStudentDetailsRequest: state => {
 			state.studentDetailsLoading = true;
 			state.studentDetailsError = studentInitialState.studentDetailsError;
@@ -632,6 +687,10 @@ export const {
 	setPaymentCallbackStudentResponse,
 	setOnlineStudnetEndExamError,
 	setOnlineStudnetEndExamRequest,
-	setOnlineStudnetEndExamResponse
+	setOnlineStudnetEndExamResponse,
+	getStudentMarkRequest,
+	setStudentMarkDataResponse,
+	 setStudentMarkError
+
 } = studentSlice.actions;
 export default studentSlice.reducer;

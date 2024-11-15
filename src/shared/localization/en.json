@@ -8,10 +8,10 @@
 		"loginWithOtp": "Login with OTP"
 	},
 	"loginOtp": {
-		"enterYourMobileNumber": "Enter Your Mobile Number",
+		"enterYourEmailAddress": "Enter your email address",
 		"sendOtp": "Send OTP",
 		"or": "OR",
-		"loginWithEmail": "Login with Email"
+		"loginWithEmailPassword": "Login With Email And Password"
 	},
 	"verifyOtp": {
 		"dontGetOtp": "Don’t get otp?",
@@ -116,7 +116,13 @@
 		"applicableFrom": "Applicable from",
 		"indiaCode": "+91 - ",
 		"indiaPhoneCode":"+91-",
-		"hour": "/hour"
+		"hour": "/hour",
+		"thereIsNoDataForThisMonth":"There is no data for this month",
+		"totalLectures":"Total Lectures",
+		"totalHours":"Total Hours:",
+		"failedToCreatePdfFile:":"Failed to ceated pdf file",
+		"totalAmount":"Total Amount:"
+
 	},
 	"studentMcq": {
 		"selectModule": "Select Module",
@@ -140,7 +146,8 @@
 		"courseExpectation": "Course Expectation",
 		"branch": "Branch",
 		"batch": "Batch",
-		"studentCode": "Student Code"
+		"studentCode": "Student Code",
+		"studnetMark":"Studnet Mark"
 	},
 	"stundentAcademicDetails": {
 		"degree": "Degree",
@@ -176,6 +183,7 @@
 	"studentFees": {
 		"payFees": "Pay Fees",
 		"transectionHistory": "Transection History",
+		"registrationFee":"registrationFee",
 		"payNow": "Pay Now",
 		"instalment":"Instalment",
 		"downloadReceipt":"Download Receipt",
@@ -200,7 +208,11 @@
 		"next": "Next",
 		"endExam": "End Exam",
 		"noMcqAvailable":"No Mcq Available",
-		"endPractice": "End Practice"
+		"endPractice": "End Practice",
+		"holdOn":"Hold on",
+		"areYouSureYouWantToExit":"Are you sure you want to exit?",
+		"cancel":"Cancel",
+		"yes":"Yes"
 	},
 	"practiceExam": {
 		"usAccounting": "US Accounting",
@@ -249,7 +261,8 @@
 		"studentName":"Student Name",
 		"studentEmail":"Student Email",
 		"totalAmount":"Total Amount",
-		"paymentDate":"Payment Date"
+		"paymentDate":"Payment Date",
+		"receiptLocation":"Receipt Location"
 	},
 	"rezorPayPayment":{
 		"paymentSuccess":"Payment Success",
@@ -258,5 +271,14 @@
 		"youHaveCancelledThePayment":"You have cancelled the payment",
 		"PaymentError":"Payment Error",
 		"anErrorOccurredDuringThePaymentProcess":"An error occurred during the payment process"
+	},
+	"studentMarkDetails":{
+		"marks":"Marks",
+		"course":"Course",
+		"type":"Type",
+		"date":"Date",
+		"checkedBy":"Checked by",
+		"result":"Result",
+		"studentMarkDetails":"Student Mark Details"
 	}
 }

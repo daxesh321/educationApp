@@ -33,14 +33,14 @@ interface RenderCellProps {
 	isFocused: boolean;
 }
 interface ResendOtpRequestObj {
-	mobileNo: string;
+	emailId: string;
 }
 interface VerifyOtpRequestObject {
 	otp: string;
 }
 
 const VerifyOtp: React.FC<VerifyOtpProps> = props => {
-	const {mobileNo} = props?.route?.params;
+	const {emailId} = props?.route?.params;
 	const [otp, setOtp] = useState<string>("");
 	const [otpTimer, setOtpTimer] = useState<number>(OTP_TIME.MAXIMUM_OTP_TIME);
 	const dispatch = useDispatch();
@@ -106,7 +106,7 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 		setOtpTimer(OTP_TIME.MAXIMUM_OTP_TIME);
 		startTimer();
 		const reqObj: ResendOtpRequestObj = {
-			mobileNo
+			emailId
 		};
 		dispatch(sendOtpRequest(reqObj));
 	};
@@ -162,7 +162,7 @@ const VerifyOtp: React.FC<VerifyOtpProps> = props => {
 						{localStrings.verifyOtp.otpMessage}
 					</Text>
 					<View style={styles.otpTextMessageContainer}>
-						<Text style={styles.otpMobileTxt}>{mobileNo}</Text>
+						<Text style={styles.otpMobileTxt}>{emailId}</Text>
 						<TouchableOpacity onPress={() => NavigatorService.back()}>
 							<Text style={styles.otpChangeTxt}>
 								{localStrings.verifyOtp.change}

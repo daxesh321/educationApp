@@ -1,7 +1,7 @@
 import { SvgIcons } from "@assets/svg/svgIcons";
 import NavigatorService from "@navigation/navigationService";
 import { requestUserLogout } from "@redux/appState/auth/slice";
-import { getStudentDetailsRequest } from "@redux/appState/student/slice";
+import { getStudentDetailsRequest, getStudentMarkRequest } from "@redux/appState/student/slice";
 import { getProfileImageUrlRequest, uploadProfileImageRequest } from "@redux/appState/user/slice";
 import { RootState } from "@redux/configureStore";
 import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
@@ -159,6 +159,13 @@ const StudentProfile = () => {
 					key4={localStrings.stundentProfile.studentCode}
 					value4={studentDetailsData?.studentCode}
 				/>
+					<TouchableOpacity
+					onPress={() => NavigatorService.navigate(SCREENS.STUDENT_MARK_DETAILS)}
+					style={styles.academicDetails}>
+					<Text style={styles.acdemicTxt}>{localStrings.stundentProfile.studnetMark}</Text>
+					<SvgIcons.LEFT_ICON height={normalize(23)} width={normalize(23)} />
+				</TouchableOpacity>
+				
 				<UploadProfileImage
 					getProfileImagePath={handleProfileImageChange}
 					onPressOutside={() => setProfileVisible(false)}

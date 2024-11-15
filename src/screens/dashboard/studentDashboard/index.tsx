@@ -15,7 +15,8 @@ import {
 import {
 	DATE_FORMAT,
 	DATE_MONTH_YEAR_FORMAT_TYPE,
-	REG_X
+	REG_X,
+	TIME_FORMAT
 } from "@shared/constant/appConfig";
 import moment from "moment";
 import {SvgIcons} from "@assets/svg/svgIcons";
@@ -26,6 +27,7 @@ import ListEmptyContainer from "@shared/components/listEmptyContainer";
 import ListSeparatorContainer from "@shared/components/listSeparator";
 import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 import {
+	getStudentMarkRequest,
 	getStudentOnlineExamListRequest,
 	getStudentTimeTableRequest
 } from "@redux/appState/student/slice";
@@ -33,6 +35,8 @@ import {RootState} from "@redux/configureStore";
 import {useFocusEffect} from "@react-navigation/native";
 import {getProfileImageUrlRequest} from "@redux/appState/user/slice";
 import {LectureItemProps} from "./interface";
+import {COLORS} from "@shared/theme/colors";
+import { formatCustomTime } from "@utils/index";
 
 const StudentDashboard = () => {
 	const [selectedItem, setSelectedItem] = useState<string>("");
@@ -43,13 +47,14 @@ const StudentDashboard = () => {
 
 	const studentTimeTableData = useSelector(
 		(state: RootState) => state?.studentSlice?.studentTimeTableData?.result
-	);	
-	const profileUrl = useSelector(
-		(state: RootState) => state?.userSlice?.getProfileImageUrl?.result?.userPhotoUrl
 	);
-	console.log("profileUrl",profileUrl);
-	
-	const onStartExamPress = (item: any) => {		
+
+	const profileUrl = useSelector(
+		(state: RootState) =>
+			state?.userSlice?.getProfileImageUrl?.result?.userPhotoUrl
+	);
+
+	const onStartExamPress = (item: any) => {
 		dispatch(
 			getStudentOnlineExamListRequest({
 				timetableId: item?.lectureTimeTableId,
@@ -94,37 +99,14 @@ const StudentDashboard = () => {
 		);
 		setList(filteredData);
 		flatlistRef.current?.scrollToItem({item: selectedItem});
-	}, [selectedItem,studentTimeTableData]);
+	}, [selectedItem, studentTimeTableData]);
 
 	const LectureItem: React.FC<LectureItemProps> = ({item}) => {
-		
-		const [isButtonEnabled, setIsButtonEnabled] = useState(false);
-const endExam=item.end_exam
-
-		useEffect(() => {
-			const startDateTime = moment(
-				`${item?.date} ${item?.startTime}`,
-DATE_FORMAT.YYYY_MM_DD_HH_MM
-			);
-			const endDateTime = moment(
-				`${item?.date} ${item?.endTime}`,
-				DATE_FORMAT.YYYY_MM_DD_HH_MM
-			);
-
-			const checkTime = () => {
-				const now = moment();
-				if ( now.isBetween(startDateTime, endDateTime) && endExam === false) {
-					setIsButtonEnabled(true);
-				} else {
-					setIsButtonEnabled(false);
-				}
-			};
-
-			checkTime();
-			const interval = setInterval(checkTime, 1000);
-			return () => clearInterval(interval);
-		}, [item.date, item.startTime, item.endTime]);
-
+		const itemDate = moment(item.date);
+		const isPresent = item.student_attendances?.[0]?.is_present;
+		const startTime = formatCustomTime(item.startTime,TIME_FORMAT.HHMM_AM_PM)
+		const endTime = formatCustomTime(item.endTime,TIME_FORMAT.HHMM_AM_PM)
+	
 		return (
 			<View style={styles.eventContainer}>
 				<View style={styles.eventTimeContainer}>
@@ -132,17 +114,31 @@ DATE_FORMAT.YYYY_MM_DD_HH_MM
 						style={
 							styles.eventTimeTxt
 						}>{`${item?.startTime} - ${item?.endTime}`}</Text>
-					{item?.type && (
-						<View style={styles.lectureContainer}>
-							<Text style={styles.lectureTxt}>
-								{item?.type?.replace(REG_X.REG_X_REMOVE_UNDERSCORE, " ")}
-							</Text>
+					<View style={styles.attendanceConatiner}>
+						<View
+							style={
+								isPresent
+									? styles.presentAttendanceConatiner
+									: styles.absentAttendanceConatiner
+							}>
+							{isPresent ? (
+								<Text style={styles.lectureTxt}>Present</Text>
+							) : (
+								<Text style={styles.lectureTxt}>Absent</Text>
+							)}
 						</View>
-					)}
+						{item?.type && (
+							<View style={styles.lectureContainer}>
+								<Text style={styles.lectureTxt}>
+									{item?.type?.replace(REG_X.REG_X_REMOVE_UNDERSCORE, " ")}
+								</Text>
+							</View>
+						)}
+					</View>
 				</View>
-					<Text style={styles.eventTitle}>
-						{item?.courseModule?.courseModuleName}
-					</Text>
+				<Text style={styles.eventTitle}>
+					{item?.courseModule?.courseModuleName}
+				</Text>
 				<View style={styles.eventLocationContainer}>
 					<Image source={Asset.BRANCH_ICON} style={styles.eventIcon} />
 					<Text style={styles.eventAreaTxt}>
@@ -151,22 +147,28 @@ DATE_FORMAT.YYYY_MM_DD_HH_MM
 				</View>
 				<View style={styles.eventLocationContainer}>
 					<SvgIcons.CLASSROOM height={14} width={14} />
-					<Text style={styles.classroomTxt}>Class Room</Text>
+					<Text style={styles.classroomTxt}>
+						{item.branch_classroom.className}
+					</Text>
 				</View>
-
+				<View style={styles.eventLocationContainer}>
+					<SvgIcons.CLASSROOM height={14} width={14} />
+					<Text style={styles.classroomTxt}>
+						{item.faculty?.user?.userName}
+					</Text>
+				</View>
 				{item?.type === EVENT_TYPE.ONLINE_EXAM && (
 					<TouchableOpacity
 						style={
-							!isButtonEnabled
+							item.end_exam || moment().isSame(itemDate, 'day') && !moment().isBetween(startTime, endTime, null, '[]') 
 								? styles.disableContainer
-								: styles.attendanceConatiner
+								: styles.onlineExamContiner
 						}
 						onPress={() => onStartExamPress(item)}
-						disabled={!isButtonEnabled}
-						>
+						disabled={item.end_exam || moment().isSame(itemDate, 'day') && !moment().isBetween(startTime, endTime, null, '[]')?true:false}>
 						<Text
 							style={
-								!isButtonEnabled ? styles.disableTxt : styles.attendanceTxt
+								item.end_exam || moment().isSame(itemDate, 'day') && !moment().isBetween(startTime, endTime, null, '[]')  ? styles.disableTxt : styles.attendanceTxt
 							}>
 							{localStrings.dashBoard.startExam}
 						</Text>
@@ -231,10 +233,7 @@ DATE_FORMAT.YYYY_MM_DD_HH_MM
 								width={normalize(38)}
 							/>
 						) : (
-							<Image
-								source={{uri: profileUrl}}
-								style={styles.profileImage}
-							/>
+							<Image source={{uri: profileUrl}} style={styles.profileImage} />
 						)}
 					</TouchableOpacity>
 				</View>

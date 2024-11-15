@@ -1,7 +1,8 @@
-import {COLORS} from "@shared/theme/colors";
-import {FONT_FAMILY} from "@shared/theme/fontFamily";
-import {normalize} from "@utils/ResponsiveDimension";
-import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from "react-native";
+import { COLORS } from "@shared/theme/colors";
+import { FONT_FAMILY } from "@shared/theme/fontFamily";
+import { normalize } from "@utils/ResponsiveDimension";
+import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from "react-native";
+import { DropDownPickerProps } from "react-native-dropdown-picker";
 
 interface Styles {
 	conatiner: ViewStyle;
@@ -28,8 +29,10 @@ interface Styles {
 	logoutTxt: TextStyle;
 	profileIconContainer: ViewStyle;
 	loaderContainer: ViewStyle;
-	errorTxt:TextStyle;
-	profileImg:ImageStyle
+	errorTxt: TextStyle;
+	profileImg: ImageStyle;
+	dropDown: ViewStyle;
+	dropDownContainer:ViewStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -43,11 +46,11 @@ const styles = StyleSheet.create<Styles>({
 	headerContainer: {
 		flexDirection: "row",
 		alignItems: "center",
-		marginTop:normalize(20)
+		marginTop: normalize(20)
 	},
 	scrollContainer: {
-		paddingBottom: normalize(80),
-		paddingHorizontal: normalize(10)
+
+		paddingHorizontal: normalize(10),
 	},
 	titleTxt: {
 		fontSize: normalize(20),
@@ -67,7 +70,7 @@ const styles = StyleSheet.create<Styles>({
 	},
 	userContainer: {
 		marginLeft: normalize(20),
-		width:'75%'
+		width: '75%'
 	},
 	userNameTxt: {
 		fontSize: normalize(22),
@@ -95,10 +98,10 @@ const styles = StyleSheet.create<Styles>({
 		padding: normalize(10)
 	},
 	userMainTxt: {
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
 		fontSize: normalize(16),
 		color: COLORS.BLACK,
-		
+
 	},
 	userDetailTxt: {
 		fontSize: normalize(13),
@@ -110,7 +113,7 @@ const styles = StyleSheet.create<Styles>({
 		backgroundColor: COLORS.WHITE,
 		marginTop: normalize(10),
 		padding: normalize(10),
-		borderRadius: normalize(10)
+		borderRadius: normalize(10),
 	},
 	aboutMeTxt: {
 		fontSize: normalize(16),
@@ -133,7 +136,7 @@ const styles = StyleSheet.create<Styles>({
 		justifyContent: "center",
 		alignItems: "center",
 		borderRadius: normalize(5),
-		marginTop:normalize(10)
+		marginTop: normalize(10)
 	},
 	logoutTxt: {
 		fontSize: normalize(20),
@@ -161,6 +164,17 @@ const styles = StyleSheet.create<Styles>({
 		color: COLORS.RED20,
 		textAlign: "center"
 	},
-	profileImg:{height: normalize(76), width: normalize(76), borderRadius: normalize(38)}
+	dropDown: {
+		borderColor: COLORS.GRAY,
+		borderRadius: normalize(5)
+	},
+	dropDownContainer:{
+		marginTop:normalize(10)
+	},
+	profileImg: {
+		height: normalize(76),
+		width: normalize(76),
+		borderRadius: normalize(38)
+	}
 });
 export default styles;

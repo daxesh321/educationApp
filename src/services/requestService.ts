@@ -39,8 +39,10 @@ axios.interceptors.request.use(
 		if (loginToken) {
 			config.headers.Authorization = `Bearer ${loginToken.accessToken}`;
 		}
-
-		dispatch(getRequestShowLoader());
+		if(!config.url?.includes('update-take-attendance'))
+		{
+			dispatch(getRequestShowLoader());
+		}
 		return config;
 	},
 	error => {
@@ -103,6 +105,8 @@ const callServiceApi = <T>(
 	url: string,
 	request: AxiosRequestConfig
 ): Promise<T> => {
+	console.log('url==>',url)
+	console.log('request==>',request)
 	return new Promise((resolve, reject) => {
 		fetchAxios<T>(url, request)
 			.then(response => {

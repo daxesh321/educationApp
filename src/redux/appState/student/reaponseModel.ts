@@ -28,6 +28,14 @@ export interface StudentTimeTableResponse {
 					city_id: string;
 				};
 			};
+			student_attendances: [
+				{
+					is_present: boolean;
+					student: {
+						studentName:string;
+					};
+				}
+			];
 			course_modules_topic: [
 				{
 					courseDetails: [];
@@ -55,6 +63,28 @@ export interface StudentTimeTableResponse {
 	];
 }
 
+export interface StudentMarkResponse {
+	status: boolean;
+	code: number;
+	message: string;
+	result: [
+		{
+			studentExamResultId:  string;
+			timetableId:  string;
+			studentId:  string;
+			resultStatus:  string;
+			marks: 0;
+			type: string;
+			date:  string;
+			courseModuleName:  string;
+			courseModuleId:  string;
+			courseName:  string;
+			courseId:  string;
+			facultyName:  string;
+			userId:  string;
+		}
+	];
+}
 export interface StudentProfileResponse {
 	status: boolean;
 	code: number;

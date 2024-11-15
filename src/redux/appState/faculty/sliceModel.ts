@@ -56,6 +56,23 @@ export interface FacultyTimeTableDataState {
 export interface FacultyAttendanceListDataState {
 	status: boolean;
 	code: number;
+	message: string;	
+	result: {
+		studentList: [
+			{
+				studentId: string;
+				studentName: string;
+			}
+		];
+		takeAttendance:boolean;
+		timetableIds: Array<string>;
+	};
+}
+
+
+export interface FacultyAttendanceUpdateListDataState {
+	status: boolean;
+	code: number;
 	message: string;
 	result: {
 		studentList: [

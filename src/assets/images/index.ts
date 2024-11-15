@@ -7,5 +7,6 @@ export const Asset = {
 	AVATAR: require("@assets/images/avatar.png"),
 	PRIVACY_LOCK: require("@assets/images/privacyLock.png"),
 	BRANCH_ICON: require("@assets/images/branch.png"),
-	VIDEO_THUMB_NAIL_ICON:require("@assets/images/videoThumbnail.jpg")
+	VIDEO_THUMB_NAIL_ICON:require("@assets/images/videoThumbnail.jpg"),
+	APP_LOGO:require("@assets/images/appLogo.png")
 };

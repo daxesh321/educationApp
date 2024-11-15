@@ -6,6 +6,7 @@ export const API_URL = {
 	VERIFY_EMAIL: `${BASE_URL}auth/signin-email`,
 	FORGOT_PASSWORD: `${BASE_URL}auth/forgot-password`,
 	FACULTY_TIME_TABLE: `${BASE_URL}faculty-timetable/`,
+	FACULTY_BILLING_DATA: `${BASE_URL}faculty/`,
 	FACULTY_ATTENDANCE_LIST:`${BASE_URL}faculty/attendance-list/`,
 	FACULTY_DETAILS:`${BASE_URL}faculty/details/`,
 	STUDENT_TIME_TABLE_DETAILS:`${BASE_URL}student/`,
@@ -27,7 +28,9 @@ export const API_URL = {
 	GET_STUDENT_PROFILE_PHOTO:`${BASE_URL}student/`,
 	GET_FACULTY_PROFILE_PHOTO:`${BASE_URL}faculty/`,
 	FACULTY_TAKE_ATTENDANCE:`${BASE_URL}faculty/take-attendance`,
+	FACULTY_UPDATE_ATTENDANCE:`${BASE_URL}faculty/update-take-attendance/`,
 	HANDLE_RAZORPAY_PAYMNET_CALL_BACK:`${BASE_URL}student/payment-callback`,
 	ADMIN_DASHBAORD_DATA:`${BASE_URL}dashboard/count`,
 	HANDLE_STUDENT_ONLINE_EXAM:`${BASE_URL}end-exam`,
+	GET_STUDENT_MARKS:`${BASE_URL}student/exam-result/`,
 };

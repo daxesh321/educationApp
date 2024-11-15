@@ -96,8 +96,8 @@ android {
         applicationId "com.accquaint"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 2
-        versionName "1.0.1"
+        versionCode 5
+        versionName "1.0.3"
         resValue 'string', 'build_config_package','com.accquaint'
         flavorDimensions "default"
         vectorDrawables.useSupportLibrary = true

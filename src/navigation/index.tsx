@@ -23,6 +23,7 @@ import McqExam from "@screens/mcqsExam";
 import OnlineMcqExam from "@screens/onlineExam";
 import Attendance from "@screens/attendance";
 import StudentAcademicDetails from "@screens/studentAcademicDetails";
+import StudentMarkDetails from "@screens/studentMarkDetails"
 import StudentWorkExperience from "@screens/studentWorkExperience";
 import CourseDetails from "@screens/courseDetails";
 import DocumentOpen from "@screens/documentOpen";
@@ -30,7 +31,7 @@ import TopicVideo from "@screens/topicsVideo";
 
 export type RootStackParamList = {
 	LoginOtp: undefined;
-	VerifyOtp: {mobileNo: string};
+	VerifyOtp: {emailId: string};
 	Login: undefined;
 	ForgotPassword: undefined;
 	Dashboard: undefined;
@@ -39,17 +40,23 @@ export type RootStackParamList = {
 	AdminDashboard: undefined;
 	FacultyDashboard: undefined;
 	StudentDashboard: undefined;
-	StudentProfile:undefined;
-	FacultyProfile:undefined;
-	Course:undefined;
-	McqExam:undefined;
-	OnlineMcqExam:undefined;
-	Attendance:undefined
-	StudentAcademicDetails:undefined;
-	StudentWorkExperience:undefined;
-	CourseDetails:undefined;
-	DocumentOpen:undefined;
-	TopicVideo:undefined
+	StudentProfile: undefined;
+	FacultyProfile: undefined;
+	Course: undefined;
+	McqExam: {title: string};
+	OnlineMcqExam: {currentTime: string; endTime: string; title: string};
+	Attendance: {
+		timetableId: string;
+	};
+	StudentAcademicDetails: undefined;
+	StudentWorkExperience: undefined;
+	CourseDetails: undefined;
+	DocumentOpen: {
+		documentName: string;
+		shortId: string;
+	};
+	TopicVideo: undefined;
+	StudentMarkDetails:undefined
 };
 
 const Stack = createStackNavigator<RootStackParamList>();
@@ -102,28 +109,19 @@ const Navigation = () => {
 					name={SCREENS.FACULTY_PROFILE}
 					component={FacultyProfile}
 				/>
-				<Stack.Screen
-					name={SCREENS.COURSE}
-					component={Course}
-				/>
+				<Stack.Screen name={SCREENS.COURSE} component={Course} />
 
-				<Stack.Screen
-					name={SCREENS.MCQ_EXAM}
-					component={McqExam}
-				/>
+				<Stack.Screen name={SCREENS.MCQ_EXAM} component={McqExam} />
 				<Stack.Screen
 					name={SCREENS.ONLINE_MCQ_EXAM}
 					component={OnlineMcqExam}
 				/>
-					<Stack.Screen
-					name={SCREENS.ATTENDANCE_SCREEN}
-					component={Attendance}
-				/>
+				<Stack.Screen name={SCREENS.ATTENDANCE_SCREEN} component={Attendance} />
 				<Stack.Screen
 					name={SCREENS.STUNDET_DETAILS}
 					component={StudentAcademicDetails}
 				/>
-<Stack.Screen
+				<Stack.Screen
 					name={SCREENS.STUDENT_WORK_EXPERIENCE}
 					component={StudentWorkExperience}
 				/>
@@ -131,14 +129,9 @@ const Navigation = () => {
 					name={SCREENS.STUDENT_COURSE_DETAILS}
 					component={CourseDetails}
 				/>
-					<Stack.Screen
-					name={SCREENS.DOCUMENT_OPEN}
-					component={DocumentOpen}
-				/>
-				<Stack.Screen
-					name={SCREENS.TOPIC_VIDEO}
-					component={TopicVideo}
-				/>
+				<Stack.Screen name={SCREENS.DOCUMENT_OPEN} component={DocumentOpen} />
+				<Stack.Screen name={SCREENS.TOPIC_VIDEO} component={TopicVideo} />
+				<Stack.Screen name={SCREENS.STUDENT_MARK_DETAILS} component={StudentMarkDetails} />
 			</Stack.Navigator>
 		</NavigationContainer>
 	);

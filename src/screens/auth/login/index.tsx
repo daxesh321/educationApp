@@ -65,7 +65,7 @@ const Login: React.FC<LoginProps> = () => {
 				<WelcomeBack />
 				<CustomTextInput
 					onBlur={handleBlur(FORMIK_INITIAL_KEY.EMAIL)}
-					onChangeText={handleChange(FORMIK_INITIAL_KEY.EMAIL)}
+					onChangeText={(text) => handleChange(FORMIK_INITIAL_KEY.EMAIL)(text.trim())}
 					value={values.email}
 					svgIcon={
 						<SvgIcons.EMAIL height={normalize(20)} width={normalize(20)} />
@@ -77,7 +77,7 @@ const Login: React.FC<LoginProps> = () => {
 				<CustomTextInput
 					onBlur={handleBlur(FORMIK_INITIAL_KEY.PASSWORD)}
 					isEyeIconVisible
-					onChangeText={handleChange(FORMIK_INITIAL_KEY.PASSWORD)}
+					onChangeText={(text) => handleChange(FORMIK_INITIAL_KEY.PASSWORD)(text.trim())}
 					value={values.password}
 					svgIcon={
 						<SvgIcons.PASSWORD height={normalize(20)} width={normalize(20)} />

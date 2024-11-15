@@ -7,15 +7,22 @@ import {normalize} from "@utils/ResponsiveDimension";
 import localStrings from "@shared/localization";
 import {useDispatch, useSelector} from "react-redux";
 import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
-import {getFacultyDetailsRequest} from "@redux/appState/faculty/slice";
+import {
+	getFacultyBillingRequest,
+	getFacultyDetailsRequest
+} from "@redux/appState/faculty/slice";
 import {RootState} from "@redux/configureStore";
-import moment from "moment";
 import {requestUserLogout} from "@redux/appState/auth/slice";
 import {
 	getProfileImageUrlRequest,
 	uploadProfileImageRequest
 } from "@redux/appState/user/slice";
+import DropDownPicker from "react-native-dropdown-picker";
 import UploadProfileImage from "@shared/components/uploadProfileImage";
+import { COLORS } from "@shared/theme/colors";
+import moment from "moment";
+import { monthOptionsList } from "@shared/constant";
+
 
 const BankDetailsComponent = ({title}: {title: string}) => {
 	return <Text style={styles.userDetailTxt}>{title}</Text>;
@@ -30,15 +37,29 @@ const FacultyProfile = () => {
 		(state: RootState) =>
 			state.userSlice.getProfileImageUrl?.result?.userPhotoUrl
 	);
+
+	const facultyBillingData = useSelector(
+		(state: RootState) =>
+			state?.facultySlice?.facultyBillingData?.result?.timeTable || []
+	);
 	const [profileVisible, setProfileVisible] = useState(false);
 	const [profileImage, setProfileImage] = useState(profileUrl);
-	useEffect(() => {
-		dispatch(getFacultyDetailsRequest());
-	}, []);
+	const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
+	const [selectedYear, setSelectedYear] = useState<number>(
+		new Date().getFullYear()
+	);
+	const [monthlyData, setMonthlyData] = useState({
+		totalLectures: 0,
+		totalHours: 0,
+		totalAmount: 0
+	});
+	const [open, setOpen] = useState(false);
+	const [monthOptions, setMonthOptions] = useState(monthOptionsList);
 
 	useEffect(() => {
+		dispatch(getFacultyDetailsRequest());
 		dispatch(getProfileImageUrlRequest());
-	}, [profileImage]);
+	}, [dispatch]);
 
 	useEffect(() => {
 		if (profileUrl) {
@@ -51,10 +72,37 @@ const FacultyProfile = () => {
 		setProfileImage(imagePath);
 		dispatch(uploadProfileImageRequest({imagePath}));
 	};
+
+	const handleMonthChange = (value: string | null) => {
+		setSelectedMonth(value);
+		if (value) {
+			const data = {
+				month: value,
+				year: selectedYear
+			};
+			dispatch(getFacultyBillingRequest(data));
+			setMonthlyData({
+				totalLectures: 0,
+				totalHours: 0,
+				totalAmount: 0
+			});
+		}
+	};
+
+	useEffect(() => {
+		// Update monthly data when facultyBillingData is available
+		if (facultyBillingData && facultyBillingData.length > 0) {
+			const billingInfo = facultyBillingData[0]; // Assume we're dealing with one month at a time
+			setMonthlyData({
+				totalLectures: billingInfo.lectureCount,
+				totalHours: billingInfo.totalHours,
+				totalAmount: billingInfo.totalAmount
+			});
+		}
+	}, [facultyBillingData]);
 	const billingDate = moment(
 		FacultyDetailsData?.faculty_billings[0]?.billingDate
 	).format("DD/MM/YYYY");
-
 	return (
 		<SafeAreaView style={styles.conatiner}>
 			<AppPlaceholderIcon />
@@ -73,8 +121,13 @@ const FacultyProfile = () => {
 									width={normalize(76)}
 								/>
 							)}
-							<TouchableOpacity style={styles.editIconContainer} onPress={() => setProfileVisible(true)}>
-								<SvgIcons.EDIT_ICON height={normalize(20)} width={normalize(20)}/>
+							<TouchableOpacity
+								style={styles.editIconContainer}
+								onPress={() => setProfileVisible(true)}>
+								<SvgIcons.EDIT_ICON
+									height={normalize(20)}
+									width={normalize(20)}
+								/>
 							</TouchableOpacity>
 						</TouchableOpacity>
 
@@ -95,8 +148,12 @@ const FacultyProfile = () => {
 					<Text style={styles.logoutTxt}>{localStrings.profile.logOut}</Text>
 				</TouchableOpacity>
 			</View>
+
 			<ScrollView
-				contentContainerStyle={styles.scrollContainer}
+				contentContainerStyle={[
+					styles.scrollContainer,
+					{paddingBottom:  normalize(300)}
+				]}
 				style={styles.userDetailsContainer}
 				showsVerticalScrollIndicator={false}>
 				<View style={styles.userPersonalDetailsContainer}>
@@ -110,28 +167,24 @@ const FacultyProfile = () => {
 					</View>
 					<View style={styles.userDetailsSubContainer}>
 						<Text style={styles.userMainTxt}>
-						₹{FacultyDetailsData?.totalBillingAmount}
+							₹{FacultyDetailsData?.totalBillingAmount}
 						</Text>
 						<Text style={styles.userDetailTxt}>
-						{localStrings.profile.totalEarnings}
+							{localStrings.profile.totalEarnings}
 						</Text>
 					</View>
 				</View>
+
 				<View style={styles.userEmailDetailsContainer}>
 					<Text style={styles.userMainTxt}>
 						{FacultyDetailsData?.userEmail}
 					</Text>
 					<Text style={styles.userDetailTxt}>{localStrings.profile.email}</Text>
 				</View>
-				<View style={styles.userEmailDetailsContainer}>
-					<Text style={styles.aboutMeTxt}>
-						{FacultyDetailsData?.facultyAbout}
-					</Text>
-					<Text style={styles.userDetailTxt}>
-						{localStrings.profile.aboutMe}
-					</Text>
-				</View>
-				
+
+
+
+
 				{FacultyDetailsData?.faculty_billings?.length > 0 && (
   <View style={styles.userEmailDetailsContainer}>
     <Text style={styles.userMainTxt}>
@@ -157,14 +210,57 @@ const FacultyProfile = () => {
 					<BankDetailsComponent title={FacultyDetailsData?.ifscCode} />
 					<BankDetailsComponent title={FacultyDetailsData?.branchName} />
 				</View>
-				<UploadProfileImage
-					getProfileImagePath={handleProfileImageChange}
-					onPressOutside={() => setProfileVisible(false)}
-					visible={profileVisible}
-					onClosePress={() => setProfileVisible(false)}
+
+				{/* Month Dropdown */}
+				<DropDownPicker
+					open={open}
+					value={selectedMonth}
+					items={monthOptions}
+					setOpen={setOpen}
+					setValue={setSelectedMonth}
+					setItems={setMonthOptions}
+					onChangeValue={handleMonthChange}
+					placeholder="Select a month"
+					style={styles.dropDown}
+					containerStyle={styles.dropDownContainer}
+					onOpen={() => {
+						setOpen(true);
+					}}
+					onClose={() => {
+						setOpen(false);
+					}}
 				/>
+
+
+
+{selectedMonth && ( 
+    (monthlyData.totalLectures > 0 || monthlyData.totalHours > 0 || monthlyData.totalAmount > 0) ? (
+        <View style={styles.userEmailDetailsContainer}>
+            <Text style={styles.userMainTxt}>
+			{localStrings.profile.totalLectures} {monthlyData.totalLectures}
+            </Text>
+            <Text style={styles.userMainTxt}>
+			{localStrings.profile.totalHours} {monthlyData.totalHours}
+            </Text>
+            <Text style={styles.userMainTxt}>
+			{localStrings.profile.totalAmount} ₹{monthlyData.totalAmount}
+            </Text>
+        </View>
+    ) : (
+        <Text style={[styles.userMainTxt,{marginTop:10,color:COLORS.PRIMARY_COLOR}]}>
+         {localStrings.profile.thereIsNoDataForThisMonth}
+        </Text>
+    )
+)}
 			</ScrollView>
+			<UploadProfileImage
+				getProfileImagePath={handleProfileImageChange}
+				onPressOutside={() => setProfileVisible(false)}
+				visible={profileVisible}
+				onClosePress={() => setProfileVisible(false)}
+			/>
 		</SafeAreaView>
 	);
 };
+
 export default memo(FacultyProfile);

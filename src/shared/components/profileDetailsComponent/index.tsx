@@ -22,6 +22,9 @@ interface ProfileDetailsComponentProps {
 	additionalKey?: boolean;
 	isEditIcon?: boolean;
 	onPressEdit?: () => void;
+	result?: boolean;
+	key6?: string;
+	value6?: string;
 }
 
 const ProfileDetailsComponent: React.FC<ProfileDetailsComponentProps> = ({
@@ -41,7 +44,10 @@ const ProfileDetailsComponent: React.FC<ProfileDetailsComponentProps> = ({
 	value5,
 	isEditIcon,
 	additionalKey,
-	onPressEdit
+	onPressEdit,
+	key6,
+	value6,
+	result
 }) => {
 	return (
 		<View style={styles.conatiner}>
@@ -82,6 +88,13 @@ const ProfileDetailsComponent: React.FC<ProfileDetailsComponentProps> = ({
 					<Text style={styles.valueTxt}>{value5}</Text>
 				</View>
 			)}
+				{result && (
+				<View style={styles.detailsContainer}>
+					<Text style={styles.nameTxt}>{key6}</Text>
+					<Text style={styles.valueTxt}>{value6}</Text>
+				</View>
+			)}
+			
 		</View>
 	);
 };

@@ -1,4 +1,4 @@
-import React, {useEffect} from "react";
+import React, {memo, useEffect} from "react";
 import {TouchableOpacity, View} from "react-native";
 import styles from "./styles";
 import {SafeAreaView} from "react-native-safe-area-context";
@@ -7,16 +7,14 @@ import Orientation from "react-native-orientation-locker";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import {normalize} from "@utils/ResponsiveDimension";
 import NavigatorService from "@navigation/navigationService";
-import { RouteProp } from "@react-navigation/native";
 import { useSelector } from "react-redux";
 import { RootState } from "@redux/configureStore";
 
 
 type TopicVideoProps = {
-  route: RouteProp<{ params: { videoUrl: string } }>;
 };
 
-const TopicVideo: React.FC<TopicVideoProps> = (props) => {
+const TopicVideo: React.FC<TopicVideoProps> = () => {
   
   const videoUrl = useSelector(
     (state: RootState) => state?.studentSlice?.topicVideoUrlData?.result?.s3Url
@@ -50,4 +48,4 @@ const TopicVideo: React.FC<TopicVideoProps> = (props) => {
       </SafeAreaView>
     );
   };
-export default TopicVideo;
+export default memo(TopicVideo);

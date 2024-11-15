@@ -18,8 +18,9 @@ import ListEmptyContainer from "@shared/components/listEmptyContainer";
 import {SvgIcons} from "@assets/svg/svgIcons";
 import {normalize} from "@utils/ResponsiveDimension";
 import {COLORS} from "@shared/theme/colors";
-import {DATE_FORMAT, REG_X, TIME_FORMAT} from "@shared/constant/appConfig";
+import {REG_X, TIME_FORMAT} from "@shared/constant/appConfig";
 import {convertToHHMMSS, optionLabels} from "@utils/index";
+import { BackHandler, Alert, AppState } from 'react-native';
 
 interface Option {
 	option: string;
@@ -47,6 +48,11 @@ const OnlineMcqExam = (props: {
 		(state: RootState) =>
 			state.studentSlice.studentOnlineExamListData.result.remainingTime
 	);
+	const result = useSelector(
+		(state: RootState) =>
+			state.studentSlice.studentOnlineExamListData.result
+	)
+	
 	const questionsData = useSelector(
 		(state: RootState) =>
 			state.studentSlice.studentOnlineExamListData.result.studentExamList || []
@@ -58,6 +64,9 @@ const OnlineMcqExam = (props: {
 	const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 	const [selectedOption, setSelectedOption] = useState<Option | null>(null);
 	const [showModal, setShowModal] = useState(false);
+	const [selectedAnswers, setSelectedAnswers] = useState<{
+		[questionId: string]: Option | null;
+	}>({});
 	const TOTAL_QUESTIONS = questionsData.length;
 	const intervalRef = useRef<NodeJS.Timeout | null>(null);
 	const dispatch = useDispatch();
@@ -84,9 +93,8 @@ const OnlineMcqExam = (props: {
 			timetableId: currentQuestion?.student_online_exam_paper_id,
 			remainingTime: timeInSeconds,
 			answerTime: formattedTimeSpent,
-			answer: selectedOption ? selectedOption.option : ""
+			answer: selectedOption ? selectedOption.option.toString() : ""
 		};
-
 		dispatch(getStudentOnlineExamSubmitRequest(answerLog));
 
 		if (currentQuestionIndex < questionsData.length - 1) {
@@ -100,24 +108,66 @@ const OnlineMcqExam = (props: {
 	const handleEndExam = () => {
 		const currentQuestion = questionsData[currentQuestionIndex];
 		const formattedTimeSpent = moment().format(TIME_FORMAT.HHMM_AM_PM);
+		const anserTime = moment(total_Time).format(TIME_FORMAT.HHMM_AM_PM);
 		const answerLog = {
-			lectureExamId: currentQuestion?.student_online_exam_paper_id,
-			startTime: formattedTimeSpent,
-			answer: selectedOption ? selectedOption.option : ""
+			timetableId: currentQuestion?.student_online_exam_paper_id,
+			remainingTime: formattedTimeSpent,
+			answer: selectedOption ? selectedOption.option.toString() : '',
+			answerTime: anserTime
 		};
 		dispatch(getStudentOnlineExamSubmitRequest(answerLog));
 		clearInterval(intervalRef.current!);
 		setShowModal(true);
 	};
 
+	useEffect(() => {
+		// Listen for the hardware back button
+		const backAction = () => {
+		  Alert.alert(
+			localStrings.onlineExam.holdOn,
+			localStrings.onlineExam.areYouSureYouWantToExit,
+			[
+			  {
+				text: localStrings.onlineExam.cancel,
+				onPress: () => null,
+				style: "cancel"
+			  },
+			  { text: localStrings.onlineExam.yes, onPress: () => handleEndExam(),style:"destructive" }
+			]
+		  );
+		  return true;
+		};
+	
+		const backHandler = BackHandler.addEventListener(
+		  "hardwareBackPress",
+		  backAction
+		);
+	
+		// Listen for the app state change
+		const handleAppStateChange = (nextAppState: any) => {
+		  if (nextAppState === "background") {
+			handleEndExam()
+		  }
+		};
+	
+		const appStateListener = AppState.addEventListener("change", handleAppStateChange);
+	
+		// Cleanup listeners on component unmount
+		return () => {
+		  backHandler.remove();
+		  appStateListener.remove();
+		};
+	  }, []);
+	
+
 	const handleBackToDashboard = () => {
 		const currentQuestion = questionsData[currentQuestionIndex];
 		if (currentQuestion) {
 			const req = {
-				timetableId: questionsData[currentQuestionIndex].timetableId,
+				timetableId: currentQuestion?.timetableId,
 				endExam: true
 			};
-			dispatch(setOnlineStudnetEndExamRequest(req));
+		dispatch(setOnlineStudnetEndExamRequest(req));
 		}
 		NavigatorService.back();
 		setShowModal(false);
@@ -132,7 +182,14 @@ const OnlineMcqExam = (props: {
 
 	const handleOptionSelect = (option: Option) => {
 		setSelectedOption(option);
+		// Store selected answer for the current question
+		const currentQuestion = questionsData[currentQuestionIndex];
+		setSelectedAnswers(prev => ({
+			...prev,
+			[currentQuestion.student_online_exam_paper_id]: option
+		}));
 	};
+
 
 	const renderItem = ({item}: {item: Question}) => {
 		const formattedQuestion = item?.question
@@ -144,6 +201,7 @@ const OnlineMcqExam = (props: {
 			{option: item?.option3, correct: item?.option3 === item?.answer},
 			{option: item?.option4, correct: item?.option4 === item?.answer}
 		];
+		const previousSelectedOption = selectedAnswers[item.student_online_exam_paper_id];
 
 		return (
 			<View style={styles.renderContainer}>
@@ -158,8 +216,8 @@ const OnlineMcqExam = (props: {
 							<Text style={styles.optionIndexTxt}>{optionLabels[index]}</Text>
 							<View
 								style={
-									selectedOption && option.option === selectedOption.option
-										? styles.seletedOptionsContainer
+									previousSelectedOption && option.option === previousSelectedOption.option
+										? [styles.OptionsContainer, {backgroundColor: COLORS.PRIMARY_COLOR}]
 										: styles.OptionsContainer
 								}>
 								<Text style={styles.optionsTxt}>{option?.option}</Text>

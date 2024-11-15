@@ -31,10 +31,10 @@ interface Option {
   correct: boolean; // Indicates if the option is the correct answer
 }
 
-const McqExam = (props: { route: { params: { title: string } } })=> {
-    const title = props.route.params.title
+const McqExam = (props: { route: { params: { title: string } } }) => {
+  const title = props.route.params.title;
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
-  const [selectedOption, setSelectedOption] = useState<string | null>(null);
+  const [selectedOptions, setSelectedOptions] = useState<Array<string | null>>(Array(0).fill(null)); // Track selected options for each question
   const [correct, setCorrect] = useState(0);
   const [wrong, setWrong] = useState(0);
   const [totalTime, setTotalTime] = useState(0); // Initialize with 0
@@ -48,7 +48,7 @@ const McqExam = (props: { route: { params: { title: string } } })=> {
       clearInterval(intervalRef?.current);
     }
     intervalRef.current = setInterval(() => {
-      setTotalTime(prevTotalTime => {
+      setTotalTime((prevTotalTime) => {
         if (prevTotalTime > 1) {
           return prevTotalTime - 1;
         } else {
@@ -62,19 +62,17 @@ const McqExam = (props: { route: { params: { title: string } } })=> {
 
   useEffect(() => {
     const backAction = () => {
-        setShowModal(true)
+      setShowModal(true);
       return true;
     };
 
     const backHandler = BackHandler.addEventListener(
-      'hardwareBackPress',
-      backAction,
+      "hardwareBackPress",
+      backAction
     );
 
     return () => backHandler.remove();
   }, []);
-
-
 
   useEffect(() => {
     startTimer();
@@ -88,9 +86,9 @@ const McqExam = (props: { route: { params: { title: string } } })=> {
   const handleNext = () => {
     if (!questions || questions.length === 0) return;
 
-    if (selectedOption !== null) {
+    if (selectedOptions[currentQuestionIndex] !== null) {
       const timeSpent = questionStartTime.current - totalTime;
-      setQuestionTimes(prevTimes =>
+      setQuestionTimes((prevTimes) =>
         prevTimes.map((time, index) =>
           index === currentQuestionIndex ? timeSpent : time
         )
@@ -99,32 +97,28 @@ const McqExam = (props: { route: { params: { title: string } } })=> {
     questionStartTime.current = totalTime;
 
     if (currentQuestionIndex < questions.length - 1) {
-      setSelectedOption(null);
-      setCurrentQuestionIndex(prevIndex => prevIndex + 1);
+      setCurrentQuestionIndex((prevIndex) => prevIndex + 1);
     } else {
       setShowModal(true);
     }
   };
 
-  const handleEndExam = () => {
-    clearInterval(intervalRef.current!);
-    setShowModal(true);
-  };
-
   const handlePrevious = () => {
-    setSelectedOption(null);
-    setCurrentQuestionIndex(prevIndex =>
+    setCurrentQuestionIndex((prevIndex) =>
       prevIndex > 0 ? prevIndex - 1 : prevIndex
     );
   };
 
   const handleOptionSelect = (option: string) => {
-    setSelectedOption(option);
+    const newSelectedOptions = [...selectedOptions];
+    newSelectedOptions[currentQuestionIndex] = option; // Track the selected option for the current question
+    setSelectedOptions(newSelectedOptions);
+
     const question = questions[currentQuestionIndex];
     if (option === question.answer) {
-      setCorrect(prev => prev + 1);
+      setCorrect((prev) => prev + 1);
     } else {
-      setWrong(prev => prev + 1);
+      setWrong((prev) => prev + 1);
     }
   };
 
@@ -136,39 +130,52 @@ const McqExam = (props: { route: { params: { title: string } } })=> {
       { option: item?.option3, correct: item?.option3 === item?.answer },
       { option: item?.option4, correct: item?.option4 === item?.answer },
     ];
-    const formattedQuestion = item?.question.replace(REG_X.REG_X_REMOVE_QUESTION_NUMBER_MCQ, '').trim();
+
+    const formattedQuestion = item?.question
+      .replace(REG_X.REG_X_REMOVE_QUESTION_NUMBER_MCQ, "")
+      .trim();
     return (
       <View style={styles.renderContainer}>
         <Text style={styles.questionTxt}>{formattedQuestion}</Text>
         <FlatList
           data={options}
-          renderItem={({ item: option, index }) => (
-            <TouchableOpacity
-              style={styles.optionContainer}
-              onPress={() => handleOptionSelect(option.option)}>
-              <Text style={styles.optionIndexTxt}>{optionLabels[index]}</Text>
-              <View
+          renderItem={({ item: option, index }) => {
+            const isSelected =
+              selectedOptions[currentQuestionIndex] === option.option; // Check if this option is selected
+            return (
+              <TouchableOpacity
                 style={[
-                  styles.OptionsContainer,
-                  selectedOption && option.option === selectedOption
-                    ? option?.correct
-                      ? styles.rightOptionsContainer
-                      : styles.wrongOptionsContainer
-                    : styles.OptionsContainer
-                ]}>
-                <Text style={styles.optionsTxt}>{option.option}</Text>
-                <TouchableOpacity style={styles.IconContainer}>
-                  {selectedOption &&
-                    option.option === selectedOption &&
-                    (option.correct ? (
-                      <SvgIcons.RIGHT_ICON height={20} width={20} />
-                    ) : (
-                      <SvgIcons.WRONG_ICON height={20} width={20} />
-                    ))}
-                </TouchableOpacity>
-              </View>
-            </TouchableOpacity>
-          )}
+                  styles.optionContainer,
+                  isSelected ? styles.selectedOptionContainer : {}, // Add pink background for selected option
+                ]}
+                onPress={() => handleOptionSelect(option.option)}
+              >
+                <Text style={styles.optionIndexTxt}>{optionLabels[index]}</Text>
+                <View
+                  style={[
+                    styles.OptionsContainer,
+                    selectedOptions[currentQuestionIndex] &&
+                    option.option === selectedOptions[currentQuestionIndex]
+                      ? option?.correct
+                        ? styles.rightOptionsContainer
+                        : styles.wrongOptionsContainer
+                      : styles.OptionsContainer,
+                  ]}
+                >
+                  <Text style={styles.optionsTxt}>{option.option}</Text>
+                  <TouchableOpacity style={styles.IconContainer}>
+                    {selectedOptions[currentQuestionIndex] &&
+                      option.option === selectedOptions[currentQuestionIndex] &&
+                      (option.correct ? (
+                        <SvgIcons.RIGHT_ICON height={20} width={20} />
+                      ) : (
+                        <SvgIcons.WRONG_ICON height={20} width={20} />
+                      ))}
+                  </TouchableOpacity>
+                </View>
+              </TouchableOpacity>
+            );
+          }}
           keyExtractor={(option, index) => index.toString()}
         />
       </View>
@@ -176,16 +183,24 @@ const McqExam = (props: { route: { params: { title: string } } })=> {
   };
 
   const questions = useSelector(
-    (state: RootState) => state?.studentSlice?.studentPracticeExamListData?.result
+    (state: RootState) =>
+      state?.studentSlice?.studentPracticeExamListData?.result
   ) as Question[];
-    
+
   // Set total time dynamically based on the number of questions
   useEffect(() => {
     if (questions && questions.length > 0) {
       setTotalTime(questions.length * 60); // 1 minute per question
       questionStartTime.current = questions.length * 60; // Initialize question start time
+      setSelectedOptions(Array(questions.length).fill(null)); // Initialize selectedOptions array with null
     }
   }, [questions]);
+  
+  const handleEndExam = () => {
+    clearInterval(intervalRef.current!);
+    setShowModal(true);
+  };
+
 
   return (
     <SafeAreaView style={styles.conatiner}>
@@ -203,9 +218,7 @@ const McqExam = (props: { route: { params: { title: string } } })=> {
       </View>
       <ScrollView style={styles.scrollContainer}>
         <View style={styles.detailsContainer}>
-          <Text style={styles.headerTxt}>
-            {title}
-          </Text>
+          <Text style={styles.headerTxt}>{title}</Text>
           <View style={styles.questionContainer}>
             <View style={styles.questionRoundContainer}>
               <Text style={styles.questionNumberTxt}>
@@ -232,34 +245,26 @@ const McqExam = (props: { route: { params: { title: string } } })=> {
       <View
         style={
           currentQuestionIndex > 0 ? styles.buttonContainer : styles.btnContiner
-        }>
+        }
+      >
         {currentQuestionIndex > 0 && (
           <CustomButton
-            title={localStrings.onlineExam.previous}
-            shadow={false}
+            title={localStrings.practiceExam.previous}
+            btnStyle={styles.nextBtn}
             txtStyle={styles.previousBtnTxt}
             onPress={handlePrevious}
-            btnStyle={styles.previousBtn}
           />
         )}
+
         <CustomButton
-          title={
-            currentQuestionIndex < questions.length - 1
-              ? localStrings.onlineExam.next
-              : localStrings.practiceExam.endPractice
-          }
+          title={currentQuestionIndex < questions.length - 1 ? "Next" : "Submit"}
+          btnStyle={styles.nextBtn}
           txtStyle={styles.nextBtnTxt}
-          onPress={
-            currentQuestionIndex < questions.length - 1 ? handleNext : handleEndExam
-          }
-          btnStyle={[
-            styles.nextBtn,
-            currentQuestionIndex === 0 ? styles.nextButton : null
-          ]}
+          onPress={handleNext}
         />
       </View>
-      {showModal && (
-        <ExamModel
+
+      <ExamModel
           visible={showModal}
           onPress={() => {
             NavigatorService.back();
@@ -267,7 +272,6 @@ const McqExam = (props: { route: { params: { title: string } } })=> {
           }}
           onClose={() => setShowModal(false)}
         />
-      )}
     </SafeAreaView>
   );
 };

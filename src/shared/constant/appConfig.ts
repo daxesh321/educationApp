@@ -2,7 +2,7 @@ import Config from "react-native-config";
 
 export const BASE_URL: string = Config.BASE_URL;
 export const RAZORPAY_KEY_ID: string = Config.RAZORPAY_KEY_ID;
-export const OTP_TIME = {MAXIMUM_OTP_TIME: 30};
+export const OTP_TIME = {MAXIMUM_OTP_TIME: 60};
 export const REG_X = {
 	ACCEPT_NUMERIC: /\D/g,
 	EMAIL: /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/,

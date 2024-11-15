@@ -16,6 +16,7 @@ interface Styles {
 	renderContainer: ViewStyle;
 	opationsMainContainer: ViewStyle;
 	optionContainer: ViewStyle;
+	selectedOptionContainer:ViewStyle;
 	optionIndexTxt: TextStyle;
 	OptionsContainer: ViewStyle;
 	rightOptionsContainer: ViewStyle;
@@ -99,6 +100,14 @@ const styles = StyleSheet.create<Styles>({
 		width: "100%",
 		justifyContent: "space-between"
 	},
+	selectedOptionContainer: {
+		flexDirection: "row",
+		padding: normalize(10),
+		alignItems: "center",
+		width: "100%",
+		justifyContent: "space-between",
+	},
+	
 	optionIndexTxt: {
 		fontSize: normalize(20),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,

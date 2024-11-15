@@ -23,7 +23,9 @@ import {
 	setOnlineStudnetEndExamResponse,
 	setOnlineStudnetEndExamError,
 	setStudentTopicVideoUrlResponse,
-	setStudentTopicVideoUrlError
+	setStudentTopicVideoUrlError,
+	setStudentMarkDataResponse,
+	setStudentMarkError
 } from "./slice";
 import {HTTPS_STATUS_CODE} from "@services/serverErrorCode";
 import {RootState} from "@redux/configureStore";
@@ -31,6 +33,7 @@ import {PayloadAction} from "@reduxjs/toolkit";
 import {
 	StudentCourseDetailsResponse,
 	StudentFeesHistoryDataResponse,
+	StudentMarkResponse,
 	StudentProfileResponse,
 	StudentTimeTableResponse
 } from "./reaponseModel";
@@ -52,7 +55,7 @@ function* getStudentTimeTableData(): Generator<object, void, any> {
 	try {
 		const studentId = yield select(
 			(state: RootState) => state.authSlice.userId
-		);
+		);	
 		const studentTimeTableResponse: StudentTimeTableResponse = yield call(
 			studentService.getStudentTimeTable,
 			{studentId}
@@ -87,6 +90,23 @@ function* getStudentCourseVideoUrlData(
 	}
 }
 
+function* getStudentMarksData(
+	action: PayloadAction<GetStudentTimeTablePayload>
+): Generator<object, void, any> {
+	const studentId = yield select((state: RootState) => state.authSlice.userId);
+	
+	try {
+		const studentMarksResponse: StudentMarkResponse = yield call(
+			studentService.getStudentMarks,
+			{studentId}
+		);		
+		if (studentMarksResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
+			yield put(setStudentMarkDataResponse(studentMarksResponse));
+		}
+	} catch (error) {		
+		yield put(setStudentMarkError(error));
+	}
+}
 
 function* getStudentDetailsData(
 	action: PayloadAction<GetStudentTimeTablePayload>
@@ -175,13 +195,13 @@ function* getStudentOnlineExamListData(
 			studentId: studentId,
 			timetableId: action.payload.timetableId,
 			startTime: getCurrentTime(TIME_FORMAT.HHMM_AM_PM)
-		};
+		};	
 		const studentOnlineExamListResponse: any = yield call(
 			studentService.getOnlineExamList,
 			reqObj
 		);
-		
-		
+
+
 		const obj = {
 			currentTime: moment(),
 			endTime: action.payload.endTime,
@@ -236,11 +256,11 @@ function* getStudentSubmitOnlinExamData(
     try {
         const reqObj = {
             remainingTime: action.payload.remainingTime, // Updated field
-            answerTime: action.payload.answerTime.toString(),
+            answerTime: action.payload.answerTime,
             answer: action.payload.answer,
 			timetableId: action.payload.timetableId 
         };
-
+		
         const studentOnlineSubmitExamResponse: any = yield call(
             studentService.getOnlineExamSubmit,
             reqObj
@@ -250,7 +270,7 @@ function* getStudentSubmitOnlinExamData(
                 setStudentOnlineExamSubmitResponse(studentOnlineSubmitExamResponse.result)
             );
         }
-    } catch (error) {
+    } catch (error) {		
         yield put(setStudentOnlineExamSubmitError(error));
     }
 }
@@ -312,16 +332,15 @@ function* handleRezorpayPaymentCallbackData(
 	}
 }
 
-
 function* handlestudnetOnlineExamData(
 	action: any
 ): Generator<object, void, any> {
 	try {
 	
 		const reqObj = {
-			timetableId: action.timetableId,
-			endExam: action.endExam,
-		};
+			timetableId: action.payload.timetableId,
+			endExam: action.payload.endExam,
+		};		
 		const studnetOnlineEndExamResponse: any = yield call(
 			studentService.handleStudentOnlineEndExam,
 			reqObj
@@ -330,7 +349,7 @@ function* handlestudnetOnlineExamData(
 			yield put(setOnlineStudnetEndExamResponse(studnetOnlineEndExamResponse));
 		
 		}
-	} catch (error) {
+	} catch (error) {		
 		yield put(setOnlineStudnetEndExamError(error));
 	}
 }
@@ -384,5 +403,8 @@ export function* watchGetStudent(): Generator<object, void, void> {
 		StudentActionTypes.CREATE_STUDENT_TOPIC_VIDEO_REQUEST,
 		getStudentCourseVideoUrlData
 	);
-	
+	yield takeLatest(
+		StudentActionTypes.GET_STUDENT_MARK_DATA_REQUEST,
+		getStudentMarksData
+	);
 }

@@ -14,7 +14,7 @@ export const LOGIN_INITIAL_VALUES = {
 Initial Values for LoginOTP Screen for mobile number login
 **/
 export const LOGIN_OTP_INITIAL_VALUES = {
-	mobileNo: ""
+	email: "",  
 };
 
 /* 
@@ -39,11 +39,11 @@ export const LOGIN_VALIDATION_SCHEME = yup.object().shape({
 Validation Schema for LoginOTP Screen for mobile number login
 **/
 export const LOGIN_OTP_VALIDATION_SCHEME = yup.object().shape({
-	mobileNo: yup
+	email: yup
 		.string()
 		.matches(
-			REG_X.ACCEPT_TEN_DIGIT_NUMBER,
-			localStrings.validationMessages.mobileNumberMustBeTenDigits
+			REG_X.EMAIL,
+			localStrings.validationMessages.enterCorrectEmailAddress
 		)
 });
 

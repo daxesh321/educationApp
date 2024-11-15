@@ -130,4 +130,15 @@ export const convertToHHMMSS = (seconds: number) => {
 	const duration = moment.duration(seconds, "seconds");
 	return moment.utc(duration.asMilliseconds()).format(TIME_FORMAT.HHMMSS);
 }
+
+export const formatCustomTime = (value:string,type:string)=>{
+
+	switch (type) {
+		case TIME_FORMAT.HHMM_AM_PM:
+			return moment(value, type)
+		default:
+			return ''
+	}
+
+}
 export const optionLabels = ["A", "B", "C", "D"];

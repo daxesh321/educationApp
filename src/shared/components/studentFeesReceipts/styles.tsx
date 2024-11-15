@@ -62,7 +62,8 @@ const styles = StyleSheet.create<Styles>({
 	},
 	dowloadTxt: {
 		fontSize: normalize(20),
-		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR
+		fontFamily: FONT_FAMILY.MONTSERRAT_REGULAR,
+		color:COLORS.WHITE
 	},
 	closeIconContainer: {
 		position: "absolute",

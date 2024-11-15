@@ -1,10 +1,9 @@
-import React, { useEffect, useState } from "react";
+import React, { memo, useEffect, useState } from "react";
 import { Text, TouchableOpacity, View, ActivityIndicator } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import Pdf from "react-native-pdf";
 import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 import styles from "./styles";
-import { downloadFile } from "@utils/index";
 import { SvgIcons } from "@assets/svg/svgIcons";
 import { normalize } from "@utils/ResponsiveDimension";
 import NavigatorService from "@navigation/navigationService";
@@ -13,7 +12,6 @@ import { Buffer } from "buffer";
 import { COLORS } from "@shared/theme/colors";
 
 interface RouteParams {
-  pdfUrl: string;
   documentName:string;
   shortId:string
 }
@@ -24,8 +22,8 @@ interface DocumentOpenProps {
   };
 }
 
-const DocumentOpen: React.FC<DocumentOpenProps> = ({ route }) => {
-  const {shortId,documentName}=route.params
+const DocumentOpen: React.FC<DocumentOpenProps> = (props) => {
+  const {shortId,documentName}= props?.route?.params;
   const pdfUrl = `${BASE_URL}course/module/topic/upload-doc/${shortId}`;
   const [pdfSource, setPdfSource] = useState<{ uri: string } | null>(null);
   const [loading, setLoading] = useState(true);
@@ -63,11 +61,7 @@ const DocumentOpen: React.FC<DocumentOpenProps> = ({ route }) => {
         <Text style={styles.headerTxt} numberOfLines={1}>
                     {documentName}
                 </Text>
-        <TouchableOpacity
-          style={styles.headerIconContainer}
-          onPress={() => downloadFile(pdfUrl,documentName)}>
-          <SvgIcons.DOWLOAD_ICON height={normalize(40)} width={normalize(40)} />
-        </TouchableOpacity>
+    
       </View>
 
       {loading ? (
@@ -83,4 +77,4 @@ const DocumentOpen: React.FC<DocumentOpenProps> = ({ route }) => {
   );
 };
 
-export default DocumentOpen;
+export default memo(DocumentOpen);

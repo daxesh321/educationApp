@@ -19,11 +19,15 @@ interface Styles {
 	eventCityTXt: TextStyle;
 	eventTimeContainer: ViewStyle;
 	lectureContainer: ViewStyle;
+	attendanceContainer: ViewStyle;
 	lectureTxt: TextStyle;
 	attendanceConatiner: ViewStyle;
-	disableContainer:ViewStyle
+	onlineExamContiner:ViewStyle;
+	presentAttendanceConatiner:ViewStyle;
+	absentAttendanceConatiner: ViewStyle;
+	disableContainer: ViewStyle;
 	attendanceTxt: TextStyle;
-	disableTxt:TextStyle;
+	disableTxt: TextStyle;
 	monthConatiner: ViewStyle;
 	monthNameTxt: TextStyle;
 	monthDateTxt: TextStyle;
@@ -44,7 +48,7 @@ interface Styles {
 	classroomTxt: TextStyle;
 	headerIconContainer: ViewStyle;
 	iconContainer: ViewStyle;
-	profileImage:ImageStyle
+	profileImage: ImageStyle;
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -122,7 +126,8 @@ const styles = StyleSheet.create<Styles>({
 	eventTimeContainer: {
 		justifyContent: "space-between",
 		alignItems: "center",
-		flexDirection: "row"
+		flexDirection: "row",
+		width: "90%",
 	},
 	lectureContainer: {
 		alignItems: "center",
@@ -139,12 +144,20 @@ const styles = StyleSheet.create<Styles>({
 	attendanceConatiner: {
 		justifyContent: "center",
 		alignItems: "center",
-		backgroundColor: COLORS.LIGHT_RED,
+		alignSelf:'center',
+		borderRadius: normalize(5),
+		flexDirection:'row',
+	},
+	onlineExamContiner:{
+		marginTop:normalize(10),
+		justifyContent: "center",
+		alignItems: "center",
+		backgroundColor: COLORS.PRIMARY_COLOR,
 		padding: normalize(10),
 		borderRadius: normalize(5),
-		marginTop: normalize(10)
+
 	},
-	disableContainer:{
+	disableContainer: {
 		justifyContent: "center",
 		alignItems: "center",
 		backgroundColor: COLORS.BORDER_COLOR10,
@@ -156,13 +169,13 @@ const styles = StyleSheet.create<Styles>({
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		fontSize: normalize(16),
 		padding: normalize(5),
-		color: COLORS.PRIMARY_COLOR
+		color: COLORS.WHITE
 	},
-	disableTxt:{
+	disableTxt: {
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		fontSize: normalize(16),
 		padding: normalize(5),
-		color: COLORS.WHITE
+		color: COLORS.BLACK
 	},
 	monthConatiner: {
 		margin: normalize(12),
@@ -254,7 +267,7 @@ const styles = StyleSheet.create<Styles>({
 		flexGrow: normalize(1)
 	},
 	profileIconContainer: {
-		alignSelf: "center",
+		alignSelf: "center"
 	},
 	profileIcon: {
 		height: normalize(38),
@@ -281,10 +294,30 @@ const styles = StyleSheet.create<Styles>({
 		alignItems: "center",
 		marginTop: normalize(10)
 	},
-	 profileImage:{
+	profileImage: {
 		height: normalize(38),
 		width: normalize(38),
 		borderRadius: normalize(19)
+	},
+	attendanceContainer: {
+		alignSelf: "flex-end",
+		justifyContent: "space-between",
+		alignItems: "center",
+		flexDirection: "row"
+	},
+	absentAttendanceConatiner:{
+		marginRight: normalize(10),
+		backgroundColor:COLORS.RED60 ,
+		alignItems: "center",
+		padding: normalize(4),
+		borderRadius: normalize(2)
+	},
+	presentAttendanceConatiner:{
+		marginRight: 10,
+		backgroundColor: COLORS.GREEN60,
+		alignItems: "center",
+		padding: normalize(4),
+		borderRadius: normalize(2)
 	}
 });
 export default styles;

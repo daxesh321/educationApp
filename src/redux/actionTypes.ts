@@ -29,9 +29,14 @@ enum FacultyActionTypes {
 	SET_FACULTY_TIMETABLE_DATA_RESPONSE = "faculty/setFacultyTimeTableDataResponse",
 	SET_FACULTY_TIMETABLE_ERROR = "faculty/setFacultyTimeTableError",
 
+	GET_FACULTY_BILLIMG_DATA_REQUEST = "faculty/getFacultyBillingRequest",
+	SET_FACULTY_BILLING_DATA_RESPONSE = "faculty/setFacultyTimeTableDataResponse",
+	SET_FACULTY_BILLING_ERROR = "faculty/setFacultyTimeTableError",
+
+
 	GET_FACULTY_ATTENDANCE_LIST_DATA_REQUEST = "faculty/getFacultyAttendanceListRequest",
-	SET_FACULTY_ATTENDANCE_LIST_DATA_RESPONSE = "faculty/setFacultyAttendanceListResponse",
-	SET_FACULTY_ATTENDANCE_LIST_ERROR = "faculty/setFacultyAttendanceListError",
+	SET_FACULTY_ATTENDANCE_LIST_DATA_RESPONSE = "faculty/setFacultyBillingDataResponse",
+	SET_FACULTY_ATTENDANCE_LIST_ERROR = "faculty/setFacultyBillingError",
 
 	GET_FACULTY_DETAILS_DATA_REQUEST = "faculty/getFacultyDetailsRequest",
 	SET_FACULTY_DETAILS_DATA_RESPONSE = "faculty/setFacultyDetailsResponse",
@@ -40,12 +45,21 @@ enum FacultyActionTypes {
 	GET_TAKE_ATTENDANCE_REQUEST = "faculty/getTakeAttendenceRequest",
 	SET_TAKE_ATTENDANCE_DATA_RESPONSE = "faculty/setTakeAttendanceResponse",
 	SET_TAKE_ATTENDANCE_DATA_ERROR = "faculty/setTakeAttendanceError",
+
+	UPDATE__ATTENDANCE_REQUEST = "faculty/getFacultyAttendanceUpdateListRequest",
+	SET_UPDATE_ATTENDANCE_DATA_RESPONSE = "faculty/setFacultyAttendanceUpdateListResponse",
+	SET_UPDATE_ATTENDANCE_DATA_ERROR = "faculty/setFacultyAttendanceUpdateListError",
 }
 
 enum StudentActionTypes{
 	GET_STUDENT_TIMETABLE_DATA_REQUEST = "student/getStudentTimeTableRequest",
 	SET_STUDENT_TIMETABLE_DATA_RESPONSE = "student/setStudentTimeTableDataResponse",
 	SET_STUDENT_TIMETABLE_ERROR = "student/setStudentTimeTableError",
+
+
+	GET_STUDENT_MARK_DATA_REQUEST = "student/getStudentMarkRequest",
+	SET_STUDENT_MARK_DATA_RESPONSE = "student/setStudentMarkDataResponse",
+	SET_STUDENT_MARK_ERROR = "student/ setStudentMarkError",
 
 	GET_STUDENT_DETAILS_DATA_REQUEST = "student/getStudentDetailsRequest",
 	SET_STUDENT_DETAILS_DATA_RESPONSE = "student/setStudentDetailsResponse",
@@ -83,6 +97,7 @@ enum StudentActionTypes{
 	GET_UPDATE_STUDENT_ACADEMIC_DETAILS_REQUEST = "student/updateStudentAcademicDetailsDataRequest",
 	SET_STUDENT_ACADEMIC_DETAILS_RESPONSE = "student/setStudentAcademicDetailsDataResponse",
 	SET_STUDENT_ACADEMIC_DETAILS_ERROR = "student/setStudentAcademicDetailsDataError",
+
 
 	SET_PAYMENT_CALLBACK_STUNDENT_REQUEST = "student/setPaymentCallbackStudentRequest",
 	SET_PAYMENT_CALLBACK_STUNDENT_RESPONSE = "student/setPaymentCallbackStudentResponse",

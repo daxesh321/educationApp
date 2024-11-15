@@ -60,6 +60,21 @@ const getStudentDetails = (payload: StudentTimeTablePayload) => {
 	});
 };
 
+const getStudentMarks = (payload: StudentTimeTablePayload) => {
+	return new Promise((resolve, reject) => {
+		const studentId = payload.studentId;
+		const request = {
+			method: REQUEST_METHOD.GET,
+			headers: requestHeader.applicationJsonWithoutToken()
+		};
+		const URL = `${API_URL.GET_STUDENT_MARKS}${studentId}`;
+		requestService
+			.callServiceApi(URL, request)
+			.then(response => resolve(response))
+			.catch(error => reject(error));
+	});
+};
+
 const getStudentCourseDetails = (payload: StudentTimeTablePayload) => {
 	return new Promise((resolve, reject) => {
 		const studentId = payload.studentId;	
@@ -248,5 +263,6 @@ export const studentService = {
 	createStudentFeesOrderId,
 	 handleRezorpayPaymentCallbackDetails,
 	handleStudentOnlineEndExam,
-	getStudentCourseVideoUrl
+	getStudentCourseVideoUrl,
+	getStudentMarks
 };

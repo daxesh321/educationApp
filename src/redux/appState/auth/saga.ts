@@ -35,7 +35,7 @@ import {PayloadAction} from "@reduxjs/toolkit";
 import {VerifyEmailState} from "./sliceModal";
 
 interface SendRequestOtpPayload {
-	mobileNo: string;
+	emailId: string;
 }
 interface VerifyRequestOtpPayload {
 	otp: string;
@@ -51,15 +51,15 @@ function* sendRequestOtp(
 	action: PayloadAction<SendRequestOtpPayload>
 ): Generator<object, void, RequestOtpResponse> {
 	try {
-		const mobileNo = action.payload.mobileNo;
+		const emailId = action.payload.emailId;
 		const sendOtpResponse: RequestOtpResponse = yield call(
 			authService.getSendOtp,
-			{mobileNo}
+			{emailId}
 		);
 
 		if (sendOtpResponse.code === HTTPS_STATUS_CODE.SUCCESS) {
 			yield call(NavigatorService.navigate, SCREENS.VERIFY_OTP_SCREEN, {
-				mobileNo
+				emailId
 			});
 			yield put(setSendOtpResponse(sendOtpResponse));
 		}

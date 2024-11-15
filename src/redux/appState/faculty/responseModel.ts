@@ -136,3 +136,39 @@ export interface TakeAttendanceDataResponse {
 	result: [];
 	status: boolean;
 }
+
+export interface FacultyBillingDataResponse {
+	status: boolean;
+	code: number;
+	message: string;
+	result: {
+		facultyInfo: {
+			userName: string;
+			userPhoto: null;
+			userEmail:string;
+		};
+		timeTable: [
+			{
+				month: string | null;
+				totalHours: number;
+				totalAmount: number;
+				lectureCount: number;
+				lectureTimeTableId:string;
+				branchClassroomId:string;
+				batchId: string;
+				type: string;
+				date: string;
+				moduleId: string;
+				moduleName: string;
+				courseName: string;
+				courseId: string;
+				branchId: string;
+				branchName:string;
+				amount: number;
+				facultyName: string;
+				isPaid: boolean;
+				totalAmountForMonth: number;
+			}
+		];
+	};
+}
