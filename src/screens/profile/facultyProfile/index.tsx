@@ -42,6 +42,14 @@ const FacultyProfile = () => {
 		(state: RootState) =>
 			state?.facultySlice?.facultyBillingData?.result?.timeTable || []
 	);
+	const totals = facultyBillingData?.reduce(
+		(acc, lecture) => {
+		  acc.totalHours += lecture.totalHours;
+		  acc.lectureCount += lecture.lectureCount;
+		  return acc;
+		},
+		{ totalHours: 0, lectureCount: 0 }
+	  );
 	const [profileVisible, setProfileVisible] = useState(false);
 	const [profileImage, setProfileImage] = useState(profileUrl);
 	const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
@@ -52,7 +60,7 @@ const FacultyProfile = () => {
 		totalLectures: 0,
 		totalHours: 0,
 		totalAmount: 0
-	});
+	});	
 	const [open, setOpen] = useState(false);
 	const [monthOptions, setMonthOptions] = useState(monthOptionsList);
 
@@ -237,13 +245,13 @@ const FacultyProfile = () => {
     (monthlyData.totalLectures > 0 || monthlyData.totalHours > 0 || monthlyData.totalAmount > 0) ? (
         <View style={styles.userEmailDetailsContainer}>
             <Text style={styles.userMainTxt}>
-			{localStrings.profile.totalLectures} {monthlyData.totalLectures}
+			{localStrings.profile.totalLectures} {totals.lectureCount}
             </Text>
             <Text style={styles.userMainTxt}>
-			{localStrings.profile.totalHours} {monthlyData.totalHours}
+			{localStrings.profile.totalHours} {totals.totalHours}
             </Text>
             <Text style={styles.userMainTxt}>
-			{localStrings.profile.totalAmount} ₹{monthlyData.totalAmount}
+			{localStrings.profile.totalAmount} ₹{FacultyDetailsData?.totalBillingAmount}
             </Text>
         </View>
     ) : (
