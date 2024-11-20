@@ -41,7 +41,8 @@ interface Styles {
 	profileIcon: ImageStyle;
 	iconConatiner: ViewStyle;
 	profileImage: ImageStyle;
-	disableContainer:ViewStyle
+	disableContainer:ViewStyle;
+	classroomTxt:TextStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -264,6 +265,12 @@ const styles = StyleSheet.create<Styles>({
 		padding: normalize(10),
 		borderRadius: normalize(5),
 		marginTop: normalize(10)
+	},
+	classroomTxt: {
+		fontSize: normalize(13),
+		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
+		color: COLORS.GRAY20,
+		marginLeft: normalize(10)
 	},
 });
 export default styles;

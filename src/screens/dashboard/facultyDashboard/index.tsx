@@ -133,6 +133,12 @@ const FacultyDashboard = () => {
 						{`${item?.branch?.area?.area_name}, ${item?.branch?.city?.city_name}`}
 					</Text>
 				</View>
+				<View style={styles.eventLocationContainer}>
+					<SvgIcons.CLASSROOM height={14} width={14} />
+					<Text style={styles.classroomTxt}>
+						{item?.branch_classroom?.className}
+					</Text>
+					</View>
 				{item?.type === EVENT_TYPE?.LECTURE && currentDate && (
 					<TouchableOpacity
 						style={

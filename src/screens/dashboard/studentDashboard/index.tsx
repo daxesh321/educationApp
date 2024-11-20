@@ -148,7 +148,7 @@ const StudentDashboard = () => {
 				<View style={styles.eventLocationContainer}>
 					<SvgIcons.CLASSROOM height={14} width={14} />
 					<Text style={styles.classroomTxt}>
-						{item.branch_classroom.className}
+						{item?.branch_classroom?.className}
 					</Text>
 				</View>
 				<View style={styles.eventLocationContainer}>
