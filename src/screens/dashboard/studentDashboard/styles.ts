@@ -175,7 +175,7 @@ const styles = StyleSheet.create<Styles>({
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		fontSize: normalize(16),
 		padding: normalize(5),
-		color: COLORS.BLACK
+		color: COLORS.WHITE
 	},
 	monthConatiner: {
 		margin: normalize(12),

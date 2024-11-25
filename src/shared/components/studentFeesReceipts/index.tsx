@@ -114,14 +114,10 @@ const StudentFeesReceiptModel: React.FC<Props> = ({
 		(state: RootState) => state?.studentSlice?.studentDetailsData?.result[0]
 	);
 
-	const iosDevicePath = "Files/OnMyiPhone/Accquaint/FeesReceipt.pdf";
-	const androidDevicePath = "";
-
 	const handleDownloadReceipt = async () => {
 		try {
 			const htmlContent = getRecepitHtml(receiptDetails)
 
-			// Define PDF options
 			const options = {
 				html: htmlContent, // Pass the generated HTML string
 				fileName: "FeesReceipt",
@@ -129,22 +125,20 @@ const StudentFeesReceiptModel: React.FC<Props> = ({
 				base64: true
 			};
 
-			// Create PDF
 			const file = await RNHTMLtoPDF.convert(options);
 			if (!file.filePath) {
 				throw new Error(localStrings.studentFees.failedToCreatePdfFile);
 			}
-
-			// Define the destination path
-			const destinationPath = `${isAndroid()?androidDevicePath:iosDevicePath}/FeesReceipt.pdf`;
-
-			// Move the file to the desired location on Android
-			if (isAndroid()) {
-				await RNFS.moveFile(file.filePath, destinationPath);
+		
+			const path = isAndroid()? RNFS.DownloadDirectoryPath : RNFS.DocumentDirectoryPath
+			const mainPath = `${path}/Accquaint`
+			const currentTimestmap = moment().format('x')
+			const finalPath = `${mainPath}/FeesReceipt_${currentTimestmap}.pdf`
+			if(!(await RNFS.exists(mainPath))){
+				await RNFS.mkdir(mainPath)
 			}
-
-			// Set the file path to state
-			setFilePath(destinationPath);
+			await RNFS.copyFile(file.filePath,finalPath)
+			setFilePath(finalPath);
 			Alert.alert(localStrings.studentFees.receiptDownloadedSuccessfully);
 		} catch (error) {
 			Alert.alert(localStrings.studentFees.errorFailedToDownloadReceipt);

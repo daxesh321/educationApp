@@ -106,7 +106,8 @@ const StudentDashboard = () => {
 		const isPresent = item.student_attendances?.[0]?.is_present;
 		const startTime = formatCustomTime(item.startTime,TIME_FORMAT.HHMM_AM_PM)
 		const endTime = formatCustomTime(item.endTime,TIME_FORMAT.HHMM_AM_PM)
-	
+		const startTimeWithDate = moment(`${item.date} ${item.startTime}`, `${DATE_FORMAT.YYYY_MM_DD} ${TIME_FORMAT.HHMM_AM_PM}`);
+		const endTimeWithDate = moment(`${item.date} ${item.endTime}`, `${DATE_FORMAT.YYYY_MM_DD} ${TIME_FORMAT.HHMM_AM_PM}`);
 		return (
 			<View style={styles.eventContainer}>
 				<View style={styles.eventTimeContainer}>
@@ -159,20 +160,24 @@ const StudentDashboard = () => {
 				</View>
 				{item?.type === EVENT_TYPE.ONLINE_EXAM && (
 					<TouchableOpacity
+					style={
+						item.end_exam || !moment().isBetween(startTimeWithDate, endTimeWithDate, null, '[]') 
+							? styles.disableContainer
+							: styles.onlineExamContiner
+					}
+					onPress={() => onStartExamPress(item)}
+					disabled={
+						item.end_exam || !moment().isBetween(startTimeWithDate, endTimeWithDate, null, '[]')
+					}>
+					<Text
 						style={
-							item.end_exam || moment().isSame(itemDate, 'day') && !moment().isBetween(startTime, endTime, null, '[]') 
-								? styles.disableContainer
-								: styles.onlineExamContiner
-						}
-						onPress={() => onStartExamPress(item)}
-						disabled={item.end_exam || moment().isSame(itemDate, 'day') && !moment().isBetween(startTime, endTime, null, '[]')?true:false}>
-						<Text
-							style={
-								item.end_exam || moment().isSame(itemDate, 'day') && !moment().isBetween(startTime, endTime, null, '[]')  ? styles.disableTxt : styles.attendanceTxt
-							}>
-							{localStrings.dashBoard.startExam}
-						</Text>
-					</TouchableOpacity>
+							item.end_exam || !moment().isBetween(startTimeWithDate, endTimeWithDate, null, '[]')
+								? styles.disableTxt 
+								: styles.attendanceTxt
+						}>
+						{localStrings.dashBoard.startExam}
+					</Text>
+				</TouchableOpacity>
 				)}
 			</View>
 		);

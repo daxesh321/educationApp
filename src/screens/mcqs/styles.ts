@@ -1,5 +1,6 @@
 import {COLORS} from "@shared/theme/colors";
 import {FONT_FAMILY} from "@shared/theme/fontFamily";
+import { isAndroid } from "@utils/deviceInfo";
 import {normalize} from "@utils/ResponsiveDimension";
 import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from "react-native";
 
@@ -42,7 +43,8 @@ const styles = StyleSheet.create<Styles>({
 	moduleContainer: {
 		backgroundColor: COLORS.WHITE,
 		borderRadius: normalize(10),
-		paddingHorizontal:normalize(10)
+		paddingHorizontal:normalize(10),
+		height:isAndroid()?"70%":"75%"
 	},
 	topicHeader: {
 		flexDirection: "row",
@@ -102,7 +104,10 @@ const styles = StyleSheet.create<Styles>({
 		width: "100%",
 		backgroundColor: COLORS.PRIMARY_COLOR,
 		borderRadius: 5,
-		marginTop: normalize(20)
+		marginTop: normalize(20),
+		position: "absolute",
+		bottom: normalize(100),
+		marginHorizontal:normalize(20)
 	  },
 	  startTxt:{
 		fontSize: normalize(16),

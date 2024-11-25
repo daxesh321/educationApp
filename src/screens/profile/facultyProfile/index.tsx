@@ -219,25 +219,28 @@ const FacultyProfile = () => {
 					<BankDetailsComponent title={FacultyDetailsData?.branchName} />
 				</View>
 
-				{/* Month Dropdown */}
 				<DropDownPicker
-					open={open}
-					value={selectedMonth}
-					items={monthOptions}
-					setOpen={setOpen}
-					setValue={setSelectedMonth}
-					setItems={setMonthOptions}
-					onChangeValue={handleMonthChange}
-					placeholder="Select a month"
-					style={styles.dropDown}
-					containerStyle={styles.dropDownContainer}
-					onOpen={() => {
-						setOpen(true);
-					}}
-					onClose={() => {
-						setOpen(false);
-					}}
-				/>
+  open={open}
+  value={selectedMonth}
+  items={monthOptions}
+  setOpen={setOpen}
+  setValue={setSelectedMonth}
+  setItems={setMonthOptions}
+  onChangeValue={handleMonthChange}
+  placeholder="Select a month"
+  style={styles.dropDown}
+  containerStyle={styles.dropDownContainer}
+  onOpen={() => {
+    setOpen(true);
+  }}
+  onClose={() => {
+    setOpen(false);
+  }}
+  listMode="SCROLLVIEW" // Ensures proper scrolling in the dropdown
+  scrollViewProps={{
+    nestedScrollEnabled: true, // Enable nested scrolling for Android
+  }}
+/>
 
 
 
