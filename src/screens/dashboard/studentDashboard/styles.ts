@@ -49,6 +49,7 @@ interface Styles {
 	headerIconContainer: ViewStyle;
 	iconContainer: ViewStyle;
 	profileImage: ImageStyle;
+	batchTxt:TextStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -318,6 +319,11 @@ const styles = StyleSheet.create<Styles>({
 		alignItems: "center",
 		padding: normalize(4),
 		borderRadius: normalize(2)
+	},
+	batchTxt:{
+		fontSize: normalize(13),
+		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
+		color: COLORS.GRAY20,
 	}
 });
 export default styles;

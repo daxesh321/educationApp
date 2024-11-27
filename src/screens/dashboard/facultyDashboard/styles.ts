@@ -42,7 +42,8 @@ interface Styles {
 	iconConatiner: ViewStyle;
 	profileImage: ImageStyle;
 	disableContainer:ViewStyle;
-	classroomTxt:TextStyle
+	classroomTxt:TextStyle;
+	batchTxt:TextStyle
 }
 
 const styles = StyleSheet.create<Styles>({
@@ -97,7 +98,7 @@ const styles = StyleSheet.create<Styles>({
 		width: "55%",
 		marginTop: normalize(10),
 		flexDirection: "row",
-		alignItems: "center"
+		alignItems: "center",
 	},
 	eventIcon: {
 		height: normalize(13),
@@ -272,5 +273,10 @@ const styles = StyleSheet.create<Styles>({
 		color: COLORS.GRAY20,
 		marginLeft: normalize(10)
 	},
+	batchTxt:{
+		fontSize: normalize(13),
+		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
+		color: COLORS.GRAY20,
+	}
 });
 export default styles;

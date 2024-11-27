@@ -102,10 +102,8 @@ const StudentDashboard = () => {
 	}, [selectedItem, studentTimeTableData]);
 
 	const LectureItem: React.FC<LectureItemProps> = ({item}) => {
-		const itemDate = moment(item.date);
 		const isPresent = item.student_attendances?.[0]?.is_present;
-		const startTime = formatCustomTime(item.startTime,TIME_FORMAT.HHMM_AM_PM)
-		const endTime = formatCustomTime(item.endTime,TIME_FORMAT.HHMM_AM_PM)
+
 		const startTimeWithDate = moment(`${item.date} ${item.startTime}`, `${DATE_FORMAT.YYYY_MM_DD} ${TIME_FORMAT.HHMM_AM_PM}`);
 		const endTimeWithDate = moment(`${item.date} ${item.endTime}`, `${DATE_FORMAT.YYYY_MM_DD} ${TIME_FORMAT.HHMM_AM_PM}`);
 		return (
@@ -151,11 +149,16 @@ const StudentDashboard = () => {
 					<Text style={styles.classroomTxt}>
 						{item?.branch_classroom?.className}
 					</Text>
-				</View>
+				</View>		
 				<View style={styles.eventLocationContainer}>
 					<SvgIcons.CLASSROOM height={14} width={14} />
 					<Text style={styles.classroomTxt}>
 						{item.faculty?.user?.userName}
+					</Text>
+				</View>
+				<View style={styles.eventLocationContainer}>
+					<Text style={styles.batchTxt}>
+						{item?.batch?.batchNo}
 					</Text>
 				</View>
 				{item?.type === EVENT_TYPE.ONLINE_EXAM && (

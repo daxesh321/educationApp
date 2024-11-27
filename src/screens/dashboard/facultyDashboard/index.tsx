@@ -44,7 +44,7 @@ const FacultyDashboard = () => {
 	const flatlistRef = useRef<FlatList>(null);
 	const facultyTimeTableData = useSelector(
 		(state: RootState) => state.facultySlice?.facultyTimeTableData?.result
-	);
+	);	
 	const [list, setList] = useState<any>(facultyTimeTableData);
 
 	useFocusEffect(
@@ -139,6 +139,11 @@ const FacultyDashboard = () => {
 						{item?.branch_classroom?.className}
 					</Text>
 					</View>
+					<View style={styles.eventLocationContainer}>
+					<Text style={styles.batchTxt}>
+						{item?.batch?.batchNo}
+					</Text>
+				</View>
 				{item?.type === EVENT_TYPE?.LECTURE && currentDate && (
 					<TouchableOpacity
 						style={
