@@ -23,7 +23,7 @@ interface DocumentOpenProps {
 }
 
 const DocumentOpen: React.FC<DocumentOpenProps> = (props) => {
-  const {shortId,documentName}= props?.route?.params;
+  const {shortId,documentName}= props?.route?.params;  
   const pdfUrl = `${BASE_URL}course/module/topic/upload-doc/${shortId}`;
   const [pdfSource, setPdfSource] = useState<{ uri: string } | null>(null);
   const [loading, setLoading] = useState(true);

@@ -17,9 +17,6 @@ const ListEmptyContainer:React.FC<ListEmptyContainerProps> = ({title,subTitle}:L
 				<Text style={styles.emtyTxt}>
 					{title}
 				</Text>
-				<Text style={styles.ematyLooKTxt}>
-					{subTitle}
-				</Text>
 			</View>
 		</View>
 	);

@@ -27,8 +27,7 @@ const styles = StyleSheet.create<Styles>({
 		fontSize: normalize(16),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		color: COLORS.BLACK,
-		marginBottom: normalize(20),
-		textTransform:'capitalize'
+		marginBottom: normalize(20)
 	},
 	detailsContainer: {
 		flexDirection: "row",
@@ -46,7 +45,6 @@ const styles = StyleSheet.create<Styles>({
 		fontSize: normalize(13),
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
 		color: COLORS.GRAY20,
-		textTransform:'capitalize'
 	},
 	descriptionNameTxt: {
 		fontSize: normalize(13),
@@ -58,7 +56,6 @@ const styles = StyleSheet.create<Styles>({
 		fontSize: normalize(14),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		color: COLORS.BLACK,
-		textTransform:'capitalize'
 	},
 	detailTxt: {
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,

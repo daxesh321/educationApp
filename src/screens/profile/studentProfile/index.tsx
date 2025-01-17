@@ -162,7 +162,7 @@ const StudentProfile = () => {
 					<TouchableOpacity
 					onPress={() => NavigatorService.navigate(SCREENS.STUDENT_MARK_DETAILS)}
 					style={styles.academicDetails}>
-					<Text style={styles.acdemicTxt}>{localStrings.stundentProfile.studnetMark}</Text>
+					<Text style={styles.acdemicTxt}>{localStrings.stundentProfile.studentMark}</Text>
 					<SvgIcons.LEFT_ICON height={normalize(23)} width={normalize(23)} />
 				</TouchableOpacity>
 				

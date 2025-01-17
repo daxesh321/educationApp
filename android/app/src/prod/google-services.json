@@ -7,9 +7,9 @@
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:204371344769:android:dbae446c2e65ae7a1dfc80",
+        "mobilesdk_app_id": "1:204371344769:android:4c1be46ca0dcc8581dfc80",
         "android_client_info": {
-          "package_name": "com.accquaint.prod"
+          "package_name": "com.accquaintacademy.prod"
         }
       },
       "oauth_client": [],

@@ -31,6 +31,7 @@ const CourseDetails = () => {
   const courseDetailsData = useSelector(
     (state: RootState) => state?.studentSlice?.studentCourseDetailsData?.result
   );
+  
   useEffect(() => {
     if (courseDetailsData?.length > 0) {
       const firstModuleId = courseDetailsData[0]?.modules[0]?.courseModuleId;

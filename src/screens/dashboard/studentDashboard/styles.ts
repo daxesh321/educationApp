@@ -207,16 +207,16 @@ const styles = StyleSheet.create<Styles>({
 	selectedEventContainer: {
 		backgroundColor: COLORS.PRIMARY_COLOR,
 		padding: normalize(5),
-		borderRadius: normalize(20),
-		height: normalize(40),
-		width: normalize(40),
+		borderRadius: normalize(25),
+		height: normalize(50),
+		width: normalize(50),
 		justifyContent: "center",
 		alignItems: "center"
 	},
 	unSelectedEventContainer: {
 		padding: normalize(5),
-		height: normalize(40),
-		width: normalize(40),
+		height: normalize(50),
+		width: normalize(50),
 		justifyContent: "center",
 		alignItems: "center"
 	},

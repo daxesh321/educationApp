@@ -2,6 +2,7 @@ import {COLORS} from "@shared/theme/colors";
 import {FONT_FAMILY} from "@shared/theme/fontFamily";
 import {normalize} from "@utils/ResponsiveDimension";
 import {ImageStyle, StyleSheet, TextStyle, ViewStyle} from "react-native";
+import { Colors } from "react-native/Libraries/NewAppScreen";
 
 interface Styles {
 	conatiner: ViewStyle;
@@ -60,7 +61,8 @@ const styles = StyleSheet.create<Styles>({
 		marginTop: normalize(40),
 		width: "100%",
 		justifyContent: "space-between",
-		paddingHorizontal: normalize(10)
+		paddingHorizontal: normalize(10),
+		
 	},
 	profileIcon: {
 		height: normalize(77),
@@ -179,12 +181,13 @@ const styles = StyleSheet.create<Styles>({
 	profileSubContainer: {
 		flexDirection: "row",
 		justifyContent: "center",
-		alignItems: "center"
+		alignItems: "center",
 	},
 	profileImg: {
 		height: normalize(76),
 		width: normalize(76),
-		borderRadius: normalize(38)
+		borderRadius: normalize(38),
+		backgroundColor:COLORS.GRAY
 	},
 	editIconContainer: {
 		position: "absolute",

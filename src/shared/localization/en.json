@@ -1,8 +1,8 @@
 {
 	"login": {
 		"enterYourEmailAddress": "Enter your email address",
-		"enterYourPassword": "Enter your Password",
-		"forgotPassword": "Forgot Password?",
+		"enterYourPassword": "Enter your password",
+		"forgotPassword": "Forgot password?",
 		"login": "Login",
 		"or": "OR",
 		"loginWithOtp": "Login with OTP"
@@ -11,7 +11,7 @@
 		"enterYourEmailAddress": "Enter your email address",
 		"sendOtp": "Send OTP",
 		"or": "OR",
-		"loginWithEmailPassword": "Login With Email And Password"
+		"loginWithEmailPassword": "Login with email and password"
 	},
 	"verifyOtp": {
 		"dontGetOtp": "Don’t get otp?",
@@ -19,7 +19,7 @@
 		"otpMessage": "A 4 digit OTP has been sent to the below number",
 		"change": "Change",
 		"verifyOtp": "Verify OTP",
-		"newOtpSent": "New OTP is sent"
+		"newOtpSent": "A new OTP has been sent"
 	},
 	"forgotPassword": {
 		"forgotPassword": "Forgot Password",
@@ -27,7 +27,7 @@
 		"enterYourEmailAddress": "Enter your email address",
 		"send": "Send",
 		"or": "OR",
-		"backToLoginIn": "Back to Login"
+		"backToLoginIn": "Back to login"
 	},
 	"customErrorBoundary": {
 		"somethingWentWrong": "Something went wrong !!",
@@ -72,7 +72,7 @@
 		"takeAttendance": "Take Attendance",
 		"todaySchedule": "Today’s Schedule",
 		"startExam": "Start Exam",
-		"noEventsareAvailable": "No Events are Available",
+		"noEventsareAvailable": "No events are available",
 		"looksLikeYouDontHaveAnyEvents": "Looks like you don't have any events"
 	},
 	"errorModel": {
@@ -86,20 +86,19 @@
 	"course": {
 		"course": "Course",
 		"modules": "Modules",
-		"module":"module",
+		"module": "module",
 		"topic": "Topic",
 		"topics": "Topics",
 		"pdf": "PDF",
 		"mcq": "MCQ",
-		"end":"End",
+		"end": "End",
 		"myCourse": "My Course"
-		
 	},
 	"attendance": {
 		"attendance": "Attendance",
-		"submit":"Submit",
+		"submit": "Submit",
 		"noStudentsAvailable": "No Students Available",
-		"submitAttendanceSuccessfully":"Submit Attendance Successfully",
+		"submitAttendanceSuccessfully": "Submit Attendance Successfully",
 		"looksLikeYouDoNotHaveAnyStudentsForTheLecture": "Looks like you don't have any students for the lecture"
 	},
 	"profile": {
@@ -115,14 +114,13 @@
 		"errorLoadingDataPleaseTryAgain": "Error loading data. Please try again.",
 		"applicableFrom": "Applicable from",
 		"indiaCode": "+91 - ",
-		"indiaPhoneCode":"+91-",
+		"indiaPhoneCode": "+91-",
 		"hour": "/hour",
-		"thereIsNoDataForThisMonth":"There is no data for this month",
-		"totalLectures":"Total Lectures",
-		"totalHours":"Total Hours:",
-		"failedToCreatePdfFile:":"Failed to ceated pdf file",
-		"totalAmount":"Total Amount:"
-
+		"thereIsNoDataForThisMonth": "There is no data for this month",
+		"totalLectures": "Total Lectures",
+		"totalHours": "Total Hours:",
+		"failedToCreatePdfFile:": "Failed to ceated pdf file",
+		"totalAmount": "Total Amount:"
 	},
 	"studentMcq": {
 		"selectModule": "Select Module",
@@ -132,8 +130,8 @@
 		"editProfile": "Edit Profile",
 		"student": "Student",
 		"logout": "Log out",
-		"email": "Email",
-		"mobile": "Mobile",
+		"email": "EMAIL",
+		"mobile": "MOBILE",
 		"dob": "D.O.B",
 		"personalInformation": "Personal Information",
 		"registrationDate": "Registration Date",
@@ -147,7 +145,7 @@
 		"branch": "Branch",
 		"batch": "Batch",
 		"studentCode": "Student Code",
-		"studnetMark":"Studnet Mark"
+		"studentMark": "Student Mark"
 	},
 	"stundentAcademicDetails": {
 		"degree": "Degree",
@@ -165,7 +163,7 @@
 		"designation": "Designation",
 		"profile": "Profile",
 		"experience": "Experience",
-		"years":"years"
+		"years": "years"
 	},
 	"studentEditDetailsModel": {
 		"degree": "Degree",
@@ -183,19 +181,19 @@
 	"studentFees": {
 		"payFees": "Pay Fees",
 		"transectionHistory": "Transection History",
-		"registrationFee":"registrationFee",
+		"registrationFee": "registrationFee",
 		"payNow": "Pay Now",
-		"instalment":"Instalment",
-		"downloadReceipt":"Download Receipt",
-		"paidOn":"paid on ",
-		"dueAt":"Due at ",
-		"currency":"₹",
-		"noFeesDataAvailable":"No Fees Data Available",
-		"cancelPayment":"cancelPayment",
-		"download":"Download",
-		"receiptDownloadedSuccessfully":"Receipt downloaded successfully",
-		"errorFailedToDownloadReceipt":"Error Failed to download receipt",
-		"failedToCreatePdfFile":"Failed to create PDF file"
+		"instalment": "Instalment",
+		"downloadReceipt": "Download Receipt",
+		"paidOn": "paid on ",
+		"dueAt": "Due at ",
+		"currency": "₹",
+		"noFeesDataAvailable": "No Fees Data Available",
+		"cancelPayment": "cancelPayment",
+		"download": "Download",
+		"receiptDownloadedSuccessfully": "Receipt downloaded successfully",
+		"errorFailedToDownloadReceipt": "Error Failed to download receipt",
+		"failedToCreatePdfFile": "Failed to create PDF file"
 	},
 	"mcqs": {
 		"mcq": "MCQ",
@@ -207,12 +205,12 @@
 		"previous": "Previous",
 		"next": "Next",
 		"endExam": "End Exam",
-		"noMcqAvailable":"No Mcq Available",
+		"noMcqAvailable": "No Mcq Available",
 		"endPractice": "End Practice",
-		"holdOn":"Hold on",
-		"areYouSureYouWantToExit":"Are you sure you want to exit?",
-		"cancel":"Cancel",
-		"yes":"Yes"
+		"holdOn": "Hold on",
+		"areYouSureYouWantToExit": "Are you sure you want to exit?",
+		"cancel": "Cancel",
+		"yes": "Yes"
 	},
 	"practiceExam": {
 		"usAccounting": "US Accounting",
@@ -225,60 +223,60 @@
 		"yourExamIsOver": "Your Exam is Over",
 		"backToDashboard": "Back to Dashboard"
 	},
-	"courseDetails":{
-		"topic":"Topic",
-		"topics":"Topics",
-		"video":"Video",
-		"videos":"Videos",
-		"videoIsExpired":"Video is Expired",
-		"unlockedFor48Hours":"Unlocked for 48 hours",
-		"courseContent":"Course content",
-		"pdf":"PDF",
-		"pages":"Pages",
-		"min":"min"
+	"courseDetails": {
+		"topic": "Topic",
+		"topics": "Topics",
+		"video": "Video",
+		"videos": "Videos",
+		"videoIsExpired": "Video is Expired",
+		"unlockedFor48Hours": "Unlocked for 48 hours",
+		"courseContent": "Course content",
+		"pdf": "PDF",
+		"pages": "Pages",
+		"min": "min"
 	},
-	"adminDashboard":{
-		"telephonicInquiry":"Telephonic Inquiry",
-		"walkInInquiry":"Walk-in Inquiry",
-		"enrolments":"Enrolments",
-		"telephonicFollowups":"Telephonic Followups",
-		"walkInFollowups":"Walk-In Followups",
-		"totalStudents":"Total Students",
-		"totalFeesDue":"Total Fees Due",
-		"totalFaculty":"Total Faculty",
-		"feesDuesInNext3Days":"Fees dues in next 3 days",
-		"dashboard":"Dashboard",
-		"collectionOverview":"Collection Overview",
-		"monthlyWiseTotalCollection":"Monthly - Wise Total Collection",
-		"monthWiseEnrolmentCount":"Month wise enrolment count"
-},
-	"documentOpen":{
-		"fileDownloadSuccessfully":"File Download Successfully",
-		"somethingWentWrong":"Something Went Wrong"
+	"adminDashboard": {
+		"telephonicInquiry": "Telephonic Inquiry",
+		"walkInInquiry": "Walk-in Inquiry",
+		"enrolments": "Enrolments",
+		"telephonicFollowups": "Telephonic Followups",
+		"walkInFollowups": "Walk-In Followups",
+		"totalStudents": "Total Students",
+		"totalFeesDue": "Total Fees Due",
+		"totalFaculty": "Total Faculty",
+		"feesDuesInNext3Days": "Fees dues in next 3 days",
+		"dashboard": "Dashboard",
+		"collectionOverview": "Collection Overview",
+		"monthlyWiseTotalCollection": "Monthly - Wise Total Collection",
+		"monthWiseEnrolmentCount": "Month wise enrolment count"
 	},
-	"studnetFeesReceiptModel":{
-		"downloadReceipt":"Download Receipt",
-		"studentName":"Student Name",
-		"studentEmail":"Student Email",
-		"totalAmount":"Total Amount",
-		"paymentDate":"Payment Date",
-		"receiptLocation":"Receipt Location"
+	"documentOpen": {
+		"fileDownloadSuccessfully": "File Download Successfully",
+		"somethingWentWrong": "Something Went Wrong"
 	},
-	"rezorPayPayment":{
-		"paymentSuccess":"Payment Success",
-		"yourPaymentWassuccessful":"Your payment was successful",
-		"paymentCancelled":"Payment Cancelled",
-		"youHaveCancelledThePayment":"You have cancelled the payment",
-		"PaymentError":"Payment Error",
-		"anErrorOccurredDuringThePaymentProcess":"An error occurred during the payment process"
+	"studnetFeesReceiptModel": {
+		"downloadReceipt": "Download Receipt",
+		"studentName": "Student Name",
+		"studentEmail": "Student Email",
+		"totalAmount": "Total Amount",
+		"paymentDate": "Payment Date",
+		"receiptLocation": "Receipt Location"
 	},
-	"studentMarkDetails":{
-		"marks":"Marks",
-		"course":"Course",
-		"type":"Type",
-		"date":"Date",
-		"checkedBy":"Checked by",
-		"result":"Result",
-		"studentMarkDetails":"Student Mark Details"
+	"rezorPayPayment": {
+		"paymentSuccess": "Payment Success",
+		"yourPaymentWassuccessful": "Your payment was successful",
+		"paymentCancelled": "Payment Cancelled",
+		"youHaveCancelledThePayment": "You have cancelled the payment",
+		"PaymentError": "Payment Error",
+		"anErrorOccurredDuringThePaymentProcess": "An error occurred during the payment process"
+	},
+	"studentMarkDetails": {
+		"marks": "Marks",
+		"course": "Course",
+		"type": "Type",
+		"date": "Date",
+		"checkedBy": "Checked by",
+		"result": "Result",
+		"studentMarkDetails": "Student Mark Details"
 	}
 }

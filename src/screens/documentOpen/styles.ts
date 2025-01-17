@@ -28,14 +28,14 @@ const styles = StyleSheet.create<Styles>({
 		fontSize: normalize(20),
 		color: COLORS.BLACK,
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		width: "50%"
+		width: "75%",
+		marginLeft:normalize(30)
 	},
 	headerContainer: {
 		width: "100%",
 		padding: normalize(2),
-		justifyContent: "space-between",
 		alignItems: "center",
-		flexDirection: "row"
+		flexDirection: "row",
 	},
 	headerIconContainer: {
 		padding: normalize(10)

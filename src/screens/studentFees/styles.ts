@@ -58,13 +58,13 @@ const styles = StyleSheet.create<Styles>({
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
 	},
 	instalmentTxt: {
-		fontSize: normalize(20),
+		fontSize: normalize(18),
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
 		color: COLORS.BLACK,
 		marginTop: normalize(5)
 	},
 	receiptTxt: {
-		fontSize: normalize(14),
+		fontSize: normalize(12),
 		fontFamily: FONT_FAMILY.MONTSERRAT_SEMI_BOLD,
 		color: COLORS.BLACK,
 		textDecorationLine: "underline"

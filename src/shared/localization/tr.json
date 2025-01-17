@@ -72,7 +72,7 @@
 		"takeAttendance": "Yoklama Al",
 		"todaySchedule": "Bugünün Programı",
 		"startExam": "sınava başla",
-		"noEventsareAvailable": "noEventsareMevcut",
+		"noEventsareAvailable": "noeventsaremevcut",
 		"looksLikeYouDontHaveAnyEvents": "Görünüşe göreHiçbir Etkinliğiniz Yok"
 	},
 	"errorModel": {
@@ -145,7 +145,7 @@
 		"branch": "Bölüm",
 		"batch": "Sınıf",
 		"studentCode": "Öğrenci Kodu",
-		"studnetMark":"Öğrenci İşareti"
+		"studentMark":"Öğrenci İşareti"
 	},
 	"stundentAcademicDetails": {
 		"degree": "Diploma",

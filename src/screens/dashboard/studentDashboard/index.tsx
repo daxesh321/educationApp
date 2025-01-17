@@ -53,7 +53,7 @@ const StudentDashboard = () => {
 		(state: RootState) =>
 			state?.userSlice?.getProfileImageUrl?.result?.userPhotoUrl
 	);
-
+	
 	const onStartExamPress = (item: any) => {
 		dispatch(
 			getStudentOnlineExamListRequest({
@@ -234,7 +234,7 @@ const StudentDashboard = () => {
 					/>
 
 					<TouchableOpacity
-						onPress={() => NavigatorService.navigate(SCREENS.STUDENT_PROFILE)}>
+						onPress={() => NavigatorService.navigate(SCREENS.STUDENT_PROFILE)} >
 						{!profileUrl ? (
 							<SvgIcons.PROFILE_USER_ICON
 								height={normalize(38)}

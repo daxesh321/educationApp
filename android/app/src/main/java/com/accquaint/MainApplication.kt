@@ -1,4 +1,4 @@
-package com.accquaint
+package com.accquaintacademy
 
 import android.app.Application
 import com.facebook.react.PackageList
