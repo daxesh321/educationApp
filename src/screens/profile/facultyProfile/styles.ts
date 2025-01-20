@@ -2,7 +2,6 @@ import { COLORS } from "@shared/theme/colors";
 import { FONT_FAMILY } from "@shared/theme/fontFamily";
 import { normalize } from "@utils/ResponsiveDimension";
 import { ImageStyle, StyleSheet, TextStyle, ViewStyle } from "react-native";
-import { DropDownPickerProps } from "react-native-dropdown-picker";
 
 interface Styles {
 	conatiner: ViewStyle;
@@ -74,7 +73,8 @@ const styles = StyleSheet.create<Styles>({
 	},
 	userNameTxt: {
 		fontSize: normalize(22),
-		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD
+		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
+		color:COLORS.BLACK
 	},
 	userRoleTxt: {
 		fontSize: normalize(13),
