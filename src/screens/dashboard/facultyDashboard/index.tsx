@@ -32,7 +32,7 @@ import {
 } from "@redux/appState/faculty/slice";
 import {getProfileImageUrlRequest} from "@redux/appState/user/slice";
 import {LectureItemProps} from "./inteface";
-import { COLORS } from "@shared/theme/colors";
+import {COLORS} from "@shared/theme/colors";
 
 const FacultyDashboard = () => {
 	const [selectedItem, setSelectedItem] = useState<string>("");
@@ -44,7 +44,7 @@ const FacultyDashboard = () => {
 	const flatlistRef = useRef<FlatList>(null);
 	const facultyTimeTableData = useSelector(
 		(state: RootState) => state.facultySlice?.facultyTimeTableData?.result
-	);	
+	);
 	const [list, setList] = useState<any>(facultyTimeTableData);
 
 	useFocusEffect(
@@ -63,7 +63,7 @@ const FacultyDashboard = () => {
 		getCurrentDate(),
 		DATE_FORMAT.YYYY_MM_DD
 	);
-	
+
 	useEffect(() => {
 		if (currentDate) {
 			const index = eventsMonthData?.indexOf(currentDate);
@@ -80,11 +80,14 @@ const FacultyDashboard = () => {
 		);
 		setList(filteredData);
 		flatlistRef.current?.scrollToItem({item: selectedItem});
-	}, [selectedItem,facultyTimeTableData]);
+	}, [selectedItem, facultyTimeTableData]);
 
 	const handleTakeAttendance = (item: any) => {
 		dispatch(
-			getFacultyAttendanceListRequest({timeTableId: item?.lectureTimeTableId,batchId:item?.batch?.batchId})
+			getFacultyAttendanceListRequest({
+				timeTableId: item?.lectureTimeTableId,
+				batchId: item?.batch?.batchId
+			})
 		);
 		NavigatorService.navigate(SCREENS.ATTENDANCE_SCREEN, {
 			timetableId: item?.lectureTimeTableId,
@@ -96,21 +99,20 @@ const FacultyDashboard = () => {
 		item
 	}: LectureItemProps) => {
 		const currentDate = moment().format(DATE_FORMAT.YYYY_MM_DD);
-		
+
 		useEffect(() => {
 			const itemDate = moment(item.date); // Parse item.date into a moment object
-		
+
 			const checkTime = () => {
 				const now = moment();
-				const isSameDate = now.isSame(itemDate, 'day');
-				setIsButtonEnabled(isSameDate); 
+				const isSameDate = now.isSame(itemDate, "day");
+				setIsButtonEnabled(isSameDate);
 			};
-		
+
 			checkTime();
 			const interval = setInterval(checkTime, 1000);
 			return () => clearInterval(interval);
 		}, [item.date]);
-		
 
 		return (
 			<View style={styles.eventContainer}>
@@ -138,22 +140,24 @@ const FacultyDashboard = () => {
 					<Text style={styles.classroomTxt}>
 						{item?.branch_classroom?.className}
 					</Text>
-					</View>
-					<View style={styles.eventLocationContainer}>
-					<Text style={styles.batchTxt}>
-						{item?.batch?.batchNo}
-					</Text>
+				</View>
+				<View style={styles.eventLocationContainer}>
+					<Text style={styles.batchTxt}>{item?.batch?.batchNo}</Text>
 				</View>
 				{item?.type === EVENT_TYPE?.LECTURE && currentDate && (
 					<TouchableOpacity
 						style={
-							isButtonEnabled?
-							styles.attendanceConatiner:
-								 styles.disableContainer
+							isButtonEnabled
+								? styles.attendanceConatiner
+								: styles.disableContainer
 						}
 						onPress={() => handleTakeAttendance(item)}
 						disabled={!isButtonEnabled}>
-						<Text style={[styles.attendanceTxt,{color:isButtonEnabled?COLORS.PRIMARY_COLOR:COLORS.WHITE}]}>
+						<Text
+							style={[
+								styles.attendanceTxt,
+								{color: isButtonEnabled ? COLORS.PRIMARY_COLOR : COLORS.WHITE}
+							]}>
 							{localStrings.dashBoard.takeAttendance}
 						</Text>
 					</TouchableOpacity>
@@ -239,6 +243,7 @@ const FacultyDashboard = () => {
 							});
 						}}
 						keyExtractor={(item, index) => `${item}-${index}`}
+						showsVerticalScrollIndicator={false}
 					/>
 				</View>
 			</SafeAreaView>

@@ -28,17 +28,19 @@ const styles = StyleSheet.create<Styles>({
 		fontSize: normalize(20),
 		color: COLORS.BLACK,
 		fontFamily: FONT_FAMILY.MONTSERRAT_BOLD,
-		width: "75%",
-		marginLeft:normalize(30)
+		marginLeft: normalize(10),
+		alignSelf: "center",
+		width: "80%"
 	},
 	headerContainer: {
 		width: "100%",
-		padding: normalize(2),
 		alignItems: "center",
-		flexDirection: "row",
+		flexDirection: "row"
 	},
 	headerIconContainer: {
-		padding: normalize(10)
+		flexDirection: "row",
+		marginRight: normalize(10),
+		justifyContent: "flex-start"
 	},
 	pdfContainer: {
 		flex: 1

@@ -3,7 +3,7 @@ import { isAndroid } from "./deviceInfo"
 import moment from "moment";
 import { DATE_FORMAT } from "@shared/constant/appConfig";
 
-export const getRecepitHtml = (receiptDetails:ReceiptDetails) => {
+export const getRecepitHtml = (receiptDetails:ReceiptDetails, studentName:string) => {
     const {
 		payment,
 		registrationAmount,
@@ -20,8 +20,9 @@ export const getRecepitHtml = (receiptDetails:ReceiptDetails) => {
         createdAt,
         dueDetails,
         registration,
-        regPaymentMode
+        regPaymentMode,
 	} = receiptDetails;
+ 
     const receiptNo = moment(createdAt).unix();
     let taxableAmount: number = parseFloat((totalDueFees / (1 + (18 / 100))).toFixed(2));
     let cgst =  ((totalDueFees - taxableAmount) / 2).toFixed(2)
@@ -168,7 +169,7 @@ export const getRecepitHtml = (receiptDetails:ReceiptDetails) => {
                     <th>Amounts</th>
                 </tr>
                 <tr>
-                    <td><strong>Student Name:</strong> drashti<br><strong>Registration Fees</strong><br><strong>Total Fees Due:</strong> Rs. 42000\n${remainingDueFees}</td>
+                    <td><strong>Student Name:</strong> ${studentName}<br><strong>Registration Fees</strong><br><strong>Total Fees Due:</strong> Rs. 42000\n${remainingDueFees}</td>
                     <td></td>
                 </tr>
                 <tr>
@@ -351,7 +352,7 @@ export const getRecepitHtml = (receiptDetails:ReceiptDetails) => {
                     <th>Amounts</th>
                 </tr>
                 <tr>
-                  <td><strong>Student Name:</strong> drashti<br><strong>Registration Fees</strong><br><strong>Total Fees Due:</strong> Rs. 42000\n${remainingDueFees}</td>
+                  <td><strong>Student Name:</strong> ${studentName}<br><strong>Registration Fees</strong><br><strong>Total Fees Due:</strong> Rs. 42000\n${remainingDueFees}</td>
                   <td></td>
                 </tr>
                 <tr>

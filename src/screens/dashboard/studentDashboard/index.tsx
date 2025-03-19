@@ -36,7 +36,7 @@ import {useFocusEffect} from "@react-navigation/native";
 import {getProfileImageUrlRequest} from "@redux/appState/user/slice";
 import {LectureItemProps} from "./interface";
 import {COLORS} from "@shared/theme/colors";
-import { formatCustomTime } from "@utils/index";
+import {formatCustomTime} from "@utils/index";
 
 const StudentDashboard = () => {
 	const [selectedItem, setSelectedItem] = useState<string>("");
@@ -53,7 +53,7 @@ const StudentDashboard = () => {
 		(state: RootState) =>
 			state?.userSlice?.getProfileImageUrl?.result?.userPhotoUrl
 	);
-	
+
 	const onStartExamPress = (item: any) => {
 		dispatch(
 			getStudentOnlineExamListRequest({
@@ -104,8 +104,14 @@ const StudentDashboard = () => {
 	const LectureItem: React.FC<LectureItemProps> = ({item}) => {
 		const isPresent = item.student_attendances?.[0]?.is_present;
 
-		const startTimeWithDate = moment(`${item.date} ${item.startTime}`, `${DATE_FORMAT.YYYY_MM_DD} ${TIME_FORMAT.HHMM_AM_PM}`);
-		const endTimeWithDate = moment(`${item.date} ${item.endTime}`, `${DATE_FORMAT.YYYY_MM_DD} ${TIME_FORMAT.HHMM_AM_PM}`);
+		const startTimeWithDate = moment(
+			`${item.date} ${item.startTime}`,
+			`${DATE_FORMAT.YYYY_MM_DD} ${TIME_FORMAT.HHMM_AM_PM}`
+		);
+		const endTimeWithDate = moment(
+			`${item.date} ${item.endTime}`,
+			`${DATE_FORMAT.YYYY_MM_DD} ${TIME_FORMAT.HHMM_AM_PM}`
+		);
 		return (
 			<View style={styles.eventContainer}>
 				<View style={styles.eventTimeContainer}>
@@ -149,7 +155,7 @@ const StudentDashboard = () => {
 					<Text style={styles.classroomTxt}>
 						{item?.branch_classroom?.className}
 					</Text>
-				</View>		
+				</View>
 				<View style={styles.eventLocationContainer}>
 					<SvgIcons.CLASSROOM height={14} width={14} />
 					<Text style={styles.classroomTxt}>
@@ -157,30 +163,46 @@ const StudentDashboard = () => {
 					</Text>
 				</View>
 				<View style={styles.eventLocationContainer}>
-					<Text style={styles.batchTxt}>
-						{item?.batch?.batchNo}
-					</Text>
+					<Text style={styles.batchTxt}>{item?.batch?.batchNo}</Text>
 				</View>
 				{item?.type === EVENT_TYPE.ONLINE_EXAM && (
 					<TouchableOpacity
-					style={
-						item.end_exam || !moment().isBetween(startTimeWithDate, endTimeWithDate, null, '[]') 
-							? styles.disableContainer
-							: styles.onlineExamContiner
-					}
-					onPress={() => onStartExamPress(item)}
-					disabled={
-						item.end_exam || !moment().isBetween(startTimeWithDate, endTimeWithDate, null, '[]')
-					}>
-					<Text
 						style={
-							item.end_exam || !moment().isBetween(startTimeWithDate, endTimeWithDate, null, '[]')
-								? styles.disableTxt 
-								: styles.attendanceTxt
+							item.end_exam ||
+							!moment().isBetween(
+								startTimeWithDate,
+								endTimeWithDate,
+								null,
+								"[]"
+							)
+								? styles.disableContainer
+								: styles.onlineExamContiner
+						}
+						onPress={() => onStartExamPress(item)}
+						disabled={
+							item.end_exam ||
+							!moment().isBetween(
+								startTimeWithDate,
+								endTimeWithDate,
+								null,
+								"[]"
+							)
 						}>
-						{localStrings.dashBoard.startExam}
-					</Text>
-				</TouchableOpacity>
+						<Text
+							style={
+								item.end_exam ||
+								!moment().isBetween(
+									startTimeWithDate,
+									endTimeWithDate,
+									null,
+									"[]"
+								)
+									? styles.disableTxt
+									: styles.attendanceTxt
+							}>
+							{localStrings.dashBoard.startExam}
+						</Text>
+					</TouchableOpacity>
 				)}
 			</View>
 		);
@@ -234,7 +256,7 @@ const StudentDashboard = () => {
 					/>
 
 					<TouchableOpacity
-						onPress={() => NavigatorService.navigate(SCREENS.STUDENT_PROFILE)} >
+						onPress={() => NavigatorService.navigate(SCREENS.STUDENT_PROFILE)}>
 						{!profileUrl ? (
 							<SvgIcons.PROFILE_USER_ICON
 								height={normalize(38)}
@@ -275,6 +297,7 @@ const StudentDashboard = () => {
 							});
 						}}
 						keyExtractor={(item, index) => `${item}-${index}`}
+						showsVerticalScrollIndicator={false}
 					/>
 				</View>
 			</SafeAreaView>

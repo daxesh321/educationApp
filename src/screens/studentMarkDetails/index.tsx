@@ -1,18 +1,17 @@
-import React, { memo, useEffect, useMemo } from "react";
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
+import React, {memo, useEffect, useMemo} from "react";
+import {ScrollView, Text, TouchableOpacity, View} from "react-native";
+import {SafeAreaView} from "react-native-safe-area-context";
 import styles from "./styles";
-import { normalize } from "@utils/ResponsiveDimension";
-import { SvgIcons } from "@assets/svg/svgIcons";
+import {normalize} from "@utils/ResponsiveDimension";
+import {SvgIcons} from "@assets/svg/svgIcons";
 import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
 import NavigatorService from "@navigation/navigationService";
 import ProfileDetailsComponent from "@shared/components/profileDetailsComponent";
-import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "@redux/configureStore";
-import {
-	getStudentMarkRequest,
-} from "@redux/appState/student/slice";
+import {useDispatch, useSelector} from "react-redux";
+import {RootState} from "@redux/configureStore";
+import {getStudentMarkRequest} from "@redux/appState/student/slice";
 import localStrings from "@shared/localization";
+import ListEmptyContainer from "@shared/components/listEmptyContainer";
 
 interface AcademicDetails {
 	courseId: string;
@@ -31,7 +30,6 @@ interface AcademicDetails {
 }
 
 const StudentMarkDetails = () => {
-
 	const dispatch = useDispatch();
 
 	useEffect(() => {
@@ -78,12 +76,22 @@ const StudentMarkDetails = () => {
 					onPress={() => NavigatorService.back()}>
 					<SvgIcons.BACK_ICON height={normalize(22)} width={normalize(22)} />
 				</TouchableOpacity>
-				<Text style={styles.titleTxt}>{localStrings.studentMarkDetails.studentMarkDetails}</Text>
+				<Text style={styles.titleTxt}>
+					{localStrings.studentMarkDetails.studentMarkDetails}
+				</Text>
 			</View>
-			<ScrollView style={styles.scrollContainer}>
-				<View style={styles.renderContainer}>
-					{renderAcademicDetails}
-				</View>
+			<ScrollView
+				style={styles.scrollContainer}
+				contentContainerStyle={{
+					flexGrow: 1,
+					justifyContent: "center",
+					alignItems: "center"
+				}}>
+				{studentMarkData?.length === 0 ? (
+					<ListEmptyContainer title="student marks  details no available" />
+				) : (
+					<View style={styles.renderContainer}>{renderAcademicDetails}</View>
+				)}
 			</ScrollView>
 		</SafeAreaView>
 	);

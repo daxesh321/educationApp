@@ -39,7 +39,9 @@ const StudentFees = () => {
 	const handleFeesPay = (studentPaymentId: string, amount: number) => {
 		dispatch(createStudentFeesOrderIdDataRequest({studentPaymentId, amount}));
 	};
-	let dueDetails = studentFeesData && studentFeesData?.filter((val:any) => val?.paymentOn == null)
+	let dueDetails =
+		studentFeesData &&
+		studentFeesData?.filter((val: any) => val?.paymentOn == null);
 
 	// Find the nearest due date among unpaid fees
 	const nearestDueDateIndex = sortedStudentFeesData.findIndex(
@@ -69,9 +71,7 @@ const StudentFees = () => {
 							{`${localStrings.studentFees.currency} ${item.payment}`}
 						</Text>
 					</View>
-					<Text style={styles.instalmentTxt}>
-						{installmentText}
-					</Text>
+					<Text style={styles.instalmentTxt}>{installmentText}</Text>
 
 					{isFeesPaid ? (
 						<View style={styles.dateContainer}>
@@ -113,8 +113,8 @@ const StudentFees = () => {
 									paymentDue: item.paymentDue,
 									createdAt: item.createdAt,
 									registration: item.installmentNo,
-									dueDetails:dueDetails,
-									regPaymentMode:item.regPaymentMode
+									dueDetails: dueDetails,
+									regPaymentMode: item.regPaymentMode
 								});
 								setvisible(true);
 							}}>
@@ -163,6 +163,7 @@ const StudentFees = () => {
 							/>
 						);
 					}}
+					showsVerticalScrollIndicator={false}
 				/>
 				{visible && selectedReceipt && (
 					<StudentFeesReceiptModel

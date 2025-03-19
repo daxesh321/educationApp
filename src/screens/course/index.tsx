@@ -15,7 +15,7 @@ import {DATE_FORMAT} from "@shared/constant/appConfig";
 import NavigatorService from "@navigation/navigationService";
 import {SCREENS} from "@shared/constant";
 import {useFocusEffect} from "@react-navigation/native";
-import { CourseData } from "./interface";
+import {CourseData} from "./interface";
 
 const Course: React.FC = () => {
 	const dispatch = useDispatch();
@@ -112,6 +112,7 @@ const Course: React.FC = () => {
 				contentContainerStyle={styles.containContiner}
 				renderItem={renderItem}
 				keyExtractor={index => index.toString()}
+				showsVerticalScrollIndicator={false}
 			/>
 		</SafeAreaView>
 	);

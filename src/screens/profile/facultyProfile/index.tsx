@@ -19,10 +19,9 @@ import {
 } from "@redux/appState/user/slice";
 import DropDownPicker from "react-native-dropdown-picker";
 import UploadProfileImage from "@shared/components/uploadProfileImage";
-import { COLORS } from "@shared/theme/colors";
+import {COLORS} from "@shared/theme/colors";
 import moment from "moment";
-import { monthOptionsList } from "@shared/constant";
-
+import {monthOptionsList} from "@shared/constant";
 
 const BankDetailsComponent = ({title}: {title: string}) => {
 	return <Text style={styles.userDetailTxt}>{title}</Text>;
@@ -42,17 +41,21 @@ const FacultyProfile = () => {
 		(state: RootState) =>
 			state?.facultySlice?.facultyBillingData?.result?.timeTable || []
 	);
+
 	const totals = facultyBillingData?.reduce(
 		(acc, lecture) => {
-		  acc.totalHours += lecture.totalHours;
-		  acc.lectureCount += lecture.lectureCount;
-		  return acc;
+			acc.totalHours += lecture.totalHours;
+			acc.lectureCount += lecture.lectureCount;
+			acc.totalAmountForMonth += lecture.totalAmountForMonth;
+			return acc;
 		},
-		{ totalHours: 0, lectureCount: 0 }
-	  );
+		{totalHours: 0, lectureCount: 0, totalAmountForMonth: 0}
+	);
+
 	const [profileVisible, setProfileVisible] = useState(false);
 	const [profileImage, setProfileImage] = useState(profileUrl);
 	const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
+
 	const [selectedYear, setSelectedYear] = useState<number>(
 		new Date().getFullYear()
 	);
@@ -60,7 +63,7 @@ const FacultyProfile = () => {
 		totalLectures: 0,
 		totalHours: 0,
 		totalAmount: 0
-	});	
+	});
 	const [open, setOpen] = useState(false);
 	const [monthOptions, setMonthOptions] = useState(monthOptionsList);
 
@@ -88,6 +91,7 @@ const FacultyProfile = () => {
 				month: value,
 				year: selectedYear
 			};
+
 			dispatch(getFacultyBillingRequest(data));
 			setMonthlyData({
 				totalLectures: 0,
@@ -108,6 +112,7 @@ const FacultyProfile = () => {
 			});
 		}
 	}, [facultyBillingData]);
+
 	const billingDate = moment(
 		FacultyDetailsData?.faculty_billings[0]?.billingDate
 	).format("DD/MM/YYYY");
@@ -160,7 +165,7 @@ const FacultyProfile = () => {
 			<ScrollView
 				contentContainerStyle={[
 					styles.scrollContainer,
-					{paddingBottom:  normalize(300)}
+					{paddingBottom: normalize(300)}
 				]}
 				style={styles.userDetailsContainer}
 				showsVerticalScrollIndicator={false}>
@@ -190,24 +195,19 @@ const FacultyProfile = () => {
 					<Text style={styles.userDetailTxt}>{localStrings.profile.email}</Text>
 				</View>
 
-
-
-
 				{FacultyDetailsData?.faculty_billings?.length > 0 && (
-  <View style={styles.userEmailDetailsContainer}>
-    <Text style={styles.userMainTxt}>
-      {localStrings.profile.billingInformation}
-    </Text>
-    <Text style={styles.userDetailTxt}>
-      {`₹${FacultyDetailsData?.faculty_billings[0]?.amount}${localStrings.profile.hour}`}
-    </Text>
-    <Text style={styles.userDetailTxt}>
-      {`${localStrings.profile.applicableFrom} ${billingDate}`}
-    </Text>
-  </View>
-)}
-
-
+					<View style={styles.userEmailDetailsContainer}>
+						<Text style={styles.userMainTxt}>
+							{localStrings.profile.billingInformation}
+						</Text>
+						<Text style={styles.userDetailTxt}>
+							{`₹${FacultyDetailsData?.faculty_billings[0]?.amount}${localStrings.profile.hour}`}
+						</Text>
+						<Text style={styles.userDetailTxt}>
+							{`${localStrings.profile.applicableFrom} ${billingDate}`}
+						</Text>
+					</View>
+				)}
 
 				<View style={styles.userEmailDetailsContainer}>
 					<Text style={styles.userMainTxt}>
@@ -220,49 +220,52 @@ const FacultyProfile = () => {
 				</View>
 
 				<DropDownPicker
-  open={open}
-  value={selectedMonth}
-  items={monthOptions}
-  setOpen={setOpen}
-  setValue={setSelectedMonth}
-  setItems={setMonthOptions}
-  onChangeValue={handleMonthChange}
-  placeholder="Select a month"
-  style={styles.dropDown}
-  containerStyle={styles.dropDownContainer}
-  onOpen={() => {
-    setOpen(true);
-  }}
-  onClose={() => {
-    setOpen(false);
-  }}
-  listMode="SCROLLVIEW" // Ensures proper scrolling in the dropdown
-  scrollViewProps={{
-    nestedScrollEnabled: true, // Enable nested scrolling for Android
-  }}
-/>
+					open={open}
+					value={selectedMonth}
+					items={monthOptions}
+					setOpen={setOpen}
+					setValue={setSelectedMonth}
+					setItems={setMonthOptions}
+					onChangeValue={handleMonthChange}
+					placeholder="Select a month"
+					style={styles.dropDown}
+					containerStyle={styles.dropDownContainer}
+					onOpen={() => {
+						setOpen(true);
+					}}
+					onClose={() => {
+						setOpen(false);
+					}}
+					listMode="SCROLLVIEW" // Ensures proper scrolling in the dropdown
+					scrollViewProps={{
+						nestedScrollEnabled: true // Enable nested scrolling for Android
+					}}
+				/>
 
-
-
-{selectedMonth && ( 
-    (monthlyData.totalLectures > 0 || monthlyData.totalHours > 0 || monthlyData.totalAmount > 0) ? (
-        <View style={styles.userEmailDetailsContainer}>
-            <Text style={styles.userMainTxt}>
-			{localStrings.profile.totalLectures} {totals.lectureCount}
-            </Text>
-            <Text style={styles.userMainTxt}>
-			{localStrings.profile.totalHours} {totals.totalHours}
-            </Text>
-            <Text style={styles.userMainTxt}>
-			{localStrings.profile.totalAmount} ₹{FacultyDetailsData?.totalBillingAmount}
-            </Text>
-        </View>
-    ) : (
-        <Text style={[styles.userMainTxt,{marginTop:10,color:COLORS.PRIMARY_COLOR}]}>
-         {localStrings.profile.thereIsNoDataForThisMonth}
-        </Text>
-    )
-)}
+				{selectedMonth &&
+					(monthlyData.totalLectures > 0 ||
+					monthlyData.totalHours > 0 ||
+					monthlyData.totalAmount > 0 ? (
+						<View style={styles.userEmailDetailsContainer}>
+							<Text style={styles.userMainTxt}>
+								{localStrings.profile.totalLectures} {totals.lectureCount}
+							</Text>
+							<Text style={styles.userMainTxt}>
+								{localStrings.profile.totalHours} {totals.totalHours}
+							</Text>
+							<Text style={styles.userMainTxt}>
+								{localStrings.profile.totalAmount} ₹{totals.totalAmountForMonth}
+							</Text>
+						</View>
+					) : (
+						<Text
+							style={[
+								styles.userMainTxt,
+								{marginTop: 10, color: COLORS.PRIMARY_COLOR}
+							]}>
+							{localStrings.profile.thereIsNoDataForThisMonth}
+						</Text>
+					))}
 			</ScrollView>
 			<UploadProfileImage
 				getProfileImagePath={handleProfileImageChange}

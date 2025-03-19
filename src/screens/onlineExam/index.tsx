@@ -20,7 +20,7 @@ import {normalize} from "@utils/ResponsiveDimension";
 import {COLORS} from "@shared/theme/colors";
 import {REG_X, TIME_FORMAT} from "@shared/constant/appConfig";
 import {convertToHHMMSS, optionLabels} from "@utils/index";
-import { BackHandler, Alert, AppState } from 'react-native';
+import {BackHandler, Alert, AppState} from "react-native";
 
 interface Option {
 	option: string;
@@ -49,10 +49,9 @@ const OnlineMcqExam = (props: {
 			state.studentSlice.studentOnlineExamListData.result.remainingTime
 	);
 	const result = useSelector(
-		(state: RootState) =>
-			state.studentSlice.studentOnlineExamListData.result
-	)
-	
+		(state: RootState) => state.studentSlice.studentOnlineExamListData.result
+	);
+
 	const questionsData = useSelector(
 		(state: RootState) =>
 			state.studentSlice.studentOnlineExamListData.result.studentExamList || []
@@ -112,7 +111,7 @@ const OnlineMcqExam = (props: {
 		const answerLog = {
 			timetableId: currentQuestion?.student_online_exam_paper_id,
 			remainingTime: formattedTimeSpent,
-			answer: selectedOption ? selectedOption.option.toString() : '',
+			answer: selectedOption ? selectedOption.option.toString() : "",
 			answerTime: anserTime
 		};
 		dispatch(getStudentOnlineExamSubmitRequest(answerLog));
@@ -123,42 +122,48 @@ const OnlineMcqExam = (props: {
 	useEffect(() => {
 		// Listen for the hardware back button
 		const backAction = () => {
-		  Alert.alert(
-			localStrings.onlineExam.holdOn,
-			localStrings.onlineExam.areYouSureYouWantToExit,
-			[
-			  {
-				text: localStrings.onlineExam.cancel,
-				onPress: () => null,
-				style: "cancel"
-			  },
-			  { text: localStrings.onlineExam.yes, onPress: () => handleEndExam(),style:"destructive" }
-			]
-		  );
-		  return true;
+			Alert.alert(
+				localStrings.onlineExam.holdOn,
+				localStrings.onlineExam.areYouSureYouWantToExit,
+				[
+					{
+						text: localStrings.onlineExam.cancel,
+						onPress: () => null,
+						style: "cancel"
+					},
+					{
+						text: localStrings.onlineExam.yes,
+						onPress: () => handleEndExam(),
+						style: "destructive"
+					}
+				]
+			);
+			return true;
 		};
-	
+
 		const backHandler = BackHandler.addEventListener(
-		  "hardwareBackPress",
-		  backAction
+			"hardwareBackPress",
+			backAction
 		);
-	
+
 		// Listen for the app state change
 		const handleAppStateChange = (nextAppState: any) => {
-		  if (nextAppState === "background") {
-			handleEndExam()
-		  }
+			if (nextAppState === "background") {
+				handleEndExam();
+			}
 		};
-	
-		const appStateListener = AppState.addEventListener("change", handleAppStateChange);
-	
+
+		const appStateListener = AppState.addEventListener(
+			"change",
+			handleAppStateChange
+		);
+
 		// Cleanup listeners on component unmount
 		return () => {
-		  backHandler.remove();
-		  appStateListener.remove();
+			backHandler.remove();
+			appStateListener.remove();
 		};
-	  }, []);
-	
+	}, []);
 
 	const handleBackToDashboard = () => {
 		const currentQuestion = questionsData[currentQuestionIndex];
@@ -167,7 +172,7 @@ const OnlineMcqExam = (props: {
 				timetableId: currentQuestion?.timetableId,
 				endExam: true
 			};
-		dispatch(setOnlineStudnetEndExamRequest(req));
+			dispatch(setOnlineStudnetEndExamRequest(req));
 		}
 		NavigatorService.back();
 		setShowModal(false);
@@ -190,7 +195,6 @@ const OnlineMcqExam = (props: {
 		}));
 	};
 
-
 	const renderItem = ({item}: {item: Question}) => {
 		const formattedQuestion = item?.question
 			.replace(REG_X.REG_X_REMOVE_QUESTION_NUMBER_MCQ, "")
@@ -201,7 +205,8 @@ const OnlineMcqExam = (props: {
 			{option: item?.option3, correct: item?.option3 === item?.answer},
 			{option: item?.option4, correct: item?.option4 === item?.answer}
 		];
-		const previousSelectedOption = selectedAnswers[item.student_online_exam_paper_id];
+		const previousSelectedOption =
+			selectedAnswers[item.student_online_exam_paper_id];
 
 		return (
 			<View style={styles.renderContainer}>
@@ -209,6 +214,7 @@ const OnlineMcqExam = (props: {
 
 				<FlatList
 					data={options}
+					showsVerticalScrollIndicator={false}
 					renderItem={({item: option, index}) => (
 						<TouchableOpacity
 							style={styles.optionContainer}
@@ -216,8 +222,12 @@ const OnlineMcqExam = (props: {
 							<Text style={styles.optionIndexTxt}>{optionLabels[index]}</Text>
 							<View
 								style={
-									previousSelectedOption && option.option === previousSelectedOption.option
-										? [styles.OptionsContainer, {backgroundColor: COLORS.PRIMARY_COLOR}]
+									previousSelectedOption &&
+									option.option === previousSelectedOption.option
+										? [
+												styles.OptionsContainer,
+												{backgroundColor: COLORS.PRIMARY_COLOR}
+											]
 										: styles.OptionsContainer
 								}>
 								<Text style={styles.optionsTxt}>{option?.option}</Text>
@@ -270,6 +280,7 @@ const OnlineMcqExam = (props: {
 								data={[questionsData[currentQuestionIndex]]}
 								renderItem={renderItem}
 								keyExtractor={(item, index) => index.toString()}
+								showsVerticalScrollIndicator={false}
 							/>
 						</View>
 					</ScrollView>

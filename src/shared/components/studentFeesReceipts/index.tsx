@@ -22,42 +22,40 @@ import {
 import {normalize} from "@utils/ResponsiveDimension";
 import localStrings from "@shared/localization";
 import moment from "moment";
-import { DATE_FORMAT } from "@shared/constant/appConfig";
-import { getRecepitHtml } from "@utils/recepitFile";
+import {DATE_FORMAT} from "@shared/constant/appConfig";
+import {getRecepitHtml} from "@utils/recepitFile";
 
-
-interface DueDetails
-    {
-        address: string;
-        areaName: string;
-        batchNo: string;
-        branchCin: string;
-        branchEmail: string;
-        branchName: string;
-        branchPhone: string;
-        cityName: string;
-        courseName: string;
-        createdAt: string; 
-        feesStructure: string;
-        installmentNo: string;
-        payment: number;
-        paymentDue: string; 
-        paymentGatewayId: string;
-        paymentInWords: string;
-        paymentMode: string | null; 
-        paymentOn: string | null; 
-        paymentRemarks: string | null; 
-        regPaymentMode: string;
-        regPaymentOn: string; 
-        regPaymentRemarks: string;
-        registrationAmount: string;
-        registrationAmountInWord: string;
-        stateName: string;
-        studentCourseId: string;
-        studentId: string;
-        studentPaymentId: string;
-        totalDueFees: number;
-    }
+interface DueDetails {
+	address: string;
+	areaName: string;
+	batchNo: string;
+	branchCin: string;
+	branchEmail: string;
+	branchName: string;
+	branchPhone: string;
+	cityName: string;
+	courseName: string;
+	createdAt: string;
+	feesStructure: string;
+	installmentNo: string;
+	payment: number;
+	paymentDue: string;
+	paymentGatewayId: string;
+	paymentInWords: string;
+	paymentMode: string | null;
+	paymentOn: string | null;
+	paymentRemarks: string | null;
+	regPaymentMode: string;
+	regPaymentOn: string;
+	regPaymentRemarks: string;
+	registrationAmount: string;
+	registrationAmountInWord: string;
+	stateName: string;
+	studentCourseId: string;
+	studentId: string;
+	studentPaymentId: string;
+	totalDueFees: number;
+}
 
 export interface ReceiptDetails {
 	studentPaymentId: string;
@@ -76,11 +74,11 @@ export interface ReceiptDetails {
 	address: string;
 	paymentInWords: string;
 	totalDueFees: number;
-    createdAt:string
-    ReceiptDetails:string;
-    registration:string;
-    regPaymentMode:string;
-    dueDetails:Array<DueDetails|any>
+	createdAt: string;
+	ReceiptDetails: string;
+	registration: string;
+	regPaymentMode: string;
+	dueDetails: Array<DueDetails | any>;
 }
 
 interface Props {
@@ -90,14 +88,11 @@ interface Props {
 	onIconPress?: () => void;
 }
 
-
-
 const StudentFeesReceiptModel: React.FC<Props> = ({
 	visible,
 	receiptDetails,
 	onPressOutside,
-	onIconPress,
-    
+	onIconPress
 }) => {
 	const [filePath, setFilePath] = useState<string | null>(null); // State for file path
 
@@ -116,7 +111,10 @@ const StudentFeesReceiptModel: React.FC<Props> = ({
 
 	const handleDownloadReceipt = async () => {
 		try {
-			const htmlContent = getRecepitHtml(receiptDetails)
+			const htmlContent = getRecepitHtml(
+				receiptDetails,
+				studentDetailsData?.user?.userName
+			);
 
 			const options = {
 				html: htmlContent, // Pass the generated HTML string
@@ -129,16 +127,21 @@ const StudentFeesReceiptModel: React.FC<Props> = ({
 			if (!file.filePath) {
 				throw new Error(localStrings.studentFees.failedToCreatePdfFile);
 			}
-		
-			const path = isAndroid()? RNFS.DownloadDirectoryPath : RNFS.DocumentDirectoryPath
-			const mainPath = `${path}/Accquaint`
-			const currentTimestmap = moment().format('x')
-			const finalPath = `${mainPath}/FeesReceipt_${currentTimestmap}.pdf`
-			if(!(await RNFS.exists(mainPath))){
-				await RNFS.mkdir(mainPath)
+
+			const path = isAndroid()
+				? RNFS.DownloadDirectoryPath
+				: RNFS.DocumentDirectoryPath;
+			const mainPath = `${path}/Accquaint`;
+			const currentTimestmap = moment().format("x");
+			const finalPath = `${mainPath}/FeesReceipt_${currentTimestmap}.pdf`;
+			if (!(await RNFS.exists(mainPath))) {
+				await RNFS.mkdir(mainPath);
 			}
-			await RNFS.copyFile(file.filePath,finalPath)
-			setFilePath(finalPath);
+			const recepitPath = !isAndroid()
+				? `Files/Browse/Accquaint/FeesReceipt_${currentTimestmap}.pdf`
+				: finalPath;
+			await RNFS.copyFile(file.filePath, finalPath);
+			setFilePath(recepitPath);
 			Alert.alert(localStrings.studentFees.receiptDownloadedSuccessfully);
 		} catch (error) {
 			Alert.alert(localStrings.studentFees.errorFailedToDownloadReceipt);
@@ -209,7 +212,9 @@ const StudentFeesReceiptModel: React.FC<Props> = ({
 								{/* Show the file path if available */}
 								{filePath && (
 									<View style={styles.detailContainer}>
-										<Text style={styles.detailTxt}>{localStrings.studnetFeesReceiptModel.receiptLocation}</Text>
+										<Text style={styles.detailTxt}>
+											{localStrings.studnetFeesReceiptModel.receiptLocation}
+										</Text>
 										<Text style={styles.valueTxt}>{filePath}</Text>
 									</View>
 								)}
