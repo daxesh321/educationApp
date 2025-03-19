@@ -46,10 +46,9 @@ const FacultyProfile = () => {
 		(acc, lecture) => {
 			acc.totalHours += lecture.totalHours;
 			acc.lectureCount += lecture.lectureCount;
-			acc.totalAmountForMonth += lecture.totalAmountForMonth;
 			return acc;
 		},
-		{totalHours: 0, lectureCount: 0, totalAmountForMonth: 0}
+		{totalHours: 0, lectureCount: 0}
 	);
 
 	const [profileVisible, setProfileVisible] = useState(false);
@@ -254,7 +253,8 @@ const FacultyProfile = () => {
 								{localStrings.profile.totalHours} {totals.totalHours}
 							</Text>
 							<Text style={styles.userMainTxt}>
-								{localStrings.profile.totalAmount} ₹{totals.totalAmountForMonth}
+								{localStrings.profile.totalAmount} ₹
+								{facultyBillingData[0].totalAmountForMonth}
 							</Text>
 						</View>
 					) : (
