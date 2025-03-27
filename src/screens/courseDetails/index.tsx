@@ -1,5 +1,12 @@
 import React, {useCallback, useEffect, useState} from "react";
-import {FlatList, Image, Text, TouchableOpacity, View} from "react-native";
+import {
+	Alert,
+	FlatList,
+	Image,
+	Text,
+	TouchableOpacity,
+	View
+} from "react-native";
 import {SafeAreaView} from "react-native-safe-area-context";
 import {normalize} from "@utils/ResponsiveDimension";
 import {SvgIcons} from "@assets/svg/svgIcons";
@@ -16,7 +23,7 @@ import {SCREENS} from "@shared/constant";
 import localStrings from "@shared/localization";
 import {CourseDetailsData, ExpandedModules, ExpandedTopics} from "./inteface";
 import AppPlaceholderIcon from "@shared/components/appPlaceholdercomponet";
-import {formatDuration} from "@utils/index";
+import {downloadZipFile, formatDuration} from "@utils/index";
 import {useFocusEffect} from "@react-navigation/native";
 import {Asset} from "@assets/images";
 
@@ -34,6 +41,8 @@ const CourseDetails = () => {
 	const courseDetailsData = useSelector(
 		(state: RootState) => state?.studentSlice?.studentCourseDetailsData?.result
 	);
+
+	console.log("courseDetailsData", JSON.stringify(courseDetailsData));
 
 	useEffect(() => {
 		if (courseDetailsData?.length > 0) {
@@ -299,34 +308,45 @@ const CourseDetails = () => {
 															</React.Fragment>
 														);
 													})}
+
 													{topic?.courseDocumentUrls?.map((document, index) => {
 														const encodedPath = encodeURIComponent(
 															document?.originalPath
 														);
-														const pdfName = document?.originalPath;
-														const PDF_URL = `${updatedBaseUrl}uploads/${encodedPath}`;
+														const fileName = document?.originalPath;
+														const FILE_URL = `${updatedBaseUrl}uploads/${encodedPath}`;
 														const documentName =
 															document?.originalPath?.replace(
 																REG_X.REG_X_REMOVE_PDF_EXTENSTION,
 																""
 															);
+														const shortId = document?.shortId;
+														const zipUrl = `${BASE_URL}course/module/topic/upload-doc/${shortId}`;
+														// Function to handle ZIP file download
+
 														return (
 															<View
 																style={styles.topicMainContainer}
 																key={index}>
 																<TouchableOpacity
 																	style={styles.topicContainer}
-																	onPress={() =>
-																		NavigatorService.navigate(
-																			SCREENS.DOCUMENT_OPEN,
-																			{
-																				pdfUrl: PDF_URL,
-																				documentName: pdfName,
-																				shortId: document.shortId
-																			}
-																		)
-																	}>
-																	{pdfName?.endsWith(".pdf") && (
+																	onPress={() => {
+																		if (fileName?.endsWith(".pdf")) {
+																			// Open PDF
+																			NavigatorService.navigate(
+																				SCREENS.DOCUMENT_OPEN,
+																				{
+																					pdfUrl: FILE_URL,
+																					documentName: fileName,
+																					shortId: document.shortId
+																				}
+																			);
+																		} else if (fileName?.endsWith(".zip")) {
+																			// Download ZIP file
+																			downloadZipFile(zipUrl, fileName);
+																		}
+																	}}>
+																	{fileName?.endsWith(".pdf") && (
 																		<View style={styles.videoDisplayContainer}>
 																			<View
 																				style={styles.pdfDispalaySubContainer}>
@@ -337,12 +357,32 @@ const CourseDetails = () => {
 																				<Text
 																					style={styles.moduleTopicNameTxt}
 																					numberOfLines={1}>
-																					{pdfName}
+																					{fileName}
 																				</Text>
 																			</View>
 																			<Text
 																				style={styles.moduleTopicTiminingTxt}>
 																				{`${document?.pages} ${localStrings.courseDetails.pages}`}
+																			</Text>
+																		</View>
+																	)}
+																	{fileName?.endsWith(".zip") && (
+																		<View style={styles.videoDisplayContainer}>
+																			<View
+																				style={styles.pdfDispalaySubContainer}>
+																				<SvgIcons.ZIP_ICON
+																					height={normalize(21)}
+																					width={normalize(21)}
+																				/>
+																				<Text
+																					style={styles.moduleTopicNameTxt}
+																					numberOfLines={1}>
+																					{fileName}
+																				</Text>
+																			</View>
+																			<Text
+																				style={styles.moduleTopicTiminingTxt}>
+																				ZIP File
 																			</Text>
 																		</View>
 																	)}

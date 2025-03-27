@@ -1,10 +1,11 @@
 import moment from "moment";
 import {isAndroid} from "./deviceInfo";
-import RNFS from 'react-native-fs';
-import { jwtDecode } from "jwt-decode";
+import RNFS from "react-native-fs";
+import {jwtDecode} from "jwt-decode";
 import localStrings from "@shared/localization";
-import { showSnackbar } from "@shared/components/customSnackBar";
-import { TIME_FORMAT } from "@shared/constant/appConfig";
+import {BASE_URL, TIME_FORMAT} from "@shared/constant/appConfig";
+import {Alert} from "react-native";
+import {showSnackbar} from "@shared/components/customSnackBar";
 interface Data {
 	[key: string]: string | string[] | undefined;
 }
@@ -75,70 +76,111 @@ export const deepClone = <T>(obj: T): T => {
 export const formatTime = (time: number) => {
 	return moment.utc(time * 1000).format("HH:mm:ss");
 };
-export const generateUniqueImageName = (userId:string) => {
-    const timestamp = moment().format('YYYYMMDD_HHmmss');
-    return `image_${userId}_${timestamp}.jpg`;
+export const generateUniqueImageName = (userId: string) => {
+	const timestamp = moment().format("YYYYMMDD_HHmmss");
+	return `image_${userId}_${timestamp}.jpg`;
 };
 
 export const getMainDocumentDirectoryFS = () => {
 	if (isAndroid()) {
-	  return RNFS.DownloadDirectoryPath;
+		return RNFS.DownloadDirectoryPath;
 	} else {
-	  return RNFS.DocumentDirectoryPath;
+		return RNFS.DocumentDirectoryPath;
 	}
-  };
+};
 
+export const isTokenExpired = (token: any) => {
+	const decodedToken: any = jwtDecode(token);
+	const currentTime = Date.now() / 1000;
+	return decodedToken.exp < currentTime;
+};
 
-export const isTokenExpired = (token:any) => {
-	const decodedToken:any = jwtDecode(token)
-	const currentTime = Date.now() / 1000
-	return decodedToken.exp < currentTime
-  }
-
-  export const formatDuration = (duration: number) => {
+export const formatDuration = (duration: number) => {
 	const formattedDuration = moment.utc(duration * 1000).format("m:ss");
 	return `${formattedDuration} ${localStrings.courseDetails.min}`;
 };
+// Ensure this function is correctly implemented
 
-export const downloadFile = async (url: string,documentName:string) => {
-    try {
-        const mainDir = getMainDocumentDirectoryFS();
-        const folderPath = `${mainDir}/Accquaint`;
-        const filePath = `${folderPath}/${documentName}`;
+export const downloadFile = async (url: string, documentName: string) => {
+	console.log("url", url);
 
-        // Ensure the directory exists
-        if (!(await RNFS.exists(folderPath))) {
-            await RNFS.mkdir(folderPath);
-        }
+	try {
+		const mainDir = getMainDocumentDirectoryFS();
+		const folderPath = `${mainDir}/Accquaint`;
+		const filePath = `${folderPath}/${documentName}`;
 
-        // Download the file
-        await RNFS.downloadFile({
-            fromUrl: url,
-            toFile: filePath,
-            background: true,
-            discretionary: true
-        }).promise;
+		// Ensure the directory exists
+		if (!(await RNFS.exists(folderPath))) {
+			await RNFS.mkdir(folderPath);
+		}
 
-        showSnackbar({ title: "File Downloaded Successfully", type: "success" });
+		// Download the file
+		await RNFS.downloadFile({
+			fromUrl: url,
+			toFile: filePath,
+			background: true,
+			discretionary: true
+		}).promise;
+		Alert.alert("Download Complete", `File saved at:\n${filePath}`);
+		showSnackbar({title: "File Downloaded Successfully", type: "success"});
+	} catch (error) {
+		showSnackbar({title: "Something Went Wrong", type: "warning"});
+	}
+};
 
-    } catch (error) {
-        showSnackbar({ title: "Something Went Wrong", type: "warning" });
-    }
+export const downloadZipFile = async (url: string, documentName: string) => {
+	// Extract the file name from the URL
+	const fileName = url.split("/").pop(); // Extract file name
+	if (!fileName) {
+		Alert.alert("Error", "Failed to extract file name from URL");
+		return;
+	}
+
+	// Get the correct directory for Android or iOS
+	let destinationPath;
+
+	// Use the document directory path on iOS
+	destinationPath = isAndroid()
+		? RNFS.DownloadDirectoryPath
+		: RNFS.DocumentDirectoryPath;
+	const mainPath = `${destinationPath}/Accquaint`;
+	const finalPath = `${mainPath}/${documentName}`;
+	console.log("Destination Path:", destinationPath); // Debug the path
+	console.log("🚀  downloadFile  finalPath:", finalPath);
+
+	try {
+		if (!(await RNFS.exists(mainPath))) {
+			await RNFS.mkdir(mainPath);
+		}
+		// Start the download
+		const result = await RNFS.downloadFile({
+			fromUrl: url,
+			toFile: finalPath
+		}).promise;
+
+		if (result.statusCode === 200) {
+			Alert.alert("Download Complete", `File downloaded to: ${finalPath}`);
+		} else {
+			Alert.alert("Download Failed", "Failed to download the file");
+		}
+	} catch (error) {
+		console.error("Download error:", error);
+		Alert.alert("Error", "Something went wrong while downloading the file");
+	}
 };
 
 export const convertToHHMMSS = (seconds: number) => {
 	const duration = moment.duration(seconds, "seconds");
 	return moment.utc(duration.asMilliseconds()).format(TIME_FORMAT.HHMMSS);
-}
+};
 
-export const formatCustomTime = (value:string,type:string)=>{
-
+export const formatCustomTime = (value: string, type: string) => {
 	switch (type) {
 		case TIME_FORMAT.HHMM_AM_PM:
-			return moment(value, type)
+			return moment(value, type);
 		default:
-			return ''
+			return "";
 	}
+};
 
-}
 export const optionLabels = ["A", "B", "C", "D"];

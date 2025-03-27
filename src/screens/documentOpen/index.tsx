@@ -10,6 +10,7 @@ import NavigatorService from "@navigation/navigationService";
 import {BASE_URL} from "@shared/constant/appConfig";
 import {Buffer} from "buffer";
 import {COLORS} from "@shared/theme/colors";
+import {downloadFile} from "@utils/index";
 
 interface RouteParams {
 	documentName: string;
@@ -61,6 +62,11 @@ const DocumentOpen: React.FC<DocumentOpenProps> = props => {
 				<Text style={styles.headerTxt} numberOfLines={1}>
 					{documentName}
 				</Text>
+				<TouchableOpacity
+					style={styles.headerIconContainer}
+					onPress={() => downloadFile(pdfUrl, documentName)}>
+					<SvgIcons.DOWLOAD_ICON height={normalize(40)} width={normalize(40)} />
+				</TouchableOpacity>
 			</View>
 
 			{loading ? (
